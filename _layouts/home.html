@@ -1,10 +1,47 @@
 ---
 layout: default
 ---
+{% comment %}
+  The home page, and the previews of other ways to show the Versions panel
+  (index2.html to index5.html). A preview sets `versions` to the option it
+  shows, and builds the intro from the same includes as index.md.
+{% endcomment %}
+{% if page.versions %}
+  {% capture intro_md %}{% include home-intro.md %}{% endcapture %}
+  {% capture intro %}{{ intro_md | markdownify }}{% include home-screenshot.html %}{% endcapture %}
+  {% capture intro_text %}{{ intro_md | markdownify }}{% endcapture %}
+{% endif %}
 <div class="home">
-  <div class="intro">
-    {{ content }}
-  </div>
+  {% if page.versions %}
+    {% include versions-preview-nav.html %}
+  {% endif %}
+
+  {% case page.versions %}
+    {% when "strip" %}
+      {% include versions-strip.html %}
+      <div class="intro">{{ intro }}</div>
+    {% when "rows" %}
+      <div class="intro">
+        {{ intro_text }}
+        {% include versions-rows.html %}
+        {% include home-screenshot.html %}
+      </div>
+    {% when "details" %}
+      <div class="home__top">
+        <div class="intro">{{ intro }}</div>
+        {% include versions-details.html %}
+      </div>
+    {% when "table" %}
+      <div class="intro">
+        {{ intro_text }}
+        {% include versions-table.html %}
+        {% include home-screenshot.html %}
+      </div>
+    {% else %}
+      <div class="intro">
+        {{ content }}
+      </div>
+  {% endcase %}
 
   <section class="latest" aria-labelledby="latest-title">
     <h2 id="latest-title" class="latest__title">Blog</h2>
@@ -15,7 +52,9 @@ layout: default
     </a>
   </section>
 
-  {% include versions.html %}
+  {% unless page.versions %}
+    {% include versions.html %}
+  {% endunless %}
 
   <div class="callouts">
     {% for section in site.data.sections %}
@@ -33,3 +72,4 @@ layout: default
     </p>
   </div>
 </div>
+<script src="{{ '/assets/js/relative-dates.js' | relative_url }}" defer></script>

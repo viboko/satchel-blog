@@ -4,7 +4,11 @@
 #
 # Parts are grouped by what they are. A new kind of part, such as the sharing
 # dashboard and its agent, gets a group of its own; another app, such as
-# haiku-pad, joins the Apps group.
+# haiku-pad, joins the Apps group, and another fork joins Forks.
+#
+# date is the day the version was released. Until the first releases are out,
+# the dates here are placeholders, so the previews show both a recent release
+# ("2 days ago") and an older one (a plain date).
 #
 # Every link is optional, and only shown when it's set:
 #   site:    where to try the part (apps only)
@@ -17,6 +21,7 @@
   parts:
     - name: solid-blocks
       version: 0.1.0
+      date: 2026-11-24
       about: The block-based editor that saves to your Pod.
       site: https://solid-blocks.viboko.dev/
       release: https://github.com/viboko/solid-blocks/releases/tag/v0.1.0
@@ -25,28 +30,33 @@
   parts:
     - name: solid-accord-core
       version: 0.1.0
+      date: 2026-11-20
       about: What an app does with a child's Pod.
       release: https://github.com/viboko/solid-accord/releases/tag/core-v0.1.0
       npm: https://www.npmjs.com/package/@viboko/solid-accord-core
     - name: solid-accord-browser
       version: 0.1.0
+      date: 2026-11-20
       about: Signing in and saving, from a web page.
       release: https://github.com/viboko/solid-accord/releases/tag/browser-v0.1.0
       npm: https://www.npmjs.com/package/@viboko/solid-accord-browser
     - name: solid-save-button
       version: 0.1.0
+      date: 2026-11-20
       about: The Save button both apps use.
       release: https://github.com/viboko/solid-accord/releases/tag/save-button-v0.1.0
       npm: https://www.npmjs.com/package/@viboko/solid-save-button
     - name: solid-accord-vocabulary
       version: 0.1.0
+      date: 2026-11-20
       about: The shape a saved work's description meets.
       release: https://github.com/viboko/solid-accord/releases/tag/vocabulary-v0.1.0
       npm: https://www.npmjs.com/package/@viboko/solid-accord-vocabulary
 
-- group: Editor
+- group: Forks
   parts:
     - name: scratch-editor
       version: 15.3.0-satchel.1
+      date: 2026-11-03
       about: The fork of the Scratch editor, with hooks for an app to use.
       release: https://github.com/viboko/scratch-editor/releases/tag/v15.3.0-satchel.1

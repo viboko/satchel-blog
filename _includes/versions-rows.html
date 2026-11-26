@@ -1,0 +1,26 @@
+{% comment %}
+  Option 2: compact rows. One line per part, lozenge then date then icons,
+  in a column for each group. No descriptions: those are on /releases/.
+{% endcomment %}
+<section class="vrows" aria-labelledby="vrows-title">
+  <div class="vrows__head">
+    <h2 id="vrows-title" class="vrows__title">Releases</h2>
+    <a class="vrows__all" href="{{ '/releases/' | relative_url }}">All releases <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="vrows__groups">
+    {% for group in site.data.versions %}
+      <div class="vrows__group">
+        <h3 class="vgroup-title">{{ group.group }}</h3>
+        <ul class="vrows__list">
+          {% for part in group.parts %}
+            <li class="vrows__part">
+              {% include version-lozenge.html part=part %}
+              <span class="vrows__date">{% include version-date.html part=part %}</span>
+              {% include version-icons.html part=part %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</section>

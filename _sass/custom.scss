@@ -873,6 +873,475 @@ $post-hover-padding: 1rem;
   }
 }
 
+// The pieces the other options for the Versions panel share (previews on
+// index2.html to index5.html, and the /releases/ page).
+
+// A part's name and version as one lozenge, with its date as an optional
+// third segment.
+.lozenge {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid $color-border;
+  border-radius: 999px;
+  color: $color-text;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.lozenge__name {
+  padding: 0 0.55rem 0 0.65rem;
+  background: $color-surface;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+}
+
+.lozenge__version,
+.lozenge__date {
+  padding: 0 0.6rem 0 0.5rem;
+  background: $color-band-bg;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.lozenge__date {
+  border-left: 1px solid $color-border;
+  background: $color-bg;
+  color: $color-text-muted;
+  font-weight: 400;
+}
+
+.lozenge--link {
+  transition: border-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $color-accent;
+
+    .lozenge__name {
+      text-decoration: underline;
+    }
+  }
+}
+
+.version-date {
+  color: $color-text-muted;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.lozenge .version-date {
+  color: inherit;
+  font-size: inherit;
+}
+
+// A part's links as icons, each at least 24px square to tap.
+.version-icons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.version-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  padding: 0 0.2rem;
+  border-radius: 0.4rem;
+  color: $color-text-muted;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentcolor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: $color-band-bg;
+    color: $color-link;
+  }
+}
+
+.version-icon__emoji {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.version-icons--labelled {
+  gap: 0.25rem 0.75rem;
+
+  .version-icon {
+    padding: 0 0.4rem 0 0.25rem;
+    color: $color-link;
+  }
+}
+
+.vgroup-title {
+  margin: 0 0 0.5rem;
+  color: $color-accent;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// The links between the previews.
+.vpreview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 1rem;
+  border: 2px dashed $color-border;
+  border-radius: $radius;
+  font-size: 0.9rem;
+
+  [aria-current="page"] {
+    color: $color-text;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+// Option 2: compact rows, after the intro paragraph.
+.vrows,
+.vtable {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  background: $color-surface;
+  border: 2px solid $color-border;
+  border-radius: $radius;
+}
+
+.vrows__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.vrows__title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.vrows__all,
+.vdetails__all,
+.vstrip__all {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+.vrows__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: 1rem 2rem;
+}
+
+.vrows__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vrows__part {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.5rem;
+  padding: 0.15rem 0;
+
+  .version-icons {
+    margin-left: auto;
+  }
+}
+
+// On a phone, the lozenge has a line to itself, with the date and icons
+// below it.
+@media (width < 30rem) {
+  .vrows__part {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0.3rem 0;
+
+    .lozenge {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+}
+
+// Option 3: expandable, beside the intro on a wide screen.
+.home__top {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+@media (width >= 56rem) {
+  .home__top {
+    grid-template-columns: 1fr 26rem;
+    gap: 2.5rem;
+  }
+
+  // Beside the intro, each part fits on one line.
+  .vdetails__part summary {
+    flex-wrap: nowrap;
+  }
+}
+
+.vdetails {
+  padding: 1rem 1.25rem;
+  background: $color-surface;
+  border: 2px solid $color-border;
+  border-radius: $radius;
+
+  .vgroup-title {
+    margin-top: 0.9rem;
+  }
+}
+
+.vdetails__title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.vdetails__part summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.5rem;
+  padding: 0.2rem 0.25rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // A chevron at the end of the line, turned down when open.
+  &::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-left: 0.25rem;
+    border-right: 2px solid $color-text-muted;
+    border-bottom: 2px solid $color-text-muted;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+  }
+
+  &:hover {
+    background: $color-band-bg;
+  }
+}
+
+.vdetails__date {
+  margin-left: auto;
+}
+
+.vdetails__part[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.vdetails__body {
+  margin: 0.25rem 0 0.6rem 0.25rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid $color-border;
+  font-size: 0.9rem;
+
+  p {
+    margin: 0 0 0.25rem;
+    color: $color-text-muted;
+  }
+}
+
+.vdetails__all {
+  display: inline-block;
+  margin-top: 0.9rem;
+}
+
+// Option 4: a strip of lozenges above the intro.
+.vstrip {
+  padding: 0.75rem 1rem;
+  background: $color-band-bg;
+  border-radius: $radius;
+
+  .lozenge__version {
+    background: $color-border;
+  }
+
+  .lozenge--link:hover,
+  .lozenge--link:focus-visible {
+    border-color: $color-accent;
+  }
+}
+
+// On a phone, a long name, version and date can be wider than the screen,
+// so the date can drop to a line of its own inside the lozenge.
+@media (width < 30rem) {
+  .vstrip .lozenge {
+    flex-wrap: wrap;
+    border-radius: 0.75rem;
+  }
+
+  .vstrip .lozenge__date {
+    border-left: 0;
+  }
+}
+
+.vstrip__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.vstrip__groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.vstrip__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.vstrip__group-title {
+  margin: 0;
+  color: $color-text-muted;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vstrip__list {
+  display: contents;
+  list-style: none;
+}
+
+.vstrip__all {
+  margin-left: auto;
+}
+
+// Option 5: a table.
+.vtable__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th,
+  td {
+    padding: 0.25rem 0.5rem 0.25rem 0;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  thead th {
+    border-bottom: 2px solid $color-border;
+    color: $color-text-muted;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  tbody th[headers] {
+    font-weight: 400;
+  }
+}
+
+// On a phone, each row of the table becomes two lines: the lozenge, then
+// the date and icons below it.
+@media (width < 30rem) {
+  .vtable__table {
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    tbody th[headers] {
+      grid-column: 1 / -1;
+      padding-bottom: 0;
+    }
+  }
+}
+
+.vtable__group th {
+  padding-top: 0.75rem;
+  color: $color-accent;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// The /releases/ page: every part with its description and named links.
+.vreleases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.vreleases__part {
+  padding: 1rem 1.1rem;
+  background: $color-surface;
+  border: 2px solid $color-border;
+  border-radius: $radius;
+  scroll-margin-top: 1rem;
+
+  &:target {
+    border-color: $color-accent;
+  }
+}
+
+.vreleases__heading {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.vreleases__date {
+  margin: 0.4rem 0 0;
+  color: $color-text-muted;
+  font-size: 0.85rem;
+}
+
+.vreleases__about {
+  margin: 0.5rem 0;
+}
+
 
 .pagination {
   display: flex;

@@ -1,0 +1,36 @@
+---
+layout: page
+title: Releases
+description: >-
+  Every part of Satchel that's been released, with its current version, when
+  it came out, and where to find it.
+permalink: /releases/
+# A preview for now, while the options for the home page are compared.
+noindex: true
+sitemap: false
+---
+<p>
+  Satchel is made of several parts, each released on its own. These are the
+  versions out now. They're all early versions, so anything may change
+  before 1.0.
+</p>
+
+{% for group in site.data.versions %}
+  <h2>{{ group.group }}</h2>
+  <ul class="vreleases">
+    {% for part in group.parts %}
+      <li class="vreleases__part" id="{{ part.name }}">
+        <h3 class="vreleases__heading">
+          {% include version-lozenge.html part=part %}
+        </h3>
+        {% if part.date %}
+          <p class="vreleases__date">Released {{ part.date | date: '%-d %B %Y' }}</p>
+        {% endif %}
+        <p class="vreleases__about">{{ part.about }}</p>
+        {% include version-icons.html part=part labels=true %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endfor %}
+
+<script src="{{ '/assets/js/relative-dates.js' | relative_url }}" defer></script>
