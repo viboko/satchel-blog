@@ -1,0 +1,48 @@
+{% comment %}
+  The Versions panel on the home page: each part of the project, grouped as
+  in _data/versions.yml, with its current version and whichever of its links
+  are set.
+{% endcomment %}
+<section class="versions" aria-labelledby="versions-title">
+  <h2 id="versions-title" class="versions__title">Versions</h2>
+  <p class="versions__note">
+    Each part is released on its own. They're all early versions, so anything
+    may change before 1.0.
+  </p>
+  <div class="versions__groups">
+    {% for group in site.data.versions %}
+      <div class="versions__group">
+        <h3 class="versions__group-title">{{ group.group }}</h3>
+        <ul class="versions__list">
+          {% for part in group.parts %}
+            <li class="versions__part">
+              <p class="versions__heading">
+                <span class="versions__name">{{ part.name }}</span>
+                <span class="versions__version">v{{ part.version }}</span>
+              </p>
+              {% if part.about %}
+                <p class="versions__about">{{ part.about }}</p>
+              {% endif %}
+              {% if part.site or part.release or part.npm or part.post %}
+                <ul class="versions__links">
+                  {% if part.site %}
+                    <li><a href="{{ part.site }}" target="_blank" rel="noopener">Try it<span class="sr-only">: {{ part.name }}</span></a></li>
+                  {% endif %}
+                  {% if part.post %}
+                    <li><a href="{{ part.post | relative_url }}">Blog post<span class="sr-only"> about {{ part.name }} v{{ part.version }}</span></a></li>
+                  {% endif %}
+                  {% if part.release %}
+                    <li><a href="{{ part.release }}" target="_blank" rel="noopener">GitHub<span class="sr-only">: {{ part.name }} v{{ part.version }}</span></a></li>
+                  {% endif %}
+                  {% if part.npm %}
+                    <li><a href="{{ part.npm }}" target="_blank" rel="noopener">npm<span class="sr-only">: {{ part.name }}</span></a></li>
+                  {% endif %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</section>

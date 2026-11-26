@@ -776,6 +776,103 @@ $post-hover-padding: 1rem;
   font-size: 1.35rem;
 }
 
+// The Versions panel on the home page: a card like the latest posts above
+// it, with a column for each group of parts. The columns fill the row and
+// wrap as groups are added, so a new group needs no change here.
+.versions {
+  padding: 1.5rem;
+  background: $color-surface;
+  border: 2px solid $color-border;
+  border-radius: $radius;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+}
+
+.versions__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.versions__note {
+  margin: 0 0 1.25rem;
+  color: $color-text-muted;
+}
+
+.versions__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.versions__group-title {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid $color-border;
+  color: $color-accent;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.versions__list,
+.versions__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.versions__part + .versions__part {
+  margin-top: 1rem;
+}
+
+.versions__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+}
+
+.versions__name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.versions__version {
+  padding: 0.05rem 0.5rem;
+  background: $color-band-bg;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.versions__about {
+  margin: 0.2rem 0 0;
+  color: $color-text-muted;
+  font-size: 0.95rem;
+}
+
+.versions__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  a {
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
 
 .pagination {
   display: flex;
