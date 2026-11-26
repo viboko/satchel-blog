@@ -1,40 +1,51 @@
 # The parts of the project and the version of each that's out now, listed in
-# the Versions panel on the home page (_includes/versions.html). Each part is
-# versioned on its own, so bump a part's version here when it's released.
+# the strip of releases on the home page (_includes/versions-strip.html) and
+# on the Releases page (pages/releases.html). Each part is versioned on its
+# own, so bump a part's version here when it's released.
 #
 # Parts are grouped by what they are. A new kind of part, such as the sharing
 # dashboard and its agent, gets a group of its own; another app, such as
 # haiku-pad, joins the Apps group, and another fork joins Forks.
 #
+# name is the part's full name, as its package or repo has it. title, if
+# set, is the shorter one shown instead, inside a group that already says
+# the rest (core, under Solid Accord).
+#
+# icon, on a group or a part, is shown above it on the Releases page.
+#
 # date is the day the version was released. Until the first releases are out,
-# the dates here are placeholders, so the previews show both a recent release
-# ("2 days ago") and an older one (a plain date).
+# the dates here are placeholders, showing both a recent release ("2 days
+# ago") and an older one (a plain date).
 #
 # Every link is optional, and only shown when it's set:
 #   site:    where to try the part (apps only)
 #   release: the release, or the tag it was made from, on GitHub
-#   npm:     the package on npm (libraries only)
+#   npm:     the package on npm
 #   post:    the blog post about this release, as a path on this site, such
 #            as /blog/2026-12-03-solid-blocks-0-1-0/
 
 - group: Apps
   parts:
     - name: solid-blocks
+      icon: /assets/images/solid-blocks-icon.svg
       version: 0.1.0
       date: 2026-11-24
       about: The block-based editor that saves to your Pod.
       site: https://solid-blocks.viboko.dev/
       release: https://github.com/viboko/solid-blocks/releases/tag/v0.1.0
 
-- group: Libraries
+- group: Solid Accord
+  icon: /assets/images/solid-accord-icon.svg
   parts:
     - name: solid-accord-core
+      title: core
       version: 0.1.0
       date: 2026-11-20
       about: What an app does with a child's Pod.
       release: https://github.com/viboko/solid-accord/releases/tag/core-v0.1.0
       npm: https://www.npmjs.com/package/@viboko/solid-accord-core
     - name: solid-accord-browser
+      title: browser
       version: 0.1.0
       date: 2026-11-20
       about: Signing in and saving, from a web page.
@@ -47,6 +58,7 @@
       release: https://github.com/viboko/solid-accord/releases/tag/save-button-v0.1.0
       npm: https://www.npmjs.com/package/@viboko/solid-save-button
     - name: solid-accord-vocabulary
+      title: vocabulary
       version: 0.1.0
       date: 2026-11-20
       about: The shape a saved work's description meets.

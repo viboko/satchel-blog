@@ -5,9 +5,6 @@ description: >-
   Every part of Satchel that's been released, with its current version, when
   it came out, and where to find it.
 permalink: /releases/
-# A preview for now, while the options for the home page are compared.
-noindex: true
-sitemap: false
 ---
 <p>
   Satchel is made of several parts, each released on its own. These are the
@@ -16,13 +13,22 @@ sitemap: false
 </p>
 
 {% for group in site.data.versions %}
+  {% if group.icon %}
+    <img class="vreleases__group-icon" src="{{ group.icon | relative_url }}" alt="">
+  {% endif %}
   <h2>{{ group.group }}</h2>
   <ul class="vreleases">
     {% for part in group.parts %}
       <li class="vreleases__part" id="{{ part.name }}">
+        {% if part.icon %}
+          <img class="vreleases__icon" src="{{ part.icon | relative_url }}" alt="">
+        {% endif %}
         <h3 class="vreleases__heading">
           {% include version-lozenge.html part=part %}
         </h3>
+        {% if part.title %}
+          <p class="vreleases__package">{{ part.name }}</p>
+        {% endif %}
         {% if part.date %}
           <p class="vreleases__date">Released {{ part.date | date: '%-d %B %Y' }}</p>
         {% endif %}
@@ -32,5 +38,3 @@ sitemap: false
     {% endfor %}
   </ul>
 {% endfor %}
-
-<script src="{{ '/assets/js/relative-dates.js' | relative_url }}" defer></script>
