@@ -13,10 +13,10 @@ permalink: /releases/
 </p>
 
 {% for group in site.data.versions %}
+  <h2>{{ group.group }}</h2>
   {% if group.icon %}
     <img class="vreleases__group-icon" src="{{ group.icon | relative_url }}" alt="">
   {% endif %}
-  <h2>{{ group.group }}</h2>
   <ul class="vreleases">
     {% for part in group.parts %}
       <li class="vreleases__part" id="{{ part.name }}">
@@ -26,9 +26,6 @@ permalink: /releases/
         <h3 class="vreleases__heading">
           {% include version-lozenge.html part=part %}
         </h3>
-        {% if part.title %}
-          <p class="vreleases__package">{{ part.name }}</p>
-        {% endif %}
         {% if part.date %}
           <p class="vreleases__date">Released {{ part.date | date: '%-d %B %Y' }}</p>
         {% endif %}

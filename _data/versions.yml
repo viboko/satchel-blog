@@ -11,7 +11,8 @@
 # set, is the shorter one shown instead, inside a group that already says
 # the rest (core, under Solid Accord).
 #
-# icon, on a group or a part, is shown above it on the Releases page.
+# icon, on a group, is shown under its heading on the Releases page, and on
+# a part, at the top of its card.
 #
 # date is the day the version was released. Until the first releases are out,
 # the dates here are placeholders, showing both a recent release ("2 days
@@ -54,7 +55,7 @@
     - name: solid-save-button
       version: 0.1.0
       date: 2026-11-20
-      about: The Save button both apps use.
+      about: A Save button for any app to use.
       release: https://github.com/viboko/solid-accord/releases/tag/save-button-v0.1.0
       npm: https://www.npmjs.com/package/@viboko/solid-save-button
     - name: solid-accord-vocabulary

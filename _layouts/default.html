@@ -35,6 +35,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   {% include header.html %}
+  {%- if page.releases_bar %}
+  {% include versions-bar.html %}
+  {%- endif %}
 
   <main id="main" class="container">
     {{ content }}

@@ -1,0 +1,24 @@
+{% comment %}
+  The latest releases as a bar across the whole window, directly beneath
+  the site header, on pages that set `releases_bar`. Each lozenge links to
+  its part on /releases/. On a wide screen the groups wrap onto more lines;
+  on a phone they stay on one line, which scrolls sideways.
+{% endcomment %}
+<section class="vbar" aria-labelledby="vbar-title">
+  <div class="vbar__inner container">
+    <h2 id="vbar-title" class="vbar__title">Latest releases</h2>
+    {% for group in site.data.versions %}
+      {% assign group_id = group.group | slugify | prepend: 'vbar-' %}
+      <div class="vbar__group">
+        <span id="{{ group_id }}" class="vbar__group-title">{{ group.group }}</span>
+        <ul class="vbar__list" aria-labelledby="{{ group_id }}">
+          {% for part in group.parts %}
+            {% capture href %}{{ '/releases/' | relative_url }}#{{ part.name }}{% endcapture %}
+            <li>{% include version-lozenge.html part=part href=href date=true %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+    <a class="vbar__all" href="{{ '/releases/' | relative_url }}">All releases <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>

@@ -966,6 +966,93 @@ $post-hover-padding: 1rem;
   }
 }
 
+// The bar of latest releases directly beneath the site header, across the
+// whole window. On a wide screen it wraps; on a phone it keeps to one line
+// and scrolls sideways, so it stays one lozenge high.
+.vbar {
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+}
+
+.vbar__inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.vbar__title {
+  margin: 0;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.vbar__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.vbar__group-title {
+  color: $color-text-muted;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vbar__list {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vbar__all {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+// On a wide screen the bar wraps rather than scrolling, and so do a group's
+// lozenges, beside the group's name.
+@media (width >= 48rem) {
+  .vbar__inner {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .vbar__group {
+    flex-shrink: 1;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  // Level with the first row of lozenges.
+  .vbar__group-title {
+    line-height: 1.75rem;
+  }
+
+  .vbar__list {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+}
+
 // The /releases/ page: every part with its description and named links,
 // under its group's icon, if it has one.
 .vreleases {
@@ -1008,20 +1095,13 @@ $post-hover-padding: 1rem;
 .page__content .vreleases__group-icon {
   width: 3.5rem;
   height: auto;
-  margin: 2.5rem 0 -0.75rem;
+  margin: 0 0 1rem;
 }
 
 .page__content .vreleases__icon {
   width: 2.75rem;
   height: auto;
   margin: 0 0 0.75rem;
-}
-
-.vreleases__package {
-  margin: 0.35rem 0 0;
-  color: $color-text-muted;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.8rem;
 }
 
 

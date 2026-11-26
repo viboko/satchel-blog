@@ -5,6 +5,9 @@ description: >-
   personal Solid Pod, with sharing decided by the child and their guardian
   together instead of Scratch's all-or-nothing switch.
 permalink: /
+# Show the latest releases in a bar beneath the site header
+# (_includes/versions-bar.html).
+releases_bar: true
 ---
 
 **Satchel** (working title) is a prototype that brings
