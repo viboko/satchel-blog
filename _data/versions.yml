@@ -1,11 +1,12 @@
 # The parts of the project and the version of each that's out now, listed in
-# the strip of releases on the home page (_includes/versions-strip.html) and
-# on the Releases page (pages/releases.html). Each part is versioned on its
+# the panel beside the screenshot on the home page (_includes/versions-side.html)
+# and on the Releases page (pages/releases.html). Each part is versioned on its
 # own, so bump a part's version here when it's released.
 #
 # Parts are grouped by what they are. A new kind of part, such as the sharing
 # dashboard and its agent, gets a group of its own; another app, such as
-# haiku-pad, joins the Apps group, and another fork joins Forks.
+# haiku-pad, joins the App group (then Apps), and another fork joins Fork
+# (then Forks).
 #
 # name is the part's full name, as its package or repo has it. title, if
 # set, is the shorter one shown instead, inside a group that already says
@@ -25,7 +26,7 @@
 #   post:    the blog post about this release, as a path on this site, such
 #            as /blog/2026-12-03-solid-blocks-0-1-0/
 
-- group: Apps
+- group: App
   parts:
     - name: solid-blocks
       icon: /assets/images/solid-blocks-icon.svg
@@ -66,7 +67,7 @@
       release: https://github.com/viboko/solid-accord/releases/tag/vocabulary-v0.1.0
       npm: https://www.npmjs.com/package/@viboko/solid-accord-vocabulary
 
-- group: Forks
+- group: Fork
   parts:
     - name: scratch-editor
       version: 15.3.0-satchel.1

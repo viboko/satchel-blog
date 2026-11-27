@@ -776,8 +776,8 @@ $post-hover-padding: 1rem;
   font-size: 1.35rem;
 }
 
-// Releases: the strip at the top of the home page, and the /releases/
-// page. Both show each part as a lozenge.
+// Releases: the panel beside the screenshot on the home page, and the
+// /releases/ page. Both show each part as a lozenge.
 
 // A part's name and version as one lozenge, with its date as an optional
 // third segment.
@@ -823,10 +823,6 @@ $post-hover-padding: 1rem;
   &:hover,
   &:focus-visible {
     border-color: $color-accent;
-
-    .lozenge__name {
-      text-decoration: underline;
-    }
   }
 }
 
@@ -893,168 +889,6 @@ $post-hover-padding: 1rem;
   }
 }
 
-// The strip of releases at the top of the home page.
-.vstrip {
-  padding: 0.75rem 1rem;
-  background: $color-band-bg;
-  border-radius: $radius;
-
-  .lozenge__version {
-    background: $color-border;
-  }
-
-  .lozenge--link:hover,
-  .lozenge--link:focus-visible {
-    border-color: $color-accent;
-  }
-}
-
-// On a phone, a long name, version and date can be wider than the screen,
-// so the date can drop to a line of its own inside the lozenge.
-@media (width < 30rem) {
-  .vstrip .lozenge,
-  .vside .lozenge {
-    flex-wrap: wrap;
-    border-radius: 0.75rem;
-  }
-
-  .vstrip .lozenge__date,
-  .vside .lozenge__date {
-    border-left: 0;
-  }
-}
-
-.vstrip__title {
-  margin: 0 0 0.5rem;
-  font-size: 0.95rem;
-}
-
-.vstrip__groups {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-}
-
-.vstrip__group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.vstrip__group-title {
-  margin: 0;
-  color: $color-text-muted;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.vstrip__list {
-  display: contents;
-  list-style: none;
-}
-
-.vstrip__all {
-  margin-left: auto;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-
-  &:hover,
-  &:focus-visible {
-    text-decoration: underline;
-  }
-}
-
-// The bar of latest releases directly beneath the site header, across the
-// whole window. On a wide screen it wraps; on a phone it keeps to one line
-// and scrolls sideways, so it stays one lozenge high.
-.vbar {
-  background: $color-surface;
-  border-bottom: 1px solid $color-border;
-}
-
-.vbar__inner {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
-  padding-top: 0.6rem;
-  padding-bottom: 0.6rem;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.vbar__title {
-  margin: 0;
-  font-size: 0.9rem;
-  white-space: nowrap;
-}
-
-.vbar__group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.vbar__group-title {
-  color: $color-text-muted;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.vbar__list {
-  display: flex;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.vbar__all {
-  margin-left: auto;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-
-  &:hover,
-  &:focus-visible {
-    text-decoration: underline;
-  }
-}
-
-// On a wide screen the bar wraps rather than scrolling, and so do a group's
-// lozenges, beside the group's name.
-@media (width >= 48rem) {
-  .vbar__inner {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
-
-  .vbar__group {
-    flex-shrink: 1;
-    align-items: flex-start;
-    min-width: 0;
-  }
-
-  // Level with the first row of lozenges.
-  .vbar__group-title {
-    line-height: 1.75rem;
-  }
-
-  .vbar__list {
-    flex-wrap: wrap;
-    min-width: 0;
-  }
-}
-
 // The panel of latest releases beside the screenshot on the home page.
 // Below 60rem it goes under the screenshot instead.
 .intro-media {
@@ -1078,12 +912,29 @@ $post-hover-padding: 1rem;
   display: flex;
   flex-direction: column;
   padding: 1rem 1.1rem;
-  background: $color-surface;
-  border: 2px solid $color-border;
+  background: $color-band-bg;
   border-radius: $radius;
 
   .lozenge {
     font-size: 0.8rem;
+  }
+
+  // The panel's own colour would hide the version, so it's a shade darker.
+  .lozenge__version {
+    background: $color-border;
+  }
+}
+
+// On a phone, a long name, version and date can be wider than the screen,
+// so the date can drop to a line of its own inside the lozenge.
+@media (width < 30rem) {
+  .vside .lozenge {
+    flex-wrap: wrap;
+    border-radius: 0.75rem;
+  }
+
+  .vside .lozenge__date {
+    border-left: 0;
   }
 }
 
