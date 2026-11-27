@@ -6,28 +6,45 @@ description: >-
   onwards, newest first.
 ---
 {% comment %}
-  jekyll-paginate builds this page once for every ten posts: /blog/, then
-  /blog/page2/ and so on (paginate and paginate_path in _config.yml). It
-  only paginates a file called index.html, which is why this isn't in pages/.
+  _plugins/blog_pages.rb builds this page once for each page of posts:
+  /blog/ with the newest ten, the first as a wide card, then /blog/page2/
+  and so on with nine each, in a grid of cards.
+
+  The links at the bottom go to the older and newer pages. With
+  JavaScript, load-more.js turns the older one into a Load more posts
+  button, which adds the next page's cards to this one.
 {% endcomment %}
-<div class="page blog">
+{% assign blog = page.blog %}
+<div class="blog">
   <h1 class="page__title">Blog</h1>
 
-  {% include post-list.html posts=paginator.posts %}
+  {% if blog.number == 1 and blog.posts.size > 0 %}
+    {% include post-feature.html post=blog.posts.first %}
+    {% assign offset = 1 %}
+  {% else %}
+    {% assign offset = 0 %}
+  {% endif %}
 
-  {% if paginator.total_pages > 1 %}
+  <ol class="post-cards" id="post-cards">
+    {% for post in blog.posts offset: offset %}
+      {% include post-card.html post=post %}
+    {% endfor %}
+  </ol>
+
+  {% if blog.total_pages > 1 %}
     <nav class="pagination" aria-label="Blog pages">
-      {% if paginator.previous_page %}
-        <a class="pagination__link" href="{{ paginator.previous_page_path | relative_url }}" rel="prev">
+      {% if blog.previous_path %}
+        <a class="pagination__link" href="{{ blog.previous_path | relative_url }}" rel="prev">
           <span aria-hidden="true">&larr;</span> Newer posts
         </a>
       {% endif %}
-      <span class="pagination__status">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
-      {% if paginator.next_page %}
-        <a class="pagination__link" href="{{ paginator.next_page_path | relative_url }}" rel="next">
+      <span class="pagination__status">Page {{ blog.number }} of {{ blog.total_pages }}</span>
+      {% if blog.next_path %}
+        <a class="pagination__link" href="{{ blog.next_path | relative_url }}" rel="next">
           Older posts <span aria-hidden="true">&rarr;</span>
         </a>
       {% endif %}
     </nav>
   {% endif %}
 </div>
+<script src="{{ '/assets/js/load-more.js' | relative_url }}" defer></script>

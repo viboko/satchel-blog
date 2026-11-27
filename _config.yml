@@ -17,15 +17,15 @@ contact:
 
 plugins:
   - jekyll-feed
-  - jekyll-paginate
   - jekyll-redirect-from
   - jekyll-sitemap
 
-# Blog posts live under /blog/, and are listed there, newest first, ten to
-# a page (blog/index.html).
+# Blog posts live under /blog/, and are listed there, newest first: ten on
+# the first page, then nine on each page after it, at /blog/page2/ and so
+# on (blog/index.html, split into pages by _plugins/blog_pages.rb).
 permalink: /blog/:year-:month-:day-:title/
-paginate: 10
-paginate_path: /blog/page:num/
+blog_first_page: 10
+blog_per_page: 9
 
 defaults:
   - scope:
