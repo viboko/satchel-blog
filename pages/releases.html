@@ -25,6 +25,9 @@ permalink: /releases/
     <img class="vgroup__icon" src="{{ group.icon | relative_url }}" alt="">
   {% endif %}
   <h2 id="{{ group_id }}">{{ group.group }}</h2>
+  {% if group.about %}
+    <p class="vgroup__about">{{ group.about }}</p>
+  {% endif %}
   {% if panel %}
     {% include version-links.html item=group name=group.group %}
   {% endif %}

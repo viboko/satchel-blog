@@ -31,7 +31,8 @@
 #               as /blog/2026-12-03-solid-blocks-0-1-0/
 #
 # A group with links of its own (github, for its repo, and docs) gets a
-# panel of its own on the Releases page, around its parts' cards.
+# panel of its own on the Releases page, around its parts' cards, with its
+# about under its name.
 
 - group: App
   parts:
@@ -45,6 +46,9 @@
 
 - group: Solid Accord
   icon: /assets/images/solid-accord-icon.svg
+  about: >-
+    Libraries that let an app save a child's work to their own Solid Pod, to
+    be shared only when the child and their guardian agree.
   github: https://github.com/viboko/solid-accord
   docs: https://solid-accord.viboko.dev/
   parts:
