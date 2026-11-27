@@ -279,17 +279,6 @@ main {
   gap: 1.5rem;
 }
 
-// Note linking to the ODI open call
-
-.application {
-  margin-top: 1.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.application__title {
-  margin-top: 0;
-}
-
 @media (width >= 48rem) {
   .callouts {
     grid-template-columns: repeat(2, 1fr);
