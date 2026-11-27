@@ -1,5 +1,5 @@
 {% comment %}
-  A part's release date. relative-dates.js turns a recent one into "today",
+  A release date. relative-dates.js turns a recent one into "today",
   "yesterday" or "4 days ago", keeping the full date as its tooltip.
 {% endcomment %}
-{% if include.part.date %}<time class="version-date" datetime="{{ include.part.date | date: '%Y-%m-%d' }}" data-relative>{{ include.part.date | date: '%-d %b %Y' }}</time>{% endif %}
+{% if include.date %}<time class="version-date" datetime="{{ include.date | date: '%Y-%m-%d' }}" data-relative>{{ include.date | date: '%-d %b %Y' }}</time>{% endif %}

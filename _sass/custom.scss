@@ -806,15 +806,6 @@ $post-hover-padding: 1rem;
   font-weight: 400;
 }
 
-.lozenge--link {
-  transition: border-color 0.15s ease;
-
-  &:hover,
-  &:focus-visible {
-    border-color: $color-accent;
-  }
-}
-
 .version-date {
   color: $color-text-muted;
   font-size: 0.85rem;
@@ -920,17 +911,13 @@ $post-hover-padding: 1rem;
   }
 }
 
-.vside__group-title {
-  margin: 0 0 0.4rem;
+.vside__title {
+  margin: 0 0 0.6rem;
   color: $color-accent;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-align: left;
   text-transform: uppercase;
-
-  & ~ & {
-    margin-top: 0.9rem;
-  }
 }
 
 .vside__list {
@@ -972,29 +959,6 @@ $post-hover-padding: 1rem;
   background: $color-surface;
   border: 2px solid $color-border;
   border-radius: $radius;
-  cursor: pointer;
-  scroll-margin-top: 1rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-
-  // Halfway between the border and the accent: there, but quieter than
-  // the selected card.
-  &:hover {
-    border-color: color-mix(in srgb, #{$color-border}, #{$color-accent});
-  }
-
-  // The selected card. release-select.js sets the class, and marks the
-  // page so that :target, which pushState doesn't move, stands aside.
-  // Without the script, :target does the job.
-  &.vreleases__part--selected,
-  :root:not(.release-select) &:target {
-    border-color: $color-accent;
-    box-shadow: 0 0 0 1px $color-accent;
-  }
-
-  // Its links keep their own pointer and text.
-  .version-links {
-    cursor: auto;
-  }
 }
 
 .vreleases__heading {

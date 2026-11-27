@@ -1,7 +1,15 @@
-# The parts of the project and the version of each that's out now, listed in
-# the panel beside the screenshot on the home page (_includes/versions-side.html)
-# and on the Releases page (pages/releases.html). Each part is versioned on its
-# own, so bump a part's version here when it's released.
+# The parts of the project and the version of each that's out now, shown on
+# the Releases page (pages/releases.html). Each part is versioned on its own,
+# so bump a part's version here when it's released, and move the version it
+# replaces to the top of its `earlier` list:
+#
+#   earlier:
+#     - version: 0.1.0
+#       date: 2026-11-20
+#
+# The panel beside the screenshot on the home page (_includes/versions-side.html)
+# lists the ten latest releases of any part, newest first, by full name,
+# taking in both the current versions and the earlier ones.
 #
 # Parts are grouped by what they are. A new kind of part, such as the sharing
 # dashboard and its agent, gets a group of its own; another app joins the App
