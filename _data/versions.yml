@@ -19,12 +19,19 @@
 # the dates here are placeholders, showing both a recent release ("2 days
 # ago") and an older one (a plain date).
 #
-# Every link is optional, and only shown when it's set:
-#   site:    where to try the part (apps only)
-#   release: the release, or the tag it was made from, on GitHub
-#   npm:     the package on npm
-#   post:    the blog post about this release, as a path on this site, such
-#            as /blog/2026-12-03-solid-blocks-0-1-0/
+# Every link is optional, and only shown when it's set. On the Releases page
+# they're shown in this order:
+#   site:       where to try the part (apps only)
+#   playground: where to try it out on a page of its own
+#   view:       a page that shows it for people, such as the vocabulary viewer
+#   release:    the release, or the tag it was made from, on GitHub
+#   docs:       its API reference
+#   npm:        the package on npm
+#   post:       the blog post about this release, as a path on this site, such
+#               as /blog/2026-12-03-solid-blocks-0-1-0/
+#
+# A group with links of its own (github, for its repo, and docs) gets a
+# panel of its own on the Releases page, around its parts' cards.
 
 - group: App
   parts:
@@ -38,6 +45,8 @@
 
 - group: Solid Accord
   icon: /assets/images/solid-accord-icon.svg
+  github: https://github.com/viboko/solid-accord
+  docs: https://solid-accord.viboko.dev/
   parts:
     - name: solid-accord-core
       title: core
@@ -45,6 +54,7 @@
       date: 2026-11-20
       about: What an app does with a child's Pod.
       release: https://github.com/viboko/solid-accord/releases/tag/core-v0.1.0
+      docs: https://solid-accord.viboko.dev/typedoc/modules/_viboko_solid-accord-core.html
       npm: https://www.npmjs.com/package/@viboko/solid-accord-core
     - name: solid-accord-browser
       title: browser
@@ -52,12 +62,15 @@
       date: 2026-11-20
       about: Signing in and saving, from a web page.
       release: https://github.com/viboko/solid-accord/releases/tag/browser-v0.1.0
+      docs: https://solid-accord.viboko.dev/typedoc/modules/_viboko_solid-accord-browser.html
       npm: https://www.npmjs.com/package/@viboko/solid-accord-browser
     - name: solid-save-button
       version: 0.1.0
       date: 2026-11-20
       about: A Save button for any app to use.
       release: https://github.com/viboko/solid-accord/releases/tag/save-button-v0.1.0
+      playground: https://solid-accord.viboko.dev/solid-save-button/
+      docs: https://solid-accord.viboko.dev/typedoc/modules/_viboko_solid-save-button.html
       npm: https://www.npmjs.com/package/@viboko/solid-save-button
     - name: solid-accord-vocabulary
       title: vocabulary
@@ -65,6 +78,8 @@
       date: 2026-11-20
       about: The shape a saved work's description meets.
       release: https://github.com/viboko/solid-accord/releases/tag/vocabulary-v0.1.0
+      view: https://solid-accord.viboko.dev/vocabulary/
+      docs: https://solid-accord.viboko.dev/typedoc/modules/_viboko_solid-accord-vocabulary.html
       npm: https://www.npmjs.com/package/@viboko/solid-accord-vocabulary
 
 - group: Fork
