@@ -4,9 +4,8 @@
 # own, so bump a part's version here when it's released.
 #
 # Parts are grouped by what they are. A new kind of part, such as the sharing
-# dashboard and its agent, gets a group of its own; another app, such as
-# haiku-pad, joins the App group (then Apps), and another fork joins Fork
-# (then Forks).
+# dashboard and its agent, gets a group of its own; another app joins the App
+# group (then Apps), and another fork joins Fork (then Forks).
 #
 # name is the part's full name, as its package or repo has it. title, if
 # set, is the shorter one shown instead, inside a group that already says
