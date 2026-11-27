@@ -1,0 +1,19 @@
+{% comment %}
+  The latest releases as a panel beside the home page's screenshot: each
+  group's name on the left, then its lozenges on the right, one per line.
+  Each lozenge links to its part on /releases/. Below the screenshot on a
+  narrow screen.
+{% endcomment %}
+<section class="vside" aria-label="Latest releases">
+  {% for group in site.data.versions %}
+    {% assign group_id = group.group | slugify | prepend: 'vside-' %}
+    <h2 id="{{ group_id }}" class="vside__group-title">{{ group.group }}</h2>
+    <ul class="vside__list" aria-labelledby="{{ group_id }}">
+      {% for part in group.parts %}
+        {% capture href %}{{ '/releases/' | relative_url }}#{{ part.name }}{% endcapture %}
+        <li>{% include version-lozenge.html part=part href=href date=true %}</li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+  <a class="vside__all" href="{{ '/releases/' | relative_url }}">All releases <span aria-hidden="true">&rarr;</span></a>
+</section>

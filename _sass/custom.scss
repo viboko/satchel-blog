@@ -912,12 +912,14 @@ $post-hover-padding: 1rem;
 // On a phone, a long name, version and date can be wider than the screen,
 // so the date can drop to a line of its own inside the lozenge.
 @media (width < 30rem) {
-  .vstrip .lozenge {
+  .vstrip .lozenge,
+  .vside .lozenge {
     flex-wrap: wrap;
     border-radius: 0.75rem;
   }
 
-  .vstrip .lozenge__date {
+  .vstrip .lozenge__date,
+  .vside .lozenge__date {
     border-left: 0;
   }
 }
@@ -1050,6 +1052,74 @@ $post-hover-padding: 1rem;
   .vbar__list {
     flex-wrap: wrap;
     min-width: 0;
+  }
+}
+
+// The panel of latest releases beside the screenshot on the home page.
+// Below 60rem it goes under the screenshot instead.
+.intro-media {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 2.5rem;
+
+  .screenshot {
+    margin: 0 auto;
+  }
+}
+
+@media (width >= 60rem) {
+  .intro-media {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.vside {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.1rem;
+  background: $color-surface;
+  border: 2px solid $color-border;
+  border-radius: $radius;
+
+  .lozenge {
+    font-size: 0.8rem;
+  }
+}
+
+.vside__group-title {
+  margin: 0 0 0.4rem;
+  color: $color-accent;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+
+  & ~ & {
+    margin-top: 0.9rem;
+  }
+}
+
+.vside__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vside__all {
+  align-self: flex-end;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
   }
 }
 
