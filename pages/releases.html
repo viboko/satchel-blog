@@ -36,7 +36,8 @@ permalink: /releases/
           <img class="vreleases__icon" src="{{ part.icon | relative_url }}" alt="">
         {% endif %}
         <h3 class="vreleases__heading">
-          {% include version-lozenge.html part=part %}
+          {% capture part_href %}#{{ part.name }}{% endcapture %}
+          {% include version-lozenge.html part=part href=part_href %}
         </h3>
         {% if part.date %}
           <p class="vreleases__date">Released {{ part.date | date: '%-d %B %Y' }}</p>
@@ -48,3 +49,5 @@ permalink: /releases/
   </ul>
   {% if panel %}</section>{% endif %}
 {% endfor %}
+
+<script src="{{ '/assets/js/release-select.js' | relative_url }}" defer></script>

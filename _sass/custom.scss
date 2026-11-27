@@ -983,10 +983,28 @@ $post-hover-padding: 1rem;
   background: $color-surface;
   border: 2px solid $color-border;
   border-radius: $radius;
+  cursor: pointer;
   scroll-margin-top: 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
-  &:target {
+  // Halfway between the border and the accent: there, but quieter than
+  // the selected card.
+  &:hover {
+    border-color: color-mix(in srgb, #{$color-border}, #{$color-accent});
+  }
+
+  // The selected card. release-select.js sets the class, and marks the
+  // page so that :target, which pushState doesn't move, stands aside.
+  // Without the script, :target does the job.
+  &.vreleases__part--selected,
+  :root:not(.release-select) &:target {
     border-color: $color-accent;
+    box-shadow: 0 0 0 1px $color-accent;
+  }
+
+  // Its links keep their own pointer and text.
+  .version-links {
+    cursor: auto;
   }
 }
 
