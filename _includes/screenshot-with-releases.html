@@ -1,0 +1,9 @@
+{% comment %}
+  The home page's screenshot, with the panel of latest releases beside it
+  (versions-side.html). Takes the same src, alt and caption as
+  screenshot.html.
+{% endcomment %}
+<div class="intro-media">
+  {% include screenshot.html src=include.src alt=include.alt caption=include.caption %}
+  {% include versions-side.html %}
+</div>

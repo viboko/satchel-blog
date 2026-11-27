@@ -1,13 +1,13 @@
 ---
 layout: home
 description: >-
-  A prototype that lets a child's Scratch projects be saved to their own
+  A project that lets a child's Scratch projects be saved to their own
   personal Solid Pod, with sharing decided by the child and their guardian
   together instead of Scratch's all-or-nothing switch.
 permalink: /
 ---
 
-**Satchel** (working title) is a prototype that brings
+**Satchel** is a project that brings
 [Solid](https://solidproject.org/){:target="_blank" rel="noopener"} storage to
 [Scratch](https://scratch.mit.edu/){:target="_blank" rel="noopener"} projects: a child's
 projects are saved to their own personal Pod, instead of living only inside
@@ -19,4 +19,4 @@ not" switch on the Scratch website. A small, replaceable agent carries out
 their decisions,
 without ever holding the children's work or anyone's password.
 
-{% include screenshot.html src="/assets/images/save-to-pod.webp" alt="A block-based coding editor with a project called hippo-walk open: a purple hippo stands on a path by a pond, and a Connect my Pod panel below the Save button asks for a WebID to save the project to a Solid Pod." caption="Mock-up of saving a project to your Solid Pod." %}
+{% include screenshot-with-releases.html src="/assets/images/save-to-pod.webp" alt="A block-based coding editor with a project called hippo-walk open: a purple hippo stands on a path by a pond, and a Connect my Pod panel below the Save button asks for a WebID to save the project to a Solid Pod." caption="Mock-up of saving a project to your Solid Pod." %}

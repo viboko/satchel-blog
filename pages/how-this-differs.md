@@ -61,7 +61,3 @@ guardian are separate parties, a guardian is a recorded relationship rather
 than something inferred from being a parent, and a share only takes effect
 when both agree, with either able to revoke it. The full model is in
 [Satchel: Solid storage for Scratch projects](/what-is-satchel/).
-
-Decentralised storage removes the single-point-of-trust failure mode, but
-it doesn't by itself solve, for example, who holds a young child's Pod
-credentials or what happens if a family loses them.

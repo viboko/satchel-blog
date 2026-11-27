@@ -1,0 +1,28 @@
+{% comment %}
+  The newest post, as a wide card at the top of the blog: its date, title
+  and description, beside its picture. A post's picture is `image` in its
+  front matter, described by `image_alt`. Without one, the card shows the
+  Satchel logo.
+{% endcomment %}
+{% assign post = include.post %}
+<article class="post-feature">
+  <div class="post-feature__text">
+    <p class="post-feature__kicker">
+      Latest <span aria-hidden="true">&middot;</span>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date_to_long_string: 'ordinal', 'UK' }}</time>
+    </p>
+    <h2 class="post-feature__title">
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </h2>
+    {% if post.description %}
+      <p class="post-feature__summary">{{ post.description }}</p>
+    {% endif %}
+  </div>
+  {% if post.image %}
+    <img class="post-feature__image" src="{{ post.image | relative_url }}" alt="{{ post.image_alt }}">
+  {% else %}
+    <div class="post-feature__image post-feature__image--default">
+      <img src="{{ '/assets/images/satchel-logo.svg' | relative_url }}" alt="">
+    </div>
+  {% endif %}
+</article>
