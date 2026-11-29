@@ -22,9 +22,7 @@
 # icon, on a group, is shown under its heading on the Releases page, and on
 # a part, at the top of its card.
 #
-# date is the day the version was released. Until the first releases are out,
-# the dates here are placeholders, showing both a recent release ("2 days
-# ago") and an older one (a plain date).
+# date is the day the version was released.
 #
 # Every link is optional, and only shown when it's set. On the Releases page
 # they're shown in this order:
@@ -46,10 +44,11 @@
     - name: solid-blocks
       icon: /assets/images/solid-blocks-icon.svg
       version: 0.1.0
-      date: 2026-11-24
+      date: 2026-11-30
       about: The block-based editor that saves to your Pod.
       site: https://solid-blocks.viboko.dev/
       release: https://github.com/viboko/solid-blocks/releases/tag/v0.1.0
+      post: /blog/2026-11-30-satchel-v0-1-is-live/
 
 - group: Solid Accord
   icon: /assets/images/solid-accord-icon.svg
@@ -62,33 +61,37 @@
     - name: solid-accord-core
       title: core
       version: 0.1.0
-      date: 2026-11-20
+      date: 2026-11-30
       about: An app's Client ID Document, and the Vite plugin that serves it.
       release: https://github.com/viboko/solid-accord/releases/tag/core-v0.1.0
+      post: /blog/2026-11-30-satchel-v0-1-is-live/
       docs: https://solid-accord.viboko.dev/typedoc/modules/_viboko_solid-accord-core.html
       npm: https://www.npmjs.com/package/@viboko/solid-accord-core
     - name: solid-accord-browser
       title: browser
       version: 0.1.0
-      date: 2026-11-20
+      date: 2026-11-30
       about: Everything an app does with a child's Pod, from a web page.
       release: https://github.com/viboko/solid-accord/releases/tag/browser-v0.1.0
+      post: /blog/2026-11-30-satchel-v0-1-is-live/
       docs: https://solid-accord.viboko.dev/typedoc/modules/_viboko_solid-accord-browser.html
       npm: https://www.npmjs.com/package/@viboko/solid-accord-browser
     - name: solid-save-button
       version: 0.1.0
-      date: 2026-11-20
+      date: 2026-11-30
       about: A Save button for any app to use.
       release: https://github.com/viboko/solid-accord/releases/tag/save-button-v0.1.0
+      post: /blog/2026-11-30-satchel-v0-1-is-live/
       playground: https://solid-accord.viboko.dev/solid-save-button/
       docs: https://solid-accord.viboko.dev/typedoc/modules/_viboko_solid-save-button.html
       npm: https://www.npmjs.com/package/@viboko/solid-save-button
     - name: solid-accord-vocabulary
       title: vocabulary
       version: 0.1.0
-      date: 2026-11-20
+      date: 2026-11-30
       about: The shape a saved work's description meets.
       release: https://github.com/viboko/solid-accord/releases/tag/vocabulary-v0.1.0
+      post: /blog/2026-11-30-satchel-v0-1-is-live/
       view: https://solid-accord.viboko.dev/vocabulary/
       docs: https://solid-accord.viboko.dev/typedoc/modules/_viboko_solid-accord-vocabulary.html
       npm: https://www.npmjs.com/package/@viboko/solid-accord-vocabulary
@@ -97,6 +100,7 @@
   parts:
     - name: scratch-editor
       version: 15.3.0-satchel.1
-      date: 2026-11-03
+      date: 2026-11-30
       about: The fork of the Scratch editor, with hooks for an app to use.
       release: https://github.com/viboko/scratch-editor/releases/tag/v15.3.0-satchel.1
+      post: /blog/2026-11-30-satchel-v0-1-is-live/

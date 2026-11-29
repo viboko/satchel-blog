@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.024 --> 00:00:04.744
+Let's demo how we can save a coding project to a Solid Pod with Solid Blocks.
+
+00:00:06.856 --> 00:00:11.656
+Here's a brand new Solid server, running locally. First, let's sign up for an account.
+
+00:00:12.105 --> 00:00:15.385
+Now we create a Pod, and call it my-pod.
+
+00:00:15.786 --> 00:00:20.466
+The Pod comes with a Web ID. That's our identity on the Solid web.
+
+00:00:22.999 --> 00:00:29.519
+Over to Solid Blocks! It's a coding editor, built on Scratch's open-source editor, that saves to Solid.
+
+00:00:29.919 --> 00:00:32.639
+Let's load a project from the computer.
+
+00:00:33.040 --> 00:00:36.200
+Now, click the green flag, and the hippo walks forward.
+
+00:00:37.607 --> 00:00:42.647
+To begin with, the editor saves in the browser. Let's connect our Pod instead.
+
+00:00:43.594 --> 00:00:47.434
+All it needs is our Web ID, so it knows where to log us in.
+
+00:00:48.485 --> 00:00:53.445
+The Solid server checks with us: is Solid Blocks allowed to save here?
+
+00:00:54.149 --> 00:00:55.429
+Yes, it is.
+
+00:00:56.541 --> 00:01:01.701
+And it's saved, straight to the Pod. We're back in the editor, right where we left off.
+
+00:01:03.603 --> 00:01:10.963
+The important thing is that now the project isn't locked inside the editor. Any Solid app can reach it. Let's try a file manager.
+
+00:01:12.005 --> 00:01:15.845
+Same Web ID, same Pod. Let's authorize the file manager.
+
+00:01:16.763 --> 00:01:19.283
+Now let's browse the contents of the Pod.
+
+00:01:19.728 --> 00:01:22.768
+Then, we'll look inside the solid-blocks container.
+
+00:01:23.196 --> 00:01:25.756
+Each project gets a container of its own.
+
+00:01:26.223 --> 00:01:29.983
+Here's the project itself, and beside it, a little file that describes it.
+
+00:01:30.438 --> 00:01:35.838
+The file manager doesn't know what an sb3 file is. But actually, it's just a zip.
+
+00:01:36.258 --> 00:01:38.578
+So let's download it from the Pod…
+
+00:01:42.523 --> 00:01:44.723
+and open it with an ordinary zip tool.
+
+00:01:45.253 --> 00:01:49.133
+Inside, there's the project, and every costume and sound it uses.
+
+00:01:49.684 --> 00:01:52.844
+The project file holds the scripts and the variables.
+
+00:01:53.300 --> 00:01:57.260
+And the costumes are just ordinary pictures. Here's the hippo character.
+
+00:01:58.673 --> 00:02:03.233
+So the whole project lives in the user's own Pod, open to any app they choose.
