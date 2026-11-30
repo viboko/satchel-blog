@@ -7,7 +7,7 @@ description: >-
 permalink: /cla/v1/
 ---
 
-**Version 1, 26 November 2026.** If this text ever changes, it gets a new
+**Version 1, 30 November 2026.** If this text ever changes, it gets a new
 version at a new address, and this one stays here unchanged.
 
 Thank you for contributing. Before your first pull request to one of
@@ -31,11 +31,11 @@ permission, not ownership.
 
 In this agreement, "we" and "us" mean Viboko, the business name of the
 person who maintains the repositories at [github.com/viboko](https://github.com/viboko){:target="_blank" rel="noopener"},
-or whoever this agreement is transferred to under section 8. Viboko isn't a
-company yet. "You" means the person agreeing to it. A "contribution" is
-anything you submit to one of those repositories, such as code,
-documentation, images or other material, by a pull request, an issue, a
-comment or any other way that's meant for inclusion.
+or whoever this agreement is transferred to under section 8. "You" means
+the person agreeing to it. A "contribution" is anything you submit to one of
+those repositories, such as code, documentation, images or other material,
+by a pull request, an issue, a comment or any other way that's meant for
+inclusion.
 
 1. **Copyright licence.** You give us, and anyone who receives the software
    from us, a permanent, worldwide, non-exclusive, free and irrevocable
