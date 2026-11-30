@@ -49,9 +49,10 @@ with a different Solid app:
 
 ## What Solid Blocks does
 
-Solid Blocks is built on Scratch's open-source editor, so anyone who has
-used Scratch will feel at home in it. It isn't affiliated with Scratch or
-the Scratch Foundation.
+This is version 0.1, and it's deliberately small. It does one thing, saving
+a child's project to their own Pod, and tries to do it well. Everything
+else comes in later releases, one small step at a time, and anything may
+change before 1.0.
 
 - **It saves in the browser to begin with**, so nothing is lost before a
   Pod is connected.
@@ -65,13 +66,6 @@ the Scratch Foundation.
   file, and a small file that describes it, so other Solid apps can find it.
 - **Nothing goes to a server of mine.** The project goes straight from the
   browser to the Pod.
-
-## A very first version
-
-This is version 0.1, and it's deliberately small. It does one thing, saving
-a child's project to their own Pod, and tries to do it well. Everything
-else comes in later releases, one small step at a time, and anything may
-change before 1.0.
 
 ## What's released
 
