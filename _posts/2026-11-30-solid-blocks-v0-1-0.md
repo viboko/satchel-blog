@@ -75,41 +75,23 @@ change before 1.0.
 
 ## What's released
 
-Six parts, each released and versioned on its own:
+Six parts, each released and versioned on its own. First, the app itself:
 
-<!-- The logos sit beside the names, so they need no alt text of their own -->
-<!-- markdownlint-disable MD045 -->
+<!-- markdownlint-disable MD033 -->
 
-- ![](/assets/images/solid-blocks-icon.svg){: .release-logo}
-  **[Solid Blocks](https://solid-blocks.viboko.dev/){:target="_blank" rel="noopener"} v0.1.0**,
-  the app itself. Its code is at
-  [viboko/solid-blocks](https://github.com/viboko/solid-blocks){:target="_blank" rel="noopener"}.
-- ![](/assets/images/solid-accord-icon.svg){: .release-logo}
-  **[Solid Accord](https://solid-accord.viboko.dev/){:target="_blank" rel="noopener"}**,
-  the libraries that do the Solid work, at
-  [viboko/solid-accord](https://github.com/viboko/solid-accord){:target="_blank" rel="noopener"}.
-  They know nothing about Scratch, so any app that saves a child's work can
-  use them. Four packages, all on npm:
-  - [`@viboko/solid-accord-core`](https://www.npmjs.com/package/@viboko/solid-accord-core){:target="_blank" rel="noopener"}
-    0.1.0: an app's Client ID Document, which tells a Solid provider who
-    the app is, and the Vite plugin that serves it.
-  - [`@viboko/solid-accord-browser`](https://www.npmjs.com/package/@viboko/solid-accord-browser){:target="_blank" rel="noopener"}
-    0.1.0: everything an app does with a child's Pod, from a web page:
-    logging in, keeping the work safe while the page goes to log in, and
-    saving it.
-  - [`@viboko/solid-save-button`](https://www.npmjs.com/package/@viboko/solid-save-button){:target="_blank" rel="noopener"}
-    0.1.0: the Save button, for any app to use, which you can
-    [try in its playground](https://solid-accord.viboko.dev/solid-save-button/){:target="_blank" rel="noopener"}.
-  - [`@viboko/solid-accord-vocabulary`](https://www.npmjs.com/package/@viboko/solid-accord-vocabulary){:target="_blank" rel="noopener"}
-    0.1.0: what the little file describing a work says, so that any app can
-    read it, with a
-    [page that explains it](https://solid-accord.viboko.dev/vocabulary/){:target="_blank" rel="noopener"}.
-- **[scratch-editor](https://github.com/viboko/scratch-editor){:target="_blank" rel="noopener"}
-  v15.3.0-satchel.1**, a fork of Scratch's editor with a few small, generic
-  hooks that let an app like Solid Blocks embed it. Its version is
-  Scratch's own, 15.3.0, with a counter on the end.
+<ul class="vreleases">{% include release-part.html name="solid-blocks" %}</ul>
 
-<!-- markdownlint-enable MD045 -->
+Then the libraries it's built on, which do the Solid work. They know nothing
+about Scratch, so any app that saves a child's work can use them:
+
+{% include release-group.html name="Solid Accord" level=3 %}
+
+And the fork of Scratch's editor that Solid Blocks embeds. Its version is
+Scratch's own, 15.3.0, with a counter on the end:
+
+<ul class="vreleases">{% include release-part.html name="scratch-editor" %}</ul>
+
+<!-- markdownlint-enable MD033 -->
 
 The [Releases](/releases/) page lists every part, with its latest version
 and links to its code, its docs and its package.

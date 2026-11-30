@@ -1,0 +1,35 @@
+{% comment %}
+  A group from _data/versions.yml with its parts' cards. A group with links
+  of its own gets a panel around its parts. Takes `group`, or `name` to find
+  it by its name, and `level`, its heading's level (2 if not given; its
+  parts' are one lower). `heading` false leaves out the icon and heading of
+  a group without a panel, as a post does.
+{% endcomment %}
+{%- assign group = include.group -%}
+{%- if include.name -%}
+  {%- assign group = site.data.versions | where: 'group', include.name | first -%}
+{%- endif -%}
+{%- assign level = include.level | default: 2 -%}
+{%- assign part_level = level | plus: 1 -%}
+{%- if group.github or group.docs -%}
+  {%- assign panel = true -%}
+{%- else -%}
+  {%- assign panel = false -%}
+{%- endif -%}
+{%- assign group_id = group.group | slugify -%}
+{%- if panel or include.heading != false -%}
+  {%- assign show_heading = true -%}
+{%- else -%}
+  {%- assign show_heading = false -%}
+{%- endif -%}
+{% if panel %}<section class="vgroup" aria-labelledby="{{ group_id }}">{% endif %}
+  {% if show_heading %}
+    {% if group.icon %}<img class="vgroup__icon" src="{{ group.icon | relative_url }}" alt="">{% endif %}
+    <h{{ level }} class="vgroup__heading" id="{{ group_id }}">{{ group.group }}</h{{ level }}>
+    {% if group.about %}<p class="vgroup__about">{{ group.about }}</p>{% endif %}
+  {% endif %}
+  {% if panel %}{% include version-links.html item=group name=group.group %}{% endif %}
+  <ul class="vreleases">
+    {% for part in group.parts %}{% include release-part.html part=part level=part_level %}{% endfor %}
+  </ul>
+{% if panel %}</section>{% endif %}

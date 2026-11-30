@@ -983,7 +983,7 @@ $post-hover-padding: 1rem;
   background: $color-band-bg;
   border-radius: $radius;
 
-  h2 {
+  .vgroup__heading {
     margin: 0 0 0.5rem;
   }
 
@@ -1018,14 +1018,6 @@ $post-hover-padding: 1rem;
   margin: 0 0 0.75rem;
 }
 
-// A part's logo in a post, just before its name.
-.page__content .release-logo {
-  display: inline-block;
-  width: auto;
-  height: 1.75em;
-  margin: 0 0.4em 0 0;
-  vertical-align: middle;
-}
 
 
 // The blog: the newest post as a wide card, then the rest in a grid of
@@ -1111,6 +1103,12 @@ $post-hover-padding: 1rem;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 0.5rem;
+}
+
+// A thin line around a post's own picture, so a pale screenshot doesn't
+// fade into the card.
+img.post-feature__image {
+  border: 1px solid $color-border;
 }
 
 .post-feature__image--default {

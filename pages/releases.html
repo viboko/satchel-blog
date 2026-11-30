@@ -13,42 +13,5 @@ permalink: /releases/
 </p>
 
 {% for group in site.data.versions %}
-  {% comment %} A group with links of its own gets a panel around its parts. {% endcomment %}
-  {% if group.github or group.docs %}
-    {% assign panel = true %}
-  {% else %}
-    {% assign panel = false %}
-  {% endif %}
-  {% assign group_id = group.group | slugify %}
-  {% if panel %}<section class="vgroup" aria-labelledby="{{ group_id }}">{% endif %}
-  {% if group.icon %}
-    <img class="vgroup__icon" src="{{ group.icon | relative_url }}" alt="">
-  {% endif %}
-  <h2 id="{{ group_id }}">{{ group.group }}</h2>
-  {% if group.about %}
-    <p class="vgroup__about">{{ group.about }}</p>
-  {% endif %}
-  {% if panel %}
-    {% include version-links.html item=group name=group.group %}
-  {% endif %}
-  <ul class="vreleases">
-    {% for part in group.parts %}
-      {% assign part_title = part.title | default: part.name %}
-      {% capture part_name %}{{ part_title }} v{{ part.version }}{% endcapture %}
-      <li class="vreleases__part">
-        {% if part.icon %}
-          <img class="vreleases__icon" src="{{ part.icon | relative_url }}" alt="">
-        {% endif %}
-        <h3 class="vreleases__heading">
-          {% include version-lozenge.html name=part_title version=part.version %}
-        </h3>
-        {% if part.date %}
-          <p class="vreleases__date">Released {{ part.date | date: '%-d %B %Y' }}</p>
-        {% endif %}
-        <p class="vreleases__about">{{ part.about }}</p>
-        {% include version-links.html item=part name=part_name %}
-      </li>
-    {% endfor %}
-  </ul>
-  {% if panel %}</section>{% endif %}
+  {% include release-group.html group=group %}
 {% endfor %}
