@@ -1,0 +1,23 @@
+{% comment %}
+  One part's card, as an item of a `vreleases` list: its icon, name and
+  version, date, about and links, from _data/versions.yml. Takes `part`, or
+  `name` to find it by its full name, and `level`, its heading's level (3
+  if not given). A "Blog post" link to the page it's on is left out.
+{% endcomment %}
+{%- assign part = include.part -%}
+{%- if include.name -%}
+  {%- for group in site.data.versions -%}
+    {%- assign found = group.parts | where: 'name', include.name | first -%}
+    {%- if found -%}{%- assign part = found -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign level = include.level | default: 3 -%}
+{%- assign part_title = part.title | default: part.name -%}
+{%- capture part_name -%}{{ part_title }} v{{ part.version }}{%- endcapture -%}
+<li class="vreleases__part">
+  {% if part.icon %}<img class="vreleases__icon" src="{{ part.icon | relative_url }}" alt="">{% endif %}
+  <h{{ level }} class="vreleases__heading">{% include version-lozenge.html name=part_title version=part.version %}</h{{ level }}>
+  {% if part.date %}<p class="vreleases__date">Released {{ part.date | date: '%-d %B %Y' }}</p>{% endif %}
+  <p class="vreleases__about">{{ part.about }}</p>
+  {% include version-links.html item=part name=part_name %}
+</li>
