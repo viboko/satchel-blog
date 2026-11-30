@@ -1,0 +1,17 @@
+---
+layout: page
+title: Releases
+description: >-
+  Every part of Satchel that's been released, with its current version, when
+  it came out, and where to find it.
+permalink: /releases/
+---
+<p>
+  Satchel is made of several parts, each released on its own. These are the
+  versions out now. They're all early versions, so anything may change
+  before 1.0.
+</p>
+
+{% for group in site.data.versions %}
+  {% include release-group.html group=group %}
+{% endfor %}

@@ -39,7 +39,7 @@ That control is shared and bounded rather than blanket ownership: a child's
 Pod stays structurally separate from a parent's, a guardian is a recorded
 relationship rather than an assumed one, and a share needs both the child's
 and the guardian's agreement. See [Satchel: Solid storage for
-Scratch projects](/what-is-satchel/) for how that works in the prototype.
+Scratch projects](/what-is-satchel/) for how that works.
 
 ## What Satchel will produce that others can use
 
@@ -47,7 +47,7 @@ Satchel is not a general-purpose "Solid SDK" — that would promise more than
 a prototype can responsibly deliver. It will produce three concrete things
 another platform could pick up:
 
-- **A reusable core package.** Everything that isn't specific to Scratch —
+- **A reusable package.** Everything that isn't specific to Scratch —
   where a piece of work lives in a Pod, saving and loading it, share
   requests, decisions, guardian links, and the rule that decides whether a
   share is approved — packaged under an MIT licence. A different tool

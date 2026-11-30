@@ -1,0 +1,5 @@
+{% comment %}
+  A part's name and version as one lozenge, with its release date as an
+  optional third segment. Takes `name`, `version` and, optionally, `date`.
+{% endcomment %}
+<span class="lozenge"><span class="lozenge__name">{{ include.name }}</span><span class="lozenge__version">v{{ include.version }}</span>{% if include.date %}<span class="lozenge__date">{% include version-date.html date=include.date %}</span>{% endif %}</span>

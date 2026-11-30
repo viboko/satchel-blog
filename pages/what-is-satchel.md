@@ -31,7 +31,7 @@ Jump to: [What's being built](#built) &middot;
 
 ## What's being built {#built}
 
-1. **Solid Pod save and load, in satchel-blocks.** An editor built on top of
+1. **Solid Pod save and load, in solid-blocks.** An editor built on top of
    [scratch-editor](https://github.com/scratchfoundation/scratch-editor){:target="_blank" rel="noopener"},
    the open-source project behind the Scratch editor — specifically its
    `scratch-gui` package — rather than a separate editor written from
@@ -77,7 +77,7 @@ Jump to: [What's being built](#built) &middot;
 
 ## How it fits together {#architecture}
 
-Three apps, a shared core package, and the Pods. The editor and dashboard
+Three apps, a shared package, and the Pods. The editor and dashboard
 run in the user's browser and act as whoever is logged in; the agent runs on
 a server and acts as itself. Everyone, the agent included, logs in through
 an ordinary Solid server, which also stores the Pods and enforces their
@@ -89,10 +89,10 @@ app reads, writes or sends.
 <div class="mermaid">
 flowchart LR
     accTitle: How Satchel's components depend on each other
-    accDescr: Three apps (satchel-blocks, the Satchel dashboard and the Satchel agent) all use a shared core package and vocabulary. The editor saves and loads projects in the child's Pod. The dashboard writes requests and decisions into the child's and guardian's Pods, and registers and pings the agent. The agent reads the child's and guardian's Pods, writes access grants and log entries into the child's Pod, keeps its registry in its own Pod, and tells people about shares through a Solid inbox message or by email.
+    accDescr: Three apps (solid-blocks, the Satchel dashboard and the Satchel agent) all use a shared core package and vocabulary. The editor saves and loads projects in the child's Pod. The dashboard writes requests and decisions into the child's and guardian's Pods, and registers and pings the agent. The agent reads the child's and guardian's Pods, writes access grants and log entries into the child's Pod, keeps its registry in its own Pod, and tells people about shares through a Solid inbox message or by email.
 
     subgraph apps["Apps in the browser"]
-        Editor["satchel-blocks<br/>(editor + adapter)"]
+        Editor["solid-blocks<br/>(editor + adapter)"]
         Dashboard["Satchel dashboard"]
     end
 
@@ -184,10 +184,10 @@ sequenceDiagram
 <div class="mermaid">
 sequenceDiagram
     accTitle: The child creates and saves a project
-    accDescr: The child logs in from satchel-blocks. The editor sends them to their own Solid login page and gets back a short-lived token for the child's identity; Satchel never sees the password. When the child saves, the editor turns the project into a Scratch file and the core package writes it, with a small description and thumbnail, into its own folder in the child's Pod. The Pod checks that the child is its owner and accepts it.
+    accDescr: The child logs in from solid-blocks. The editor sends them to their own Solid login page and gets back a short-lived token for the child's identity; Satchel never sees the password. When the child saves, the editor turns the project into a Scratch file and the core package writes it, with a small description and thumbnail, into its own folder in the child's Pod. The Pod checks that the child is its owner and accepts it.
     autonumber
     actor Child
-    participant Editor as satchel-blocks
+    participant Editor as solid-blocks
     participant Core as Core package
     participant IdP as Child's Solid login
     participant CPod as Child's Pod
@@ -284,10 +284,10 @@ sequenceDiagram
 <div class="mermaid">
 sequenceDiagram
     accTitle: The Code Club opens the project
-    accDescr: The club leader opens the link from the notification, logs in to satchel-blocks as the Code Club, and the editor asks the child's Pod for the project. The Pod checks its access rules. If the grant exists, the project loads and runs on the projector, read-only. If there's no grant yet, or it has been taken away, the Pod refuses and the editor says the club doesn't have access.
+    accDescr: The club leader opens the link from the notification, logs in to solid-blocks as the Code Club, and the editor asks the child's Pod for the project. The Pod checks its access rules. If the grant exists, the project loads and runs on the projector, read-only. If there's no grant yet, or it has been taken away, the Pod refuses and the editor says the club doesn't have access.
     autonumber
     actor Leader as Club leader
-    participant Editor as satchel-blocks
+    participant Editor as solid-blocks
     participant CPod as Child's Pod
 
     Leader->>Editor: Open the link, log in as the Code Club
@@ -410,13 +410,10 @@ sequenceDiagram
   while only one of them has actually linked as their guardian — perhaps
   because onboarding happened through one parent's account. If the second
   parent tries to approve a share, it doesn't count, because family relation
-  and guardianship are two separate, independently recorded facts. See the
-  [Sovrin Foundation's guardianship model](https://sovrin.org/on-guardianship-in-self-sovereign-identity/){:target="_blank" rel="noopener"}.
+  and guardianship are two separate, independently recorded facts.
 - **A record of who decided what, and when.** Every request, approval,
   refusal and revocation is kept, not overwritten, alongside a log of every
-  grant the agent made or removed. That's a direct application of a
-  guardianship duty the same Sovrin model sets out: keep records of actions
-  taken on a dependent's behalf.
+  grant the agent made or removed.
 
 ## Built on existing vocabularies {#vocabularies}
 
@@ -452,7 +449,7 @@ three licences:
 | Licence | Applies to | Why |
 | --- | --- | --- |
 | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html){:target="_blank" rel="noopener"} | The editor | It's a fork of Scratch's `scratch-editor` monorepo, which is itself AGPL-3.0, so the fork has to be too. |
-| [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html){:target="_blank" rel="noopener"} | satchel-blocks, the app | It isn't a fork: its code is new. But it's built together with the editor into one program, so the app as a whole comes under the editor's AGPL. |
+| [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html){:target="_blank" rel="noopener"} | solid-blocks, the app | It isn't a fork: its code is new. But it's built together with the editor into one program, so the app as a whole comes under the editor's AGPL. |
 | [MIT](https://opensource.org/license/mit){:target="_blank" rel="noopener"} | The packages an app builds in: core, the browser client and the Save button | They include no Scratch code, and other apps build them into their own, so a permissive licence lets another tool pick up the pattern without taking on the AGPL's obligations. |
 | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html){:target="_blank" rel="noopener"} | The dashboard and the agent | They include no Scratch code either, but they run as services that carry out children's sharing decisions. The AGPL keeps them open: anyone who runs a changed version for others has to share their changes. |
 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){:target="_blank" rel="noopener"} and [MIT](https://opensource.org/license/mit){:target="_blank" rel="noopener"} | The vocabulary package | Its Turtle files, the vocabulary and the shapes a work's description has to meet, are CC BY 4.0, like the documentation. The code in it that checks a description against those shapes is MIT, like core. |
