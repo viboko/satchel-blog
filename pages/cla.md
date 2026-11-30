@@ -7,7 +7,7 @@ description: >-
 permalink: /cla/v1/
 ---
 
-**Version 1, 26 November 2026.** If this text ever changes, it gets a new
+**Version 1, 30 November 2026.** If this text ever changes, it gets a new
 version at a new address, and this one stays here unchanged.
 
 Thank you for contributing. Before your first pull request to one of
