@@ -1018,6 +1018,15 @@ $post-hover-padding: 1rem;
   margin: 0 0 0.75rem;
 }
 
+// A part's logo in a post, just before its name.
+.page__content .release-logo {
+  display: inline-block;
+  width: auto;
+  height: 1.75em;
+  margin: 0 0.4em 0 0;
+  vertical-align: middle;
+}
+
 
 // The blog: the newest post as a wide card, then the rest in a grid of
 // cards, three to a row on a wide screen. Each card opens its post from

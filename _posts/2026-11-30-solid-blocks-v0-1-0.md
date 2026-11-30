@@ -1,8 +1,8 @@
 ---
-title: Satchel v0.1 is live
+title: Solid Blocks v0.1.0
 description: >-
-  The first public version of Satchel is out: Solid Blocks, a block-based
-  coding editor that saves a child's projects to their own Solid Pod, live
+  Satchel's first public release is out: Solid Blocks, a block-based coding
+  editor that saves a child's projects to their own Solid Pod, live
   for anyone to try, and the libraries it's built on, on npm.
 image: /assets/images/2026-11-30-solid-blocks-saved.webp
 image_alt: >-
@@ -10,7 +10,7 @@ image_alt: >-
   button shows a tick, beside the icon that says saves go to the Pod.
 ---
 
-Satchel's first public version is out. You can try
+Satchel's first public release is out. You can try
 [Solid Blocks](https://solid-blocks.viboko.dev/){:target="_blank" rel="noopener"},
 a block-based coding editor that saves a child's projects to their own
 [Solid](https://solidproject.org/){:target="_blank" rel="noopener"} Pod,
@@ -21,13 +21,13 @@ with a different Solid app:
 
 <!-- markdownlint-disable MD033 -->
 
-{% assign demo_video = '/assets/videos/2026-11-30-solid-blocks-demo.mp4' | versioned_url %}
+{% assign demo_video = '/assets/videos/solid-blocks-v0.1.0-save-to-pod.mp4' | versioned_url %}
 <figure class="video">
   <video controls preload="metadata" width="1280" height="800"
-         poster="{{ '/assets/videos/2026-11-30-solid-blocks-demo-poster.webp' | versioned_url }}">
+         poster="{{ '/assets/videos/solid-blocks-v0.1.0-save-to-pod-poster.webp' | versioned_url }}">
     <source src="{{ demo_video }}" type="video/mp4">
     <track kind="captions" srclang="en" label="English"
-           src="{{ '/assets/videos/2026-11-30-solid-blocks-demo.vtt' | versioned_url }}">
+           src="{{ '/assets/videos/solid-blocks-v0.1.0-save-to-pod.vtt' | versioned_url }}">
   </video>
   <figcaption>
     <span>
@@ -77,10 +77,15 @@ change before 1.0.
 
 Six parts, each released and versioned on its own:
 
-- **[Solid Blocks](https://solid-blocks.viboko.dev/){:target="_blank" rel="noopener"} v0.1.0**,
+<!-- The logos sit beside the names, so they need no alt text of their own -->
+<!-- markdownlint-disable MD045 -->
+
+- ![](/assets/images/solid-blocks-icon.svg){: .release-logo}
+  **[Solid Blocks](https://solid-blocks.viboko.dev/){:target="_blank" rel="noopener"} v0.1.0**,
   the app itself. Its code is at
   [viboko/solid-blocks](https://github.com/viboko/solid-blocks){:target="_blank" rel="noopener"}.
-- **[Solid Accord](https://solid-accord.viboko.dev/){:target="_blank" rel="noopener"}**,
+- ![](/assets/images/solid-accord-icon.svg){: .release-logo}
+  **[Solid Accord](https://solid-accord.viboko.dev/){:target="_blank" rel="noopener"}**,
   the libraries that do the Solid work, at
   [viboko/solid-accord](https://github.com/viboko/solid-accord){:target="_blank" rel="noopener"}.
   They know nothing about Scratch, so any app that saves a child's work can
@@ -104,25 +109,21 @@ Six parts, each released and versioned on its own:
   hooks that let an app like Solid Blocks embed it. Its version is
   Scratch's own, 15.3.0, with a counter on the end.
 
+<!-- markdownlint-enable MD045 -->
+
 The [Releases](/releases/) page lists every part, with its latest version
 and links to its code, its docs and its package.
 
 ## What it doesn't do yet
 
+- **More than one project.** Each save replaces the last, and there's no
+  way yet to open a project from your Pod. That's the next release.
 - **Sharing.** Version 0.1 is about the child's work being theirs, in their
   own Pod. Deciding who else may see it, together with their guardian, is
   what Satchel is for, and it needs a dashboard and an agent that are still
   to come.
-- **More than one project.** Each save replaces the last, and there's no
-  way yet to open a project from your Pod. That's the next release.
-- **Using your work in another app.** Any Solid app can already find your
-  project in your Pod, but no app yet does anything with it. Later, a block
-  in Solid Blocks will be able to read a haiku that another app saved.
-- **Taking access back**, once sharing exists, by either the child or the
-  guardian.
-- **Other languages, everywhere.** The editor itself follows the language
-  you choose, but Solid Blocks' own words, such as the Save button and its
-  panel, are only in English for now.
+
+Read more about where it's heading in [What is Satchel?](/what-is-satchel/)
 
 ## Coming up
 
