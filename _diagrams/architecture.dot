@@ -1,0 +1,110 @@
+// How the repositories and packages depend on each other, for the post
+// "Architecture overview". `just diagrams` renders it to
+// _includes/diagrams/architecture.svg.
+//
+// Viboko's own repositories are beige, and other people's code slate. Each
+// package links to its page on npm. Viboko's repositories link to their
+// sections in the post, by the ids its headings give them, and Scratch's to
+// GitHub. In Solid Accord's box, only the name and icon are a link, since the
+// packages inside it are links too.
+//
+// Colours are placeholders that the render script maps to the site's palette
+// (see COLOURS in _diagrams/render.mjs), so the diagram follows the light or
+// dark scheme like the rest of the page.
+digraph architecture {
+    bgcolor = transparent;
+    rankdir = TB;
+    compound = true;
+    nodesep = 0.25;
+    ranksep = 0.5;
+    fontname = "Helvetica";
+    fontsize = 12;
+    fontcolor = "#000003";
+
+    node [
+        shape = box, style = "rounded,filled", fontname = "Helvetica", fontsize = 12,
+        fillcolor = "#000001", color = "#000002", fontcolor = "#000003",
+        margin = "0.15,0.08", target = "_blank"
+    ];
+    edge [color = "#000004", fontname = "Helvetica", fontsize = 11, fontcolor = "#000007", arrowsize = 0.7];
+
+    // Viboko's repositories. A node in a linked box that isn't a link itself
+    // is a "passthrough": clicks on it go to the box.
+
+    subgraph cluster_blocks {
+        label = "viboko/solid-blocks";
+        URL = "#solid-blocks";
+        style = "rounded,filled"; fillcolor = "#000005"; color = "#000006";
+        app [
+            class = "passthrough", shape = none, style = "", width = 0, margin = 0,
+            label = <<TABLE BORDER="0" CELLSPACING="4"><TR><TD FIXEDSIZE="TRUE" WIDTH="56" HEIGHT="56"><IMG SRC="solid-blocks-icon.svg"/></TD></TR></TABLE>>
+        ];
+    }
+
+    subgraph cluster_fork {
+        label = "viboko/scratch-editor";
+        URL = "#scratch-editor-fork";
+        style = "rounded,filled"; fillcolor = "#000005"; color = "#000006";
+        gui [class = "passthrough", label = "scratch-gui"];
+    }
+
+    subgraph cluster_accord {
+        // The repository's name above Solid Accord's icon, the same size as
+        // Solid Blocks', at the group's top left. The empty cell beside the
+        // icon keeps it at the left. The name and icon link to its section, and
+        // highlight the whole box when hovered; the rest of the box isn't a
+        // link, so a click between the packages does nothing.
+        label = <<TABLE BORDER="0" CELLPADDING="2" CELLSPACING="2"><TR><TD COLSPAN="2" ALIGN="LEFT">viboko/solid-accord</TD></TR><TR><TD FIXEDSIZE="TRUE" WIDTH="56" HEIGHT="56"><IMG SRC="solid-accord-icon.svg"/></TD><TD></TD></TR></TABLE>>;
+        labeljust = l;
+        URL = "#solid-accord"; class = "label-link";
+        tooltip = "viboko/solid-accord";
+        style = "rounded,filled"; fillcolor = "#000005"; color = "#000006";
+        saveButton [label = "@viboko/solid-save-button", URL = "https://www.npmjs.com/package/@viboko/solid-save-button"];
+        browser [label = "@viboko/solid-accord-browser", URL = "https://www.npmjs.com/package/@viboko/solid-accord-browser"];
+        core [label = "@viboko/solid-accord-core", URL = "https://www.npmjs.com/package/@viboko/solid-accord-core"];
+        vocabulary [label = "@viboko/solid-accord-vocabulary", URL = "https://www.npmjs.com/package/@viboko/solid-accord-vocabulary"];
+        // The vocabulary sits beside the browser client, to its left.
+        {rank = same; vocabulary; browser;}
+    }
+
+    // Other people's code, on a tier of its own at the bottom: Inrupt's below
+    // Solid Accord, and Scratch's below the fork.
+
+    upstream [label = "scratchfoundation/\nscratch-editor", fillcolor = "#000008", color = "#00000a", URL = "https://github.com/scratchfoundation/scratch-editor", tooltip = "scratchfoundation/scratch-editor"];
+
+    subgraph cluster_inrupt {
+        // Inrupt's logo names the group, at its top left, with a gap above it.
+        // It's a wordmark, so shorter than the two square icons, to look about
+        // the same size.
+        label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD COLSPAN="2" HEIGHT="10"></TD></TR><TR><TD WIDTH="8"></TD><TD FIXEDSIZE="TRUE" WIDTH="110" HEIGHT="32"><IMG SRC="inrupt-logo.svg"/></TD></TR></TABLE>>;
+        labeljust = l;
+        style = "rounded,filled"; fillcolor = "#000008"; color = "#000009";
+        node [color = "#00000a"];
+        // Keeps the space under the logo clear, so the arrows coming in
+        // reach the packages without crossing it.
+        logoSpace [style = invis, label = "", width = 1.6, height = 0.1];
+        logoSpace -> solidClient [style = invis];
+        {rank = same; logoSpace; solidClient; authn;}
+        solidClient [label = "@inrupt/solid-client", URL = "https://www.npmjs.com/package/@inrupt/solid-client"];
+        authn [label = "@inrupt/solid-client-authn-browser", URL = "https://www.npmjs.com/package/@inrupt/solid-client-authn-browser"];
+    }
+
+    app -> gui [weight = 2];
+    gui -> upstream [ltail = cluster_fork, label = "  forked from", minlen = 2, style = dotted];
+
+    app -> saveButton;
+    app -> browser;
+    app -> core;
+    // These, with app -> gui's weight, draw the app above the middle of the
+    // diagram. The weights were found by trying them: check the app is still
+    // near the middle after changing the layout.
+    app -> saveButton [style = invis, weight = 3];
+    app -> core [style = invis];
+
+    // The browser client is drawn below the packages it uses, so that its
+    // arrows to Inrupt's packages, just below, don't cross Solid Accord's box.
+    core -> browser [dir = back];
+    vocabulary -> browser [dir = back];
+    browser -> solidClient;
+    browser -> authn;
+}
