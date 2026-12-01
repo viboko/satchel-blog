@@ -289,6 +289,21 @@ main {
   }
 }
 
+// The link to the About page, under the introduction's text.
+.intro .intro__more {
+  margin-top: 1rem;
+
+  a {
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
 @media (width >= 56rem) {
   .intro {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -316,15 +331,14 @@ main {
 
 // The About page: Satchel itself at the top, as plain text, with its key
 // features in two columns on a wide screen, each beside its icon in a
-// tinted circle. Then the callouts.
+// tinted circle. Then the callouts. The introduction, the features and the
+// callouts' summaries are all the body's size and colour, so the text
+// doesn't change size down the page.
 .about__satchel {
   margin-bottom: 2.5rem;
 }
 
 .about__lead {
-  font-size: 1.2rem;
-  line-height: 1.6;
-
   p {
     margin: 0 0 1.5rem;
   }
@@ -405,7 +419,6 @@ main {
 
 .callout__summary {
   margin: 0 0 1rem;
-  color: $color-text-muted;
 }
 
 // Optional rich body (markdown) for a callout: a short feature list
@@ -908,7 +921,6 @@ main {
   }
 
   // Stretches the title's link over the whole card.
-  .post-feature__title a,
   .post-card__title a {
     text-decoration: none;
 
@@ -925,10 +937,12 @@ main {
   }
 }
 
+// The newest post's card. Its text is set as a post card's is, under a
+// Latest tag at the top of the card.
 .post-feature {
   display: grid;
   gap: 1.5rem;
-  align-items: center;
+  align-items: start;
   margin-bottom: 1.5rem;
   padding: 1.5rem;
 }
@@ -937,29 +951,20 @@ main {
   .post-feature {
     grid-template-columns: 1.3fr 1fr;
     gap: 2rem;
-    padding: 2rem;
   }
 }
 
-.post-feature__kicker {
-  margin: 0;
-  color: $color-accent;
-  font-size: 0.8rem;
+.post-feature__latest {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.1rem 0.65rem;
+  background: $color-accent;
+  border-radius: 999px;
+  color: $color-on-accent;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.post-feature__title {
-  margin: 0.4rem 0 0.5rem;
-  font-size: 1.9rem;
-  line-height: 1.2;
-}
-
-.post-feature__summary {
-  margin: 0;
-  color: $color-text-muted;
-  font-size: 1.1rem;
 }
 
 // A post's own picture fills the space. A post's logo, or the Satchel logo
