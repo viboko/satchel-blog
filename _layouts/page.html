@@ -1,8 +1,15 @@
 ---
 layout: default
 ---
-<article class="page">
-  <p class="page__back"><a href="{{ '/' | relative_url }}">&larr; Back to overview</a></p>
+{% comment %}
+  A page of text. Its back link goes to `back_url`, labelled `back_label`,
+  or else to the home page. With `wide`, as for a page in the site's menu,
+  it takes the page's full width and has no back link.
+{% endcomment %}
+{% assign back_url = page.back_url | default: '/' %}
+{% assign back_label = page.back_label | default: 'Back to home' %}
+<article class="page{% if page.wide %} page--wide{% endif %}">
+  {% unless page.wide %}<p class="page__back"><a href="{{ back_url | relative_url }}">&larr; {{ back_label }}</a></p>{% endunless %}
 
   <h1 class="page__title">{{ page.title }}</h1>
 
@@ -10,5 +17,5 @@ layout: default
     {{ content }}
   </div>
 
-  <p class="page__back"><a href="{{ '/' | relative_url }}">&larr; Back to overview</a></p>
+  {% unless page.wide %}<p class="page__back"><a href="{{ back_url | relative_url }}">&larr; {{ back_label }}</a></p>{% endunless %}
 </article>

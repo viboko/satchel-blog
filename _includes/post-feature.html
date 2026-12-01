@@ -2,26 +2,36 @@
   The newest post, as a wide card at the top of the blog: its date, title
   and description, beside its picture. A post's picture is `image` in its
   front matter, described by `image_alt`. Without one, the card shows the
-  Satchel logo.
+  post's `logo`, described by `logo_alt`, or else the Satchel logo, on a
+  panel whose colour comes from the post's date. A logo is kept out of
+  `image` because `image` is also the post's link preview, where an svg
+  doesn't show. `heading` is the level of the title, h2 by default.
 {% endcomment %}
 {% assign post = include.post %}
+{% assign days = post.date | date: '%s' | divided_by: 86400 %}
+{% capture panel %}--panel: var(--panel-{{ days | modulo: 5 }}){% endcapture %}
+{% assign heading = include.heading | default: 'h2' %}
 <article class="post-feature">
   <div class="post-feature__text">
     <p class="post-feature__kicker">
       Latest <span aria-hidden="true">&middot;</span>
       <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date_to_long_string: 'ordinal', 'UK' }}</time>
     </p>
-    <h2 class="post-feature__title">
+    <{{ heading }} class="post-feature__title">
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    </h2>
+    </{{ heading }}>
     {% if post.description %}
       <p class="post-feature__summary">{{ post.description }}</p>
     {% endif %}
   </div>
   {% if post.image %}
     <img class="post-feature__image" src="{{ post.image | relative_url }}" alt="{{ post.image_alt }}">
+  {% elsif post.logo %}
+    <div class="post-feature__image post-feature__image--logo" style="{{ panel }}">
+      <img src="{{ post.logo | relative_url }}" alt="{{ post.logo_alt }}">
+    </div>
   {% else %}
-    <div class="post-feature__image post-feature__image--default">
+    <div class="post-feature__image post-feature__image--default" style="{{ panel }}">
       <img src="{{ '/assets/images/satchel-logo.svg' | relative_url }}" alt="">
     </div>
   {% endif %}

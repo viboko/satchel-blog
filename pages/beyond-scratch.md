@@ -5,6 +5,8 @@ description: >-
   Why the argument behind Satchel isn't really about Scratch specifically,
   and what the prototype will produce that other platforms could reuse.
 permalink: /beyond-scratch/
+back_url: /about/
+back_label: Back to About
 ---
 
 Scratch is the specific tool that Satchel focusses on, because it has a real user base and

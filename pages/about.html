@@ -1,0 +1,42 @@
+---
+layout: default
+title: About
+description: >-
+  What Satchel is, the tools it brings together, and how it differs from
+  earlier attempts at keeping children's learning records.
+permalink: /about/
+---
+{% comment %}
+  The About page: Satchel itself at the top, as plain text with its key
+  features, each beside its icon, then a callout
+  for each of the other topics in _data/sections.yml, two to a row, each
+  linking to its own page.
+{% endcomment %}
+{% assign satchel = site.data.sections | where: "id", "prototype" | first %}
+{% assign others = site.data.sections | where_exp: "section", "section.id != 'prototype'" %}
+<div class="about">
+  <h1 class="sr-only">About</h1>
+
+  <div class="about__satchel">
+    <div class="about__lead">{{ satchel.summary | markdownify }}</div>
+    <h2 class="about__features-title">Key features</h2>
+    <ul class="about__features">
+      {% for feature in satchel.features %}
+        <li class="about__feature">
+          <span class="about__feature-icon">{% include icons/{{ feature.icon }}.svg %}</span>
+          <p><strong>{{ feature.title }}.</strong> {{ feature.text }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+    <a class="callout__link" href="{{ satchel.url | relative_url }}">
+      Read more<span class="sr-only"> about {{ satchel.title }}</span>
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+
+  <div class="callouts">
+    {% for section in others %}
+      {% include callout.html section=section %}
+    {% endfor %}
+  </div>
+</div>

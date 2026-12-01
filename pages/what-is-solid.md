@@ -5,6 +5,8 @@ description: >-
   An introduction to Solid, the open web standard for personal data
   storage that Satchel is built on.
 permalink: /what-is-solid/
+back_url: /about/
+back_label: Back to About
 ---
 
 ![The Solid logo](/assets/images/solid-logo.svg)
