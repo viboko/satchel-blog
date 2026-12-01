@@ -5,7 +5,8 @@ layout: default
   The home page, which is also the blog. _plugins/blog_pages.rb builds it
   once for each page of posts: / with the newest ten, the first as a wide
   card, then /blog/page2/ and so on with nine each, in a grid of cards. The
-  introduction is on the first page only. The post_rows filter
+  introduction, with a link to the About page and the screenshot from the
+  front matter beside it, is on the first page only. The post_rows filter
   (_plugins/post_rows.rb) lays each page's cards out in rows of varied
   shapes, each page on its own, so that a page's last row is always whole.
 
@@ -17,7 +18,12 @@ layout: default
 <div class="home">
   {% if blog.number == 1 %}
     <div class="intro">
-      {{ content }}
+      <div class="intro__text">
+        {{ content }}
+        <p class="intro__more"><a href="{{ '/about/' | relative_url }}">About Satchel <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      {% assign shot = page.screenshot %}
+      {% include screenshot.html src=shot.src alt=shot.alt caption=shot.caption %}
     </div>
   {% else %}
     <h1 class="page__title">Blog</h1>
