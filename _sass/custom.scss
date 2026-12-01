@@ -1258,7 +1258,7 @@ img.post-feature__image {
 }
 
 // A section heading starts below a logo floated in the section before it.
-.post .page__content h2 {
+.post .page__content :is(h2, h3) {
   clear: both;
 }
 
@@ -1588,6 +1588,7 @@ $code-gutter-edge: $code-gutter-width + $code-gutter-padding;
 
 .transcript {
   margin: 1.5rem 0;
+  padding: 0;
   padding: 0.75rem 1.25rem;
   background: $color-band-bg;
   border: 1px solid $color-border;
@@ -1810,5 +1811,30 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
 
     // Mermaid sets the diagram's natural width inline; let it grow to fit.
     max-width: none !important;
+  }
+}
+
+// Diagrams drawn with Graphviz, rendered to svg by `just diagrams` and put
+// inline, so they take the page's colours.
+.graphviz-diagram {
+  // Other people's code, in the slate of the fifth "built" card.
+  --diagram-external-bg: #e3e5e8;
+  --diagram-external-border: #b9bfc8;
+  --diagram-external-accent: #495364;
+
+  margin: 1.5rem 0;
+  padding: 0;
+
+  @media (prefers-color-scheme: dark) {
+    --diagram-external-bg: #22262d;
+    --diagram-external-border: #3a414c;
+    --diagram-external-accent: #9eaac0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
   }
 }

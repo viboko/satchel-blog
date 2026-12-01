@@ -19,6 +19,10 @@ dev-future:
 preview: build
 	npx http-server _site -p 4003 -e html
 
+# Render each diagram in _diagrams/ to an svg in _includes/diagrams/
+diagrams:
+	node _diagrams/render.mjs
+
 # Build the production site
 build:
 	bundle exec jekyll build

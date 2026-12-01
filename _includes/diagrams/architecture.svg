@@ -1,0 +1,161 @@
+<svg id="diagram-architecture" class="graphviz" style="max-width: 683pt"
+ viewBox="0.00 0.00 683.00 480.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+#diagram-architecture [fill="#000001"] { fill: var(--color-surface); }
+#diagram-architecture [stroke="#000001"] { stroke: var(--color-surface); }
+#diagram-architecture [fill="#000002"] { fill: var(--color-accent); }
+#diagram-architecture [stroke="#000002"] { stroke: var(--color-accent); }
+#diagram-architecture [fill="#000003"] { fill: var(--color-text); }
+#diagram-architecture [stroke="#000003"] { stroke: var(--color-text); }
+#diagram-architecture [fill="#000004"] { fill: var(--color-link); }
+#diagram-architecture [stroke="#000004"] { stroke: var(--color-link); }
+#diagram-architecture [fill="#000005"] { fill: var(--color-band-bg); }
+#diagram-architecture [stroke="#000005"] { stroke: var(--color-band-bg); }
+#diagram-architecture [fill="#000006"] { fill: var(--color-border); }
+#diagram-architecture [stroke="#000006"] { stroke: var(--color-border); }
+#diagram-architecture [fill="#000007"] { fill: var(--color-text-muted); }
+#diagram-architecture [stroke="#000007"] { stroke: var(--color-text-muted); }
+#diagram-architecture [fill="#000008"] { fill: var(--diagram-external-bg); }
+#diagram-architecture [stroke="#000008"] { stroke: var(--diagram-external-bg); }
+#diagram-architecture [fill="#000009"] { fill: var(--diagram-external-border); }
+#diagram-architecture [stroke="#000009"] { stroke: var(--diagram-external-border); }
+#diagram-architecture [fill="#00000a"] { fill: var(--diagram-external-accent); }
+#diagram-architecture [stroke="#00000a"] { stroke: var(--diagram-external-accent); }
+#diagram-architecture a :is(path, polygon):first-of-type { transition: fill 0.15s; }
+#diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000001"] { fill: color-mix(in srgb, var(--color-surface) 90%, var(--color-text)); }
+#diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000002"] { fill: color-mix(in srgb, var(--color-accent) 90%, var(--color-text)); }
+#diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000003"] { fill: color-mix(in srgb, var(--color-text) 90%, var(--color-text)); }
+#diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000004"] { fill: color-mix(in srgb, var(--color-link) 90%, var(--color-text)); }
+#diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000005"] { fill: color-mix(in srgb, var(--color-band-bg) 90%, var(--color-text)); }
+#diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000006"] { fill: color-mix(in srgb, var(--color-border) 90%, var(--color-text)); }
+#diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000007"] { fill: color-mix(in srgb, var(--color-text-muted) 90%, var(--color-text)); }
+#diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000008"] { fill: color-mix(in srgb, var(--diagram-external-bg) 90%, var(--color-text)); }
+#diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000009"] { fill: color-mix(in srgb, var(--diagram-external-border) 90%, var(--color-text)); }
+#diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#00000a"] { fill: color-mix(in srgb, var(--diagram-external-accent) 90%, var(--color-text)); }
+#diagram-architecture .passthrough { pointer-events: none; }
+#diagram-architecture .label-link a > :is(path, polygon):first-of-type { pointer-events: none; }
+#diagram-architecture text { font-family: Helvetica, Arial, sans-serif; }
+</style>
+<g id="architecture-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 475.8)">
+<g id="architecture-clust1" class="cluster">
+<g id="architecture-a_clust1"><a href="#solid-blocks" xlink:title="viboko/solid&#45;blocks">
+<path fill="#000005" stroke="#000006" d="M322,-361.4C322,-361.4 415,-361.4 415,-361.4 421,-361.4 427,-367.4 427,-373.4 427,-373.4 427,-451.8 427,-451.8 427,-457.8 421,-463.8 415,-463.8 415,-463.8 322,-463.8 322,-463.8 316,-463.8 310,-457.8 310,-451.8 310,-451.8 310,-373.4 310,-373.4 310,-367.4 316,-361.4 322,-361.4"/>
+<text xml:space="preserve" text-anchor="middle" x="368.5" y="-449" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">viboko/solid&#45;blocks</text>
+</a>
+</g>
+</g>
+<g id="architecture-clust2" class="cluster">
+<g id="architecture-a_clust2"><a href="#scratch-editor-fork" xlink:title="viboko/scratch&#45;editor">
+<path fill="#000005" stroke="#000006" d="M552,-202C552,-202 655,-202 655,-202 661,-202 667,-208 667,-214 667,-214 667,-264.4 667,-264.4 667,-270.4 661,-276.4 655,-276.4 655,-276.4 552,-276.4 552,-276.4 546,-276.4 540,-270.4 540,-264.4 540,-264.4 540,-214 540,-214 540,-208 546,-202 552,-202"/>
+<text xml:space="preserve" text-anchor="middle" x="603.5" y="-261.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">viboko/scratch&#45;editor</text>
+</a>
+</g>
+</g>
+<g id="architecture-clust3" class="cluster label&#45;link">
+<g id="architecture-a_clust3"><a href="#solid-accord" xlink:title="viboko/solid&#45;accord">
+<path fill="#000005" stroke="#000006" d="M90,-129C90,-129 499,-129 499,-129 505,-129 511,-135 511,-141 511,-141 511,-330.4 511,-330.4 511,-336.4 505,-342.4 499,-342.4 499,-342.4 90,-342.4 90,-342.4 84,-342.4 78,-336.4 78,-330.4 78,-330.4 78,-141 78,-141 78,-135 84,-129 90,-129"/>
+<text xml:space="preserve" text-anchor="start" x="90" y="-322.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">viboko/solid&#45;accord</text>
+<image href="/assets/images/solid-accord-icon.svg" width="74.3574px" height="52px" preserveAspectRatio="xMinYMin meet" x="90" y="-314"/>
+</a>
+</g>
+</g>
+<g id="architecture-clust5" class="cluster">
+<path fill="#000008" stroke="#000009" d="M20,-8C20,-8 509,-8 509,-8 515,-8 521,-14 521,-20 521,-20 521,-98 521,-98 521,-104 515,-110 509,-110 509,-110 20,-110 20,-110 14,-110 8,-104 8,-98 8,-98 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<image href="/assets/images/inrupt-logo.svg" width="110px" height="32px" preserveAspectRatio="xMinYMin meet" x="24" y="-96"/>
+</g>
+<g id="architecture-node1" class="node passthrough">
+<image href="/assets/images/solid-blocks-icon.svg" width="52px" height="52px" preserveAspectRatio="xMinYMin meet" x="342" y="-427.4"/>
+</g>
+<g id="architecture-node2" class="node passthrough">
+<path fill="#000001" stroke="#000002" d="M617.14,-246C617.14,-246 560.86,-246 560.86,-246 554.86,-246 548.86,-240 548.86,-234 548.86,-234 548.86,-222 548.86,-222 548.86,-216 554.86,-210 560.86,-210 560.86,-210 617.14,-210 617.14,-210 623.14,-210 629.14,-216 629.14,-222 629.14,-222 629.14,-234 629.14,-234 629.14,-240 623.14,-246 617.14,-246"/>
+<text xml:space="preserve" text-anchor="middle" x="589" y="-224.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">scratch&#45;gui</text>
+</g>
+<g id="architecture-edge2" class="edge">
+<path fill="none" stroke="#000004" d="M399.78,-398.91C436.49,-395.59 496.74,-384.98 535,-351.4 563.95,-325.99 578.05,-282.13 584.4,-254.4"/>
+<polygon fill="#000004" stroke="#000004" points="586.73,-255.18 585.81,-247.82 581.94,-254.15 586.73,-255.18"/>
+</g>
+<g id="architecture-node3" class="node">
+<g id="architecture-a_node3"><a href="https://www.npmjs.com/package/@viboko/solid-save-button" rel="noopener" xlink:title="@viboko/solid&#45;save&#45;button" target="_blank">
+<path fill="#000001" stroke="#000002" d="M298.59,-246C298.59,-246 159.41,-246 159.41,-246 153.41,-246 147.41,-240 147.41,-234 147.41,-234 147.41,-222 147.41,-222 147.41,-216 153.41,-210 159.41,-210 159.41,-210 298.59,-210 298.59,-210 304.59,-210 310.59,-216 310.59,-222 310.59,-222 310.59,-234 310.59,-234 310.59,-240 304.59,-246 298.59,-246"/>
+<text xml:space="preserve" text-anchor="middle" x="229" y="-224.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;save&#45;button</text>
+</a>
+</g>
+</g>
+<g id="architecture-edge4" class="edge">
+<path fill="none" stroke="#000004" d="M336.21,-372.44C327.84,-362.94 319.01,-352.23 311,-342.4 286,-311.72 257.49,-276.09 241.21,-253.07"/>
+<polygon fill="#000004" stroke="#000004" points="243.43,-251.97 237.43,-247.6 239.4,-254.75 243.43,-251.97"/>
+</g>
+<g id="architecture-node4" class="node">
+<g id="architecture-a_node4"><a href="https://www.npmjs.com/package/@viboko/solid-accord-browser" rel="noopener" xlink:title="@viboko/solid&#45;accord&#45;browser" target="_blank">
+<path fill="#000001" stroke="#000002" d="M490.59,-173C490.59,-173 331.41,-173 331.41,-173 325.41,-173 319.41,-167 319.41,-161 319.41,-161 319.41,-149 319.41,-149 319.41,-143 325.41,-137 331.41,-137 331.41,-137 490.59,-137 490.59,-137 496.59,-137 502.59,-143 502.59,-149 502.59,-149 502.59,-161 502.59,-161 502.59,-167 496.59,-173 490.59,-173"/>
+<text xml:space="preserve" text-anchor="middle" x="411" y="-151.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;accord&#45;browser</text>
+</a>
+</g>
+</g>
+<g id="architecture-edge5" class="edge">
+<path fill="none" stroke="#000004" d="M399.81,-396.57C431.78,-390.83 479.46,-376.72 502,-342.4 536.26,-290.24 534.69,-255.15 502,-202 495.75,-191.83 486.47,-183.83 476.2,-177.55"/>
+<polygon fill="#000004" stroke="#000004" points="477.58,-175.52 470.28,-174.22 475.18,-179.79 477.58,-175.52"/>
+</g>
+<g id="architecture-node5" class="node">
+<g id="architecture-a_node5"><a href="https://www.npmjs.com/package/@viboko/solid-accord-core" rel="noopener" xlink:title="@viboko/solid&#45;accord&#45;core" target="_blank">
+<path fill="#000001" stroke="#000002" d="M480.92,-246C480.92,-246 341.08,-246 341.08,-246 335.08,-246 329.08,-240 329.08,-234 329.08,-234 329.08,-222 329.08,-222 329.08,-216 335.08,-210 341.08,-210 341.08,-210 480.92,-210 480.92,-210 486.92,-210 492.92,-216 492.92,-222 492.92,-222 492.92,-234 492.92,-234 492.92,-240 486.92,-246 480.92,-246"/>
+<text xml:space="preserve" text-anchor="middle" x="411" y="-224.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;accord&#45;core</text>
+</a>
+</g>
+</g>
+<g id="architecture-edge6" class="edge">
+<path fill="none" stroke="#000004" d="M372.83,-369.63C374.99,-363.66 377.23,-357.39 379,-351.4 388.68,-318.56 395.18,-279.52 400.87,-254.51"/>
+<polygon fill="#000004" stroke="#000004" points="403.24,-255.14 402.49,-247.76 398.47,-253.99 403.24,-255.14"/>
+</g>
+<g id="architecture-node7" class="node">
+<g id="architecture-a_node7"><a href="https://github.com/scratchfoundation/scratch-editor" rel="noopener" xlink:title="scratchfoundation/scratch&#45;editor" target="_blank">
+<path fill="#000008" stroke="#00000a" d="M638.83,-54.16C638.83,-54.16 543.17,-54.16 543.17,-54.16 537.17,-54.16 531.17,-48.16 531.17,-42.16 531.17,-42.16 531.17,-25.84 531.17,-25.84 531.17,-19.84 537.17,-13.84 543.17,-13.84 543.17,-13.84 638.83,-13.84 638.83,-13.84 644.83,-13.84 650.83,-19.84 650.83,-25.84 650.83,-25.84 650.83,-42.16 650.83,-42.16 650.83,-48.16 644.83,-54.16 638.83,-54.16"/>
+<text xml:space="preserve" text-anchor="middle" x="591" y="-37.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">scratchfoundation/</text>
+<text xml:space="preserve" text-anchor="middle" x="591" y="-23.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">scratch&#45;editor</text>
+</a>
+</g>
+</g>
+<g id="architecture-edge3" class="edge">
+<path fill="none" stroke="#000004" stroke-dasharray="1,5" d="M589.26,-202C589.63,-166.09 590.32,-100.13 590.71,-62.75"/>
+<polygon fill="#000004" stroke="#000004" points="593.16,-63 590.78,-55.98 588.26,-62.95 593.16,-63"/>
+<text xml:space="preserve" text-anchor="middle" x="620.89" y="-151.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000007"> &#160;forked from</text>
+</g>
+<g id="architecture-node9" class="node">
+<g id="architecture-a_node9"><a href="https://www.npmjs.com/package/@inrupt/solid-client" rel="noopener" xlink:title="@inrupt/solid&#45;client" target="_blank">
+<path fill="#000001" stroke="#00000a" d="M278.91,-52C278.91,-52 179.09,-52 179.09,-52 173.09,-52 167.09,-46 167.09,-40 167.09,-40 167.09,-28 167.09,-28 167.09,-22 173.09,-16 179.09,-16 179.09,-16 278.91,-16 278.91,-16 284.91,-16 290.91,-22 290.91,-28 290.91,-28 290.91,-40 290.91,-40 290.91,-46 284.91,-52 278.91,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="229" y="-30.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@inrupt/solid&#45;client</text>
+</a>
+</g>
+</g>
+<g id="architecture-edge11" class="edge">
+<path fill="none" stroke="#000004" d="M353.29,-136.56C335.39,-129.76 316.14,-120.92 300,-110 279.34,-96.02 260.17,-75.08 246.97,-58.88"/>
+<polygon fill="#000004" stroke="#000004" points="248.91,-57.39 242.63,-53.44 245.08,-60.44 248.91,-57.39"/>
+</g>
+<g id="architecture-node10" class="node">
+<g id="architecture-a_node10"><a href="https://www.npmjs.com/package/@inrupt/solid-client-authn-browser" rel="noopener" xlink:title="@inrupt/solid&#45;client&#45;authn&#45;browser" target="_blank">
+<path fill="#000001" stroke="#00000a" d="M501.26,-52C501.26,-52 320.74,-52 320.74,-52 314.74,-52 308.74,-46 308.74,-40 308.74,-40 308.74,-28 308.74,-28 308.74,-22 314.74,-16 320.74,-16 320.74,-16 501.26,-16 501.26,-16 507.26,-16 513.26,-22 513.26,-28 513.26,-28 513.26,-40 513.26,-40 513.26,-46 507.26,-52 501.26,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="411" y="-30.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@inrupt/solid&#45;client&#45;authn&#45;browser</text>
+</a>
+</g>
+</g>
+<g id="architecture-edge12" class="edge">
+<path fill="none" stroke="#000004" d="M411,-136.7C411,-116.69 411,-83.57 411,-60.59"/>
+<polygon fill="#000004" stroke="#000004" points="413.45,-60.84 411,-53.84 408.55,-60.84 413.45,-60.84"/>
+</g>
+<g id="architecture-edge9" class="edge">
+<path fill="none" stroke="#000004" d="M411,-201.5C411,-192.04 411,-181.55 411,-173.03"/>
+<polygon fill="#000004" stroke="#000004" points="408.55,-201.3 411,-208.3 413.45,-201.3 408.55,-201.3"/>
+</g>
+<g id="architecture-node6" class="node">
+<g id="architecture-a_node6"><a href="https://www.npmjs.com/package/@viboko/solid-accord-vocabulary" rel="noopener" xlink:title="@viboko/solid&#45;accord&#45;vocabulary" target="_blank">
+<path fill="#000001" stroke="#000002" d="M272.26,-173C272.26,-173 97.74,-173 97.74,-173 91.74,-173 85.74,-167 85.74,-161 85.74,-161 85.74,-149 85.74,-149 85.74,-143 91.74,-137 97.74,-137 97.74,-137 272.26,-137 272.26,-137 278.26,-137 284.26,-143 284.26,-149 284.26,-149 284.26,-161 284.26,-161 284.26,-167 278.26,-173 272.26,-173"/>
+<text xml:space="preserve" text-anchor="middle" x="185" y="-151.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;accord&#45;vocabulary</text>
+</a>
+</g>
+</g>
+<g id="architecture-edge10" class="edge">
+<path fill="none" stroke="#000004" d="M293.12,-155C301.84,-155 310.56,-155 319.28,-155"/>
+<polygon fill="#000004" stroke="#000004" points="293.27,-152.55 286.27,-155 293.27,-157.45 293.27,-152.55"/>
+</g>
+</g>
+</svg>
