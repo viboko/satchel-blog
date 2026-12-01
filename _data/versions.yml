@@ -7,10 +7,6 @@
 #     - version: 0.1.0
 #       date: 2026-11-20
 #
-# The panel beside the screenshot on the home page (_includes/versions-side.html)
-# lists the ten latest releases of any part, newest first, by full name,
-# taking in both the current versions and the earlier ones.
-#
 # Parts are grouped by what they are. A new kind of part, such as the sharing
 # dashboard and its agent, gets a group of its own; another app joins the App
 # group (then Apps), and another fork joins Fork (then Forks).

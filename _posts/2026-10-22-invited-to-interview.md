@@ -4,6 +4,8 @@ description: >-
   Satchel's application has passed the first stage of the ODI's Solid open
   call, and I've been invited to a short interview about how the ODI could
   support the project.
+logo: /assets/images/odi-logo.svg
+logo_alt: The ODI's logo
 ---
 
 Some very exciting news today: the ODI emailed to say that

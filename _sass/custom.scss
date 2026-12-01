@@ -18,7 +18,14 @@
   --color-error: #a4201a;
   --color-success: #2f6b3a;
   --color-backdrop: rgb(36 26 16 / 70%);
-  --post-bar-color: #a5724d; // Beside each post in the post lists
+
+  // The panels behind a logo on the blog's cards: peach, sage, sky,
+  // lavender and rose, each a soft gradient. The cards pick one by date.
+  --panel-0: linear-gradient(135deg, #f8e2cc, #efc4a2);
+  --panel-1: linear-gradient(135deg, #e4ecd6, #c6d9b6);
+  --panel-2: linear-gradient(135deg, #dceaf4, #b8d1e8);
+  --panel-3: linear-gradient(135deg, #ebe2f4, #cfbfe8);
+  --panel-4: linear-gradient(135deg, #f6dfe1, #e9bcc3);
 
   // Syntax highlighting in code snippets.
   --code-gutter-bg: #faf6f0;
@@ -47,7 +54,11 @@
     --color-error: #ff9a8a;
     --color-success: #96d196;
     --color-backdrop: rgb(0 0 0 / 75%);
-    --post-bar-color: #b98059;
+    --panel-0: linear-gradient(135deg, #3a2a1e, #54371f);
+    --panel-1: linear-gradient(135deg, #222d1e, #33452b);
+    --panel-2: linear-gradient(135deg, #1c2935, #2a4157);
+    --panel-3: linear-gradient(135deg, #2a2236, #413253);
+    --panel-4: linear-gradient(135deg, #36212a, #52303b);
     --code-gutter-bg: #201913;
     --code-hover-bg: #30261d;
     --code-number: #a29180;
@@ -256,19 +267,37 @@ main {
   gap: 2.5rem;
 }
 
-.intro > :first-child {
-  margin-top: 0;
+// The home page's introduction: its text, with the screenshot beside it
+// on a wide screen, both from the top, the screenshot a little narrower so
+// it isn't much taller than the text; or under it on a narrower screen.
+.intro {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .screenshot {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (width >= 56rem) {
+  .intro {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 2rem;
+  }
 }
 
 .intro img {
   display: block;
-  margin: 0 0 1.5rem;
-}
-
-// The same room above the screenshot as `.home`'s gap leaves below it.
-.intro .screenshot {
-  margin-top: 2.5rem;
-  margin-bottom: 0;
 }
 
 // Callout cards
@@ -283,13 +312,67 @@ main {
   .callouts {
     grid-template-columns: repeat(2, 1fr);
   }
+}
 
-  // "Satchel: Solid storage for Scratch projects" is the third card; stretch
-  // it across both columns so it forms its own full-width row between the
-  // two pairs either side.
-  .callout:nth-child(3) {
-    grid-column: 1 / -1;
+// The About page: Satchel itself at the top, as plain text, with its key
+// features in two columns on a wide screen, each beside its icon in a
+// tinted circle. Then the callouts.
+.about__satchel {
+  margin-bottom: 2.5rem;
+}
+
+.about__lead {
+  font-size: 1.2rem;
+  line-height: 1.6;
+
+  p {
+    margin: 0 0 1.5rem;
   }
+}
+
+.about__features-title {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.about__features {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 48rem) {
+  .about__features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.about__feature {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+
+  p {
+    margin: 0;
+  }
+}
+
+.about__feature-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: $color-band-bg;
+  border-radius: 50%;
+  color: $color-accent;
+}
+
+.feature-icon {
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 .callout {
@@ -325,8 +408,8 @@ main {
   color: $color-text-muted;
 }
 
-// Optional rich body (markdown) for a callout, used by the Satchel card:
-// a short feature list between the summary and the link.
+// Optional rich body (markdown) for a callout: a short feature list
+// between the summary and the link.
 .callout__content {
   margin: 0 0 1rem;
 
@@ -380,6 +463,10 @@ main {
 .page {
   max-width: 44rem;
   margin: 0 auto;
+}
+
+.page--wide {
+  max-width: none;
 }
 
 .page__title {
@@ -646,129 +733,9 @@ main {
   font-weight: 600;
 }
 
-// The list of the latest posts on the home page. Each post has a light
-// brown bar down its left, and the whole post is highlighted on hover
-// rather than separated from the next by a rule, as on the Gravesend Code
-// Club blog. The highlight's colour depends on what the list sits on, so
-// the home page's card sets its own.
-$post-bar-width: 9px;
-$post-bar-gap: 1.25rem;
+// Releases: the /releases/ page, which shows each part as a lozenge.
 
-// Between the accent brown and the border tan: there, but not heavy.
-$post-bar-color: var(--post-bar-color);
-$post-hover-padding: 1rem;
-
-.post-list {
-  --post-hover-bg: #{$color-band-bg};
-
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-// The padding and matching negative margin let the highlight reach past the
-// text without moving anything when the post isn't hovered.
-.post-list__item {
-  position: relative;
-  margin: 0 (-$post-hover-padding);
-  padding: $post-hover-padding;
-  border-radius: $radius;
-  transition: background-color 0.15s ease;
-
-  & + & {
-    margin-top: 0.25rem;
-  }
-
-  &:hover,
-  &:focus-within {
-    background-color: var(--post-hover-bg);
-  }
-
-  article {
-    position: relative;
-    padding-left: calc(#{$post-bar-width} + #{$post-bar-gap});
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: $post-bar-width;
-      border-radius: $post-bar-width;
-      background: $post-bar-color;
-    }
-  }
-}
-
-.post-list__title {
-  margin: 0;
-  font-size: 1.2rem;
-  line-height: 1.35;
-
-  a {
-    text-decoration: none;
-
-    // Stretches the link over the whole post, highlight and all, so
-    // clicking anywhere in it opens the post. It's placed against the
-    // article, which sits inside the item's padding.
-    &::after {
-      content: "";
-      position: absolute;
-      inset: -$post-hover-padding;
-      border-radius: $radius;
-    }
-
-    &:focus-visible {
-      outline: none;
-
-      &::after {
-        outline: 2px solid $color-accent;
-        outline-offset: 2px;
-      }
-    }
-  }
-}
-
-.post-list__date {
-  margin: 0.25rem 0 0;
-  color: $color-accent;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.post-list__summary {
-  margin: 0.5rem 0 0;
-  color: $color-text-muted;
-}
-
-// The latest posts on the home page: a card like the callouts below it.
-.latest {
-  padding: 1.5rem;
-  background: $color-surface;
-  border: 2px solid $color-border;
-  border-radius: $radius;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
-
-  // Inset from the card's sides, so the highlight doesn't crowd its edges.
-  // The title and the All posts link keep the card's own padding.
-  .post-list {
-    --post-hover-bg: #{$color-bg};
-
-    margin: 0 0.5rem 1.25rem;
-  }
-}
-
-.latest__title {
-  margin: 0 0 1.25rem;
-  font-size: 1.35rem;
-}
-
-// Releases: the panel beside the screenshot on the home page, and the
-// /releases/ page. Both show each part as a lozenge.
-
-// A part's name and version as one lozenge, with its date as an optional
-// third segment.
+// A part's name and version as one lozenge.
 .lozenge {
   display: inline-flex;
   align-items: stretch;
@@ -790,30 +757,11 @@ $post-hover-padding: 1rem;
   font-weight: 600;
 }
 
-.lozenge__version,
-.lozenge__date {
+.lozenge__version {
   padding: 0 0.6rem 0 0.5rem;
   background: $color-band-bg;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-}
-
-.lozenge__date {
-  border-left: 1px solid $color-border;
-  background: $color-bg;
-  color: $color-text-muted;
-  font-weight: 400;
-}
-
-.version-date {
-  color: $color-text-muted;
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
-
-.lozenge .version-date {
-  color: inherit;
-  font-size: inherit;
 }
 
 // The links of a part or a group on the /releases/ page, each its name
@@ -858,87 +806,6 @@ $post-hover-padding: 1rem;
   &:hover,
   &:focus-visible {
     background: $color-band-bg;
-  }
-}
-
-// The panel of latest releases beside the screenshot on the home page.
-// Below 60rem it goes under the screenshot instead.
-.intro-media {
-  display: grid;
-  gap: 1.5rem;
-  align-items: start;
-  margin-top: 2.5rem;
-
-  .screenshot {
-    margin: 0 auto;
-  }
-}
-
-@media (width >= 60rem) {
-  .intro-media {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-}
-
-.vside {
-  display: flex;
-  flex-direction: column;
-  padding: 1rem 1.1rem;
-  background: $color-band-bg;
-  border-radius: $radius;
-
-  .lozenge {
-    font-size: 0.8rem;
-  }
-
-  // The panel's own colour would hide the version, so it's a shade darker.
-  .lozenge__version {
-    background: $color-border;
-  }
-}
-
-// On a phone, a long name, version and date can be wider than the screen,
-// so the date can drop to a line of its own inside the lozenge.
-@media (width < 30rem) {
-  .vside .lozenge {
-    flex-wrap: wrap;
-    border-radius: 0.75rem;
-  }
-
-  .vside .lozenge__date {
-    border-left: 0;
-  }
-}
-
-.vside__title {
-  margin: 0 0 0.6rem;
-  color: $color-accent;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-align: left;
-  text-transform: uppercase;
-}
-
-.vside__list {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.35rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.vside__all {
-  align-self: flex-end;
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-
-  &:hover,
-  &:focus-visible {
-    text-decoration: underline;
   }
 }
 
@@ -1041,7 +908,8 @@ $post-hover-padding: 1rem;
   }
 
   // Stretches the title's link over the whole card.
-  h2 a {
+  .post-feature__title a,
+  .post-card__title a {
     text-decoration: none;
 
     &::after {
@@ -1094,10 +962,13 @@ $post-hover-padding: 1rem;
   font-size: 1.1rem;
 }
 
-// A post's own picture fills the space; the Satchel logo, used when it
-// has none, sits in the middle of a panel. On a phone, the logo is left
-// out, since it says nothing about the post.
-.post-feature__image {
+// A post's own picture fills the space. A post's logo, or the Satchel logo
+// when it has neither, sits in the middle of a panel, on one of the
+// --panel gradients, which the includes choose from the post's date. On a
+// phone, the Satchel logo is left out, since it says nothing about the
+// post. A wide card's picture is the same.
+.post-feature__image,
+.post-card__image {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -1107,18 +978,35 @@ $post-hover-padding: 1rem;
 
 // A thin line around a post's own picture, so a pale screenshot doesn't
 // fade into the card.
-img.post-feature__image {
+img.post-feature__image,
+img.post-card__image {
   border: 1px solid $color-border;
 }
 
-.post-feature__image--default {
+.post-feature__image--default,
+.post-card__image--default,
+.post-feature__image--logo,
+.post-card__image--logo {
   display: none;
   place-items: center;
-  background: $color-band-bg;
+  background: var(--panel, #{$color-band-bg});
 
   img {
     width: 45%;
     height: auto;
+  }
+}
+
+// A post's own logo is shown larger than the Satchel one, and kept within
+// the panel whatever its shape.
+.post-feature__image--logo,
+.post-card__image--logo {
+  display: grid;
+
+  img {
+    width: 62%;
+    max-height: 11rem;
+    object-fit: contain;
   }
 }
 
@@ -1128,8 +1016,17 @@ img.post-feature__image {
   }
 }
 
+// The grid of cards. Its rows are laid out when the site is built, by the
+// post_rows filter in _plugins/post_rows.rb: a wide card and a narrow one,
+// either way round, or three narrow cards. On a wide screen the grid has
+// six columns, a narrow card taking two and a wide one four, so each row
+// fills it exactly. On a narrower screen it has two, and a wide card takes
+// a whole row; `dense` lets a narrow card move up into a gap a wide one
+// would otherwise leave, so the order changes by a place at most. On a
+// phone, every card takes the whole width.
 .post-cards {
   display: grid;
+  grid-auto-flow: row dense;
   gap: 1.5rem;
   margin: 0;
   padding: 0;
@@ -1140,11 +1037,23 @@ img.post-feature__image {
   .post-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .post-card--wide {
+    grid-column: span 2;
+  }
 }
 
 @media (width >= 56rem) {
   .post-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .post-card {
+    grid-column: span 2;
+  }
+
+  .post-card--wide {
+    grid-column: span 4;
   }
 }
 
@@ -1154,6 +1063,38 @@ img.post-feature__image {
   article {
     display: flex;
     flex-direction: column;
+  }
+}
+
+// A wide card puts its picture beside its text once the card is wide
+// enough, whatever the grid is doing; below that, the picture goes under
+// the text, as the newest post's does on a phone.
+.post-card--wide {
+  container-type: inline-size;
+
+  article {
+    gap: 1.25rem;
+  }
+}
+
+.post-card__image--default,
+.post-card__image--logo {
+  aspect-ratio: auto;
+  min-height: 8rem;
+}
+
+@container (width >= 30rem) {
+  .post-card--wide article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .post-card__image--default,
+  .post-card__image--logo {
+    display: grid;
+    align-self: stretch;
   }
 }
 

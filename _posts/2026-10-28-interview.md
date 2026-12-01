@@ -3,6 +3,8 @@ title: The interview
 description: >-
   The interview with the ODI about Satchel happened this morning, and now I'm
   waiting to hear back from them.
+logo: /assets/images/odi-logo.svg
+logo_alt: The ODI's logo
 ---
 
 This morning I had my interview with Jesse and Matthieu from the ODI about

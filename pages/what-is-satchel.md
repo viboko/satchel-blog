@@ -7,6 +7,8 @@ description: >-
   problems in today's children's-data model it's meant to demonstrate a
   fix for.
 permalink: /what-is-satchel/
+back_url: /about/
+back_label: Back to About
 ---
 
 The core proof of concept is a **storage adapter that lets Scratch projects be

@@ -20,9 +20,9 @@ plugins:
   - jekyll-redirect-from
   - jekyll-sitemap
 
-# Blog posts live under /blog/, and are listed there, newest first: ten on
-# the first page, then nine on each page after it, at /blog/page2/ and so
-# on (blog/index.html, split into pages by _plugins/blog_pages.rb).
+# Blog posts live under /blog/, and are listed newest first on the home
+# page: ten there, then nine on each page after it, at /blog/page2/ and so
+# on (_layouts/home.html, split into pages by _plugins/blog_pages.rb).
 permalink: /blog/:year-:month-:day-:title/
 blog_first_page: 10
 blog_per_page: 9
@@ -34,6 +34,13 @@ defaults:
       layout: post
 
 markdown: kramdown
+
+# Fails the build on a filter Liquid doesn't know, such as one from a file
+# in _plugins/ that a running `jekyll serve` started before, rather than
+# quietly passing its input through. Restart the server after adding a
+# plugin.
+liquid:
+  strict_filters: true
 
 # Silences Sass deprecation warnings from third-party @use/@import chains.
 sass:

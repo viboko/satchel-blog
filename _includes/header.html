@@ -1,6 +1,11 @@
-{%- comment -%} The blog's later pages and every post count as being in the blog. {%- endcomment -%}
+{%- comment -%}
+  The blog is the home page. Its later pages and every post count as being
+  in it, and the pages the About page links to count as being in About.
+{%- endcomment -%}
 {%- assign in_blog = false -%}
 {%- if page.url contains '/blog/' or page.collection == 'posts' -%}{%- assign in_blog = true -%}{%- endif -%}
+{%- assign in_about = false -%}
+{%- if page.back_url == '/about/' -%}{%- assign in_about = true -%}{%- endif -%}
 <header class="site-header">
   <div class="site-header__inner container">
     <a class="site-header__brand" href="{{ '/' | relative_url }}">
@@ -12,8 +17,8 @@
     </a>
     <nav class="site-nav" aria-label="Site">
       <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Overview</a></li>
-        <li><a class="site-nav__link" href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% elsif in_blog %} aria-current="true"{% endif %}>Blog</a></li>
+        <li><a class="site-nav__link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% elsif in_blog %} aria-current="true"{% endif %}>Blog</a></li>
+        <li><a class="site-nav__link" href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% elsif in_about %} aria-current="true"{% endif %}>About</a></li>
         <li><a class="site-nav__link" href="{{ '/releases/' | relative_url }}"{% if page.url == '/releases/' %} aria-current="page"{% endif %}>Releases</a></li>
       </ul>
     </nav>

@@ -5,6 +5,8 @@ description: >-
   How Satchel's architecture avoids the failure mode that sank earlier
   attempts at centralised student records, like inBloom.
 permalink: /how-this-differs/
+back_url: /about/
+back_label: Back to About
 ---
 
 Portable, learner-centred records of a child's work aren't a new idea — the

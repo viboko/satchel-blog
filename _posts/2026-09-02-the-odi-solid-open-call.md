@@ -4,6 +4,8 @@ description: >-
   The Open Data Institute has opened a call for non-commercial projects that
   use Solid for social good. Here's what it offers, and why I want to apply
   with an idea for children's Scratch projects.
+logo: /assets/images/solid-logo.svg
+logo_alt: The Solid logo
 ---
 
 The [Open Data Institute](https://theodi.org/){:target="_blank" rel="noopener"}

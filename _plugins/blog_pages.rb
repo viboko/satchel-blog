@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Satchel
-  # Splits the blog into pages, newest posts first: /blog/ holds
+  # Splits the blog into pages, newest posts first: the home page holds
   # `blog_first_page` posts (the newest shown as a wide card, then a grid of
   # the rest), and /blog/page2/, /blog/page3/ and so on hold `blog_per_page`
   # each. With the defaults, 10 and 9, every page's grid is three full rows
@@ -12,14 +12,14 @@ module Satchel
   #
   # Each page gets `page.blog`: its `posts`, its `number`, the
   # `total_pages`, and the `previous_path` and `next_path` of the pages
-  # either side, if there are any. blog/index.html is the template for all
-  # of them.
+  # either side, if there are any. The home page, index.md with the home
+  # layout, is the template for all of them. /blog/ itself redirects to it.
   class BlogPages < Jekyll::Generator
     safe true
     priority :lowest
 
     def generate(site)
-      template = site.pages.find { |page| page.url == "/blog/" }
+      template = site.pages.find { |page| page.url == "/" }
       return unless template
 
       first = site.config.fetch("blog_first_page", 10)
@@ -43,13 +43,15 @@ module Satchel
     private
 
     def path(number)
-      number == 1 ? "/blog/" : "/blog/page#{number}/"
+      number == 1 ? "/" : "/blog/page#{number}/"
     end
 
     def copy(site, template, number)
       page = Jekyll::Page.new(site, site.source, template.dir, template.name)
-      page.dir = path(number)
-      page.data["title"] = "#{template.data["title"]}, page #{number}"
+      page.data = template.data.dup
+      page.data["permalink"] = path(number)
+      page.data["title"] = "Blog, page #{number}"
+      page.data.delete("redirect_from")
       site.pages << page
       page
     end

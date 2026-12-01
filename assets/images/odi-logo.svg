@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77.4 32.5" width="387" height="162">
+  <title>The ODI</title>
+  <desc>The Open Data Institute's logo, taken from the header of theodi.org. Near-black, or near-white when the system asks for dark mode.</desc>
+  <style>
+    path { fill: #241a10; }
+    @media (prefers-color-scheme: dark) { path { fill: #f0e6d8; } }
+  </style>
+  <path d="M77 .4v31.5H62V21.4c-2 6.5-8 10.5-15.8 10.5H32.1V21.5c-2.2 6.2-8.3 10.7-15.4 10.7C7.6 32.2.3 25 .3 16.2S7.6.2 16.7.2c7.1 0 13.2 4.5 15.4 10.7V.4h14.1C54 .4 60 4.4 62 10.9V.4h15z"/>
+</svg>

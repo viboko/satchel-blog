@@ -20,24 +20,37 @@
 
 - id: prototype
   title: "Satchel: Solid storage for Scratch projects"
+  # Markdown, shown at the top of the About page.
   summary: >-
-    A prototype that saves a child's Scratch projects to their own
-    Solid Pod, plus a sharing dashboard where the child and their guardian
-    decide together who else can see them. It aims to show that children's
-    work can be portable, and shared on the family's terms rather than a
+    Satchel's main deliverable is
+    [Solid Blocks](https://solid-blocks.viboko.dev){:target="_blank" rel="noopener"},
+    a prototype that saves a child's Scratch projects to their own Solid
+    Pod, plus a sharing dashboard where the child and their guardian decide
+    together who else can see them. It aims to show that children's work
+    can be portable, and shared on the family's terms rather than a
     platform's.
-  body: |
-    **Key features**
-
-    - **Portability.** Projects live in the child's own Pod, so they outlive
-      any one club, school or platform account.
-    - **Shared decisions.** A share only happens when both the child and
-      their guardian agree, and either can take it back at any time.
-    - **Fine-grained sharing.** Show a project to your Code Club without
-      making it public to the world.
-    - **Nothing held centrally.** The only service Satchel runs holds none
-      of the children's work and no passwords, and a family can swap it for
-      one run by someone else.
+  # Shown on the About page, each beside its icon from _includes/icons/.
+  features:
+    - title: Portability
+      icon: portable
+      text: >-
+        Projects live in the child's own Pod, so they outlive any one club,
+        school or platform account.
+    - title: Shared decisions
+      icon: together
+      text: >-
+        A share only happens when both the child and their guardian agree,
+        and either can take it back at any time.
+    - title: Fine-grained sharing
+      icon: choose-who-sees
+      text: >-
+        Show a project to your Code Club without making it public to the
+        world.
+    - title: Nothing held centrally
+      icon: no-centre
+      text: >-
+        The only service Satchel runs holds none of the children's work and
+        no passwords, and a family can swap it for one run by someone else.
   url: /what-is-satchel/
   icon: /assets/images/satchel-logo.svg
   icon_alt: The Satchel logo

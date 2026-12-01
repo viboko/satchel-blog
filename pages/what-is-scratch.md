@@ -5,6 +5,8 @@ description: >-
   An introduction to Scratch, the block-based coding tool for children, and
   the storage and permission model behind it.
 permalink: /what-is-scratch/
+back_url: /about/
+back_label: Back to About
 ---
 
 [Scratch](https://scratch.mit.edu/){:target="_blank" rel="noopener"} is a visual, block-based programming

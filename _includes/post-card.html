@@ -1,18 +1,42 @@
 {% comment %}
   A post as a card in the blog's grid: its date, title and description.
   The whole card opens the post.
+
+  With `wide`, the card takes two places in the row and shows the post's
+  picture beside its text: `image` in its front matter, described by
+  `image_alt`, or its `logo` on a panel, described by `logo_alt`, or else
+  the Satchel logo. The post_rows filter (_plugins/post_rows.rb) decides
+  which cards are wide. `heading` is the level of the title, h2 by default.
 {% endcomment %}
 {% assign post = include.post %}
-<li class="post-card">
+{% assign days = post.date | date: '%s' | divided_by: 86400 %}
+{% capture panel %}--panel: var(--panel-{{ days | modulo: 5 }}){% endcapture %}
+{% assign heading = include.heading | default: 'h2' %}
+<li class="post-card{% if include.wide %} post-card--wide{% endif %}">
   <article>
-    <p class="post-card__date">
-      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date_to_long_string: 'ordinal', 'UK' }}</time>
-    </p>
-    <h2 class="post-card__title">
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    </h2>
-    {% if post.description %}
-      <p class="post-card__summary">{{ post.description }}</p>
+    <div class="post-card__text">
+      <p class="post-card__date">
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date_to_long_string: 'ordinal', 'UK' }}</time>
+      </p>
+      <{{ heading }} class="post-card__title">
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </{{ heading }}>
+      {% if post.description %}
+        <p class="post-card__summary">{{ post.description }}</p>
+      {% endif %}
+    </div>
+    {% if include.wide %}
+      {% if post.image %}
+        <img class="post-card__image" src="{{ post.image | relative_url }}" alt="{{ post.image_alt }}" loading="lazy">
+      {% elsif post.logo %}
+        <div class="post-card__image post-card__image--logo" style="{{ panel }}">
+          <img src="{{ post.logo | relative_url }}" alt="{{ post.logo_alt }}" loading="lazy">
+        </div>
+      {% else %}
+        <div class="post-card__image post-card__image--default" style="{{ panel }}">
+          <img src="{{ '/assets/images/satchel-logo.svg' | relative_url }}" alt="">
+        </div>
+      {% endif %}
     {% endif %}
   </article>
 </li>

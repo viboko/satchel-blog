@@ -10,9 +10,15 @@ Live at <https://satchel.viboko.dev>.
 Page content lives in `pages/`; each page sets its own `permalink`.
 
 Blog posts live in `_posts/`, named `YYYY-MM-DD-slug.md`, and are published
-at `/blog/YYYY-MM-DD-slug/`. They're listed newest first at `/blog/`
-(`blog/index.html`, split into pages by `_plugins/blog_pages.rb`), and the
-three latest also appear on the home page.
+at `/blog/YYYY-MM-DD-slug/`. The home page is the blog: it lists them newest
+first, after a short introduction (`_layouts/home.html`, split into pages
+at `/blog/page2/` and on by `_plugins/blog_pages.rb`), and `/blog/`
+redirects to it. After the newest, posts are cards in rows of varied
+shapes, laid out by `_plugins/post_rows.rb`: a post with its own `image` or
+`logo` is given a wide card, with its picture, where it can be.
+
+The About page (`pages/about.html`) has a callout for each topic in
+`_data/sections.yml`, linking to its page.
 
 ## Running locally
 
