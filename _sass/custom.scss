@@ -1784,3 +1784,72 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
     margin: 0 auto;
   }
 }
+
+// The licences post: the licence table, whose cells list their components
+// or licences one per line, and its two sections side by side as callouts,
+// each headed by an icon.
+.licence-table {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    margin-top: 0.25rem;
+  }
+
+  // Package and repository names, at a size that matches the text beside
+  // them rather than inline code's smaller one.
+  .page__content & code {
+    font-size: 0.9rem;
+  }
+}
+
+.post-callouts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+@media (width >= 40rem) {
+  .post-callouts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.post-callout {
+  padding: 1.25rem;
+  background: $color-surface;
+  border: 2px solid $color-border;
+  border-radius: $radius;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+
+  h2 {
+    margin-top: 0.75rem;
+    font-size: 1.2rem;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.post-callout__icon {
+  height: 3.5rem;
+  color: $color-accent;
+
+  // Outranks the image rules of .page__content.
+  .page__content & img,
+  svg {
+    display: block;
+    width: auto;
+    height: 100%;
+    margin: 0;
+  }
+}
