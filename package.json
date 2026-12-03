@@ -6,7 +6,7 @@
     "@hpcc-js/wasm-graphviz": "1.30.0",
     "@lhci/cli": "0.16.1",
     "eslint": "10.15.0",
-    "eslint-plugin-yml": "3.10.0",
+    "eslint-plugin-yml": "3.10.1",
     "globals": "17.14.0",
     "http-server": "14.1.1",
     "markdownlint-cli": "0.50.1",
