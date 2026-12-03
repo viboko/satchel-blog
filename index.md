@@ -14,7 +14,7 @@ screenshot:
     purple hippo stands on a path by a pond, and a Connect my Pod panel
     below the Save button asks for a WebID to save the project to a
     Solid Pod.
-  caption: Mock-up of saving a project to your Solid Pod.
+  caption: Saving a Scratch project to your Solid Pod
 ---
 
 **Satchel** is a project that brings
