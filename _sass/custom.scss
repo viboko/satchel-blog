@@ -1840,6 +1840,16 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
   }
 }
 
+// A callout on its own, outside .post-callouts, such as a section of a post
+// set apart from the rest.
+.page__content > .post-callout {
+  margin: 2rem 0;
+
+  > h2:first-child {
+    margin-top: 0;
+  }
+}
+
 .post-callout__icon {
   height: 3.5rem;
   color: $color-accent;
@@ -1851,5 +1861,80 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
     width: auto;
     height: 100%;
     margin: 0;
+  }
+}
+
+// A sprite, its costumes, a backdrop or the editor's screen, on a white tile
+// like the editor's stage, whatever the colour scheme, since the art is drawn
+// to sit on white, with its caption centred underneath.
+.sprite-figure {
+  max-width: 44rem;
+  margin: 0 auto 2.25rem;
+
+  // Outranks the image rules of .page__content.
+  .page__content & img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 16rem;
+    padding: 1.25rem;
+    margin: 0;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    color: $color-text-muted;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+}
+
+.sprite-figure--logo {
+  max-width: 18rem;
+
+  .page__content & img {
+    height: 14rem;
+  }
+}
+
+// A backdrop or a screenshot fills its tile, as it fills the stage.
+.sprite-figure--backdrop,
+.sprite-figure--screenshot {
+  .page__content & img {
+    height: auto;
+    padding: 0;
+    object-fit: cover;
+  }
+}
+
+.page__content .sprite-figure--backdrop img {
+  aspect-ratio: 4 / 3;
+}
+
+// Two figures side by side, the same height, one above the other on a phone.
+.sprite-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 44rem;
+  margin: 0 auto 2.25rem;
+
+  .sprite-figure {
+    margin: 0;
+  }
+
+  .page__content & img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (width >= 40rem) {
+  .sprite-pair {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
