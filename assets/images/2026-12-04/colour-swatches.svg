@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" width="760" height="392" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>The editor's five main colours, as Solid Blocks has them</title>
+  <desc>Five swatches. looks-secondary is deep plum, #2b2340, set by Solid Blocks: the menu bar, the libraries' title bars, selected tabs, highlights and icons. The other four are Scratch's own, which Solid Blocks keeps: ui-primary #e5f0ff, the background behind the panes; ui-secondary #e9f1fc, the libraries, pop-ups and sprite pane; ui-tertiary #d9e3f2, the tabs that aren't selected; motion-primary #4c97ff, the loading screen and alerts.</desc>
+  <rect x="0.5" y="0.5" width="759" height="391" rx="12" fill="#ffffff" stroke="#d9e3f2"/>
+
+  <g font-size="15" fill="#575e75">
+    <!-- looks-secondary, set by Solid Blocks -->
+    <rect x="24" y="24" width="96" height="56" rx="8" fill="#2b2340"/>
+    <text x="140" y="46" font-weight="700" fill="#2b2340" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">--scratch-gui-looks-secondary</text>
+    <text x="140" y="68">The menu bar, the libraries' title bars, selected tabs, highlights and icons</text>
+    <text x="736" y="46" text-anchor="end" font-size="13" font-weight="700" fill="#2b2340">#2b2340 · set by Solid Blocks</text>
+
+    <!-- ui-primary -->
+    <rect x="24" y="96" width="96" height="56" rx="8" fill="#e5f0ff" stroke="#c8d4e6"/>
+    <text x="140" y="118" font-weight="700" fill="#2b2340" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">--scratch-gui-ui-primary</text>
+    <text x="140" y="140">The background behind the panes</text>
+    <text x="736" y="118" text-anchor="end" font-size="13">#e5f0ff · Scratch's own</text>
+
+    <!-- ui-secondary -->
+    <rect x="24" y="168" width="96" height="56" rx="8" fill="#e9f1fc" stroke="#c8d4e6"/>
+    <text x="140" y="190" font-weight="700" fill="#2b2340" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">--scratch-gui-ui-secondary</text>
+    <text x="140" y="212">The libraries, pop-ups and the sprite pane</text>
+    <text x="736" y="190" text-anchor="end" font-size="13">#e9f1fc · Scratch's own</text>
+
+    <!-- ui-tertiary -->
+    <rect x="24" y="240" width="96" height="56" rx="8" fill="#d9e3f2" stroke="#c8d4e6"/>
+    <text x="140" y="262" font-weight="700" fill="#2b2340" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">--scratch-gui-ui-tertiary</text>
+    <text x="140" y="284">The tabs that aren't selected</text>
+    <text x="736" y="262" text-anchor="end" font-size="13">#d9e3f2 · Scratch's own</text>
+
+    <!-- motion-primary -->
+    <rect x="24" y="312" width="96" height="56" rx="8" fill="#4c97ff"/>
+    <text x="140" y="334" font-weight="700" fill="#2b2340" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">--scratch-gui-motion-primary</text>
+    <text x="140" y="356">The loading screen and alerts</text>
+    <text x="736" y="334" text-anchor="end" font-size="13">#4c97ff · Scratch's own</text>
+  </g>
+</svg>

@@ -822,6 +822,20 @@ main {
   }
 }
 
+// A link to the commit behind a change, with GitHub's mark before it.
+.change-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  .change-link__icon {
+    flex-shrink: 0;
+    width: 1.1em;
+    height: 1.1em;
+    fill: currentcolor;
+  }
+}
+
 // The /releases/ page: every part with its description and named links,
 // under its group's icon, if it has one.
 .vreleases {
@@ -1433,6 +1447,27 @@ $code-gutter-edge: $code-gutter-width + $code-gutter-padding;
   }
 }
 
+// CSS's own tokens, which Rouge names differently from a script's: its
+// selectors, its properties, and the values they're set to. Scoped to CSS,
+// since a script's plain names are .nx too.
+.page__content .language-css {
+  .nt,
+  .nd,
+  .nc {
+    color: var(--code-function);
+  }
+
+  .py,
+  .nl {
+    color: var(--code-attribute);
+  }
+
+  .nx,
+  .mh {
+    color: var(--code-constant);
+  }
+}
+
 // A captioned video, framed like `.screenshot`.
 .video {
   overflow: hidden;
@@ -1850,6 +1885,45 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
   }
 }
 
+// An aside: something interesting but not needed to follow the post, in a
+// box on the darker background with an information icon on its left, level
+// with the text's first line.
+.post-aside {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 2rem 0;
+  padding: 1.25rem;
+  background: $color-band-bg;
+  border: 2px solid $color-border;
+  border-radius: $radius;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+
+  > div > :first-child {
+    margin-top: 0;
+  }
+
+  > div > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// As tall as a line of the text beside it, with the icon centred in it, so
+// the icon sits level with the first line.
+.post-aside__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 1lh;
+  color: $color-accent;
+
+  svg {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
 .post-callout__icon {
   height: 3.5rem;
   color: $color-accent;
@@ -1935,6 +2009,24 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
 
 @media (width >= 40rem) {
   .sprite-pair {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Two screenshots side by side, one above the other on a phone.
+.side-by-side {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  .page__content & img {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (width >= 40rem) {
+  .side-by-side {
     grid-template-columns: repeat(2, 1fr);
   }
 }
