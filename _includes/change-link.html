@@ -1,0 +1,7 @@
+{% comment %}
+  A link to the commit that made a change, with GitHub's mark before it.
+  `commit` is the commit's hash, and `repo` its repository on GitHub, by
+  default the fork of Scratch's editor.
+{%- endcomment -%}
+{%- assign repo = include.repo | default: "viboko/scratch-editor" -%}
+<a class="change-link" href="https://github.com/{{ repo }}/commit/{{ include.commit }}" target="_blank" rel="noopener">{% include icons/github.svg %}See the change</a>
