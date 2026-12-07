@@ -2030,3 +2030,190 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+// The Demos page: the player on the left, and every demo as a thumbnail down
+// the right. On a phone, the list goes under the player.
+.demos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (width >= 56rem) {
+  .demos {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+}
+
+// Only the chosen demo shows: with the script, the one marked current;
+// without it, the one the address names, or else the first.
+.demos__demo {
+  display: none;
+}
+
+.demos.is-scripted .demos__demo.is-current,
+.demos:not(.is-scripted) .demos__demo:target,
+.demos:not(.is-scripted) .demos__player:not(:has(:target)) .demos__demo:first-child {
+  display: block;
+}
+
+// Room above the player when the script scrolls back up to it.
+.demos__player {
+  scroll-margin-top: 1rem;
+}
+
+.demos__video {
+  margin: 0;
+}
+
+.demos__details {
+  padding-top: 1rem;
+}
+
+.demos__heading {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.demos__title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.demos__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  margin: 0.6rem 0 0;
+  color: $color-text-muted;
+  font-size: 0.9rem;
+}
+
+.demos__about {
+  margin: 0.75rem 0 0;
+}
+
+.demos__post {
+  margin: 0.5rem 0 0;
+}
+
+// The steps to run a demo by hand, folded away under its video.
+.run-locally {
+  overflow-wrap: anywhere;
+
+  .demos__details & {
+    margin-bottom: 0;
+  }
+
+  // Names and addresses in the text, in bold rather than in a pill, as in
+  // the Pod's tree.
+  .page__content & :not(pre) > code {
+    padding: 0;
+    background: none;
+    color: $color-text;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  // Evenly spaced steps, whether or not they hold a code block.
+  li {
+    margin: 0.5rem 0;
+  }
+
+  li > p {
+    margin: 0;
+  }
+
+  h2,
+  h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1rem;
+  }
+}
+
+.demos__list {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demos__thumb {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: $radius;
+  color: $color-text;
+  text-decoration: none;
+
+  &:visited {
+    color: $color-text;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: $color-surface;
+    border-color: $color-border;
+  }
+
+  &[aria-current] {
+    background: $color-band-bg;
+    border-color: $color-border;
+  }
+}
+
+.demos__poster {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid $color-border;
+  border-radius: 0.4rem;
+
+  // Outranks the margin a page gives its pictures.
+  .page__content & img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+}
+
+// How long the demo runs, over the corner of its thumbnail.
+.demos__length {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.3rem;
+  padding: 0 0.3rem;
+  background: rgb(0 0 0 / 75%);
+  border-radius: 0.25rem;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.demos__thumb-text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.demos__thumb-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.demos__thumb-meta {
+  color: $color-text-muted;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}

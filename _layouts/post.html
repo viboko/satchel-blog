@@ -28,3 +28,7 @@ layout: default
     </nav>
   {% endif %}
 </article>
+{%- comment -%} The copy buttons, for a post with a demo's steps in it. {%- endcomment -%}
+{%- if content contains 'run-locally' %}
+<script src="{{ '/assets/js/copy-code.js' | relative_url }}" defer></script>
+{%- endif %}

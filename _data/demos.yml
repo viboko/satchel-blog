@@ -1,0 +1,61 @@
+# The demos on the Demos page (pages/demos.html), each at its latest
+# recording. When a demo is recorded again for a new version, update its
+# entry here to point at the new video; the old recording stays in the blog
+# post about the release it was made for.
+#
+# They're listed in this order, oldest first, and the first is shown when the
+# page opens. Add a new demo at the end, and keep a demo's place when it's
+# recorded again.
+#
+# id:       the demo's address on the page, as /demos/#id. Keep it when the
+#           demo is recorded again, so links to it still work.
+# title:    what the demo shows.
+# app:      the app's name, as its repo has it, and version: the version it
+#           was recorded with. The steps to run the demo clone the repo at
+#           that version's tag, such as v0.1.0, so the repo needs to have it.
+# date:     the day it was recorded, or the version released.
+# video:    the path to the video without its extension. Beside it go the
+#           .mp4, its captions as .vtt, and its poster as -poster.webp.
+# length:   how long it runs, as m:ss, shown on its thumbnail.
+# about:    a sentence or two, shown under the video.
+# post:     the blog post about the release it was recorded for.
+# run:      what differs in running this demo by hand; the rest is in
+#           _includes/run-demo.md. url is the app's local address, make is
+#           how to make something to save, and find is what to look at in
+#           the Pod. make and find are Markdown.
+
+- id: solid-blocks-save-to-pod
+  title: Saving a Scratch project to a Solid Pod
+  app: solid-blocks
+  version: 0.1.0
+  date: 2026-11-30
+  video: /assets/videos/solid-blocks-v0.1.0-save-to-pod
+  length: "2:15"
+  about: >-
+    Saving a project to a brand new Solid Pod with Solid Blocks, finding it
+    with a different Solid app, and looking inside it.
+  post: /blog/2026-11-30-solid-blocks-v0-1-0/
+  run:
+    url: http://localhost:8601/
+    make: >-
+      Load a project from your computer, or make some changes in the editor.
+    find: >-
+      `content.sb3` is the project itself, and `meta.ttl` describes it. An
+      `.sb3` is a zip, so you can download it and look inside.
+
+- id: haiku-pad-save-to-pod
+  title: Saving a haiku to a Solid Pod
+  app: haiku-pad
+  version: 0.1.0
+  date: 2026-12-07
+  video: /assets/videos/haiku-pad-v0.1.0-save-to-pod
+  length: "1:55"
+  about: >-
+    Writing a haiku in Haiku Pad, saving it to a brand new Solid Pod, and
+    reading it with a different Solid app.
+  post: /blog/2026-12-07-haiku-pad-v0-1-0/
+  run:
+    url: http://localhost:8602/
+    make: Write a haiku.
+    find: >-
+      `content.txt` is the haiku itself, and `meta.ttl` describes it.

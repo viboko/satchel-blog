@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.037 --> 00:00:04.197
+Let's demo how Haiku Pad saves a haiku to a Solid Pod.
+
+00:00:06.308 --> 00:00:11.108
+Here's a brand new Solid server, running locally. First, let's sign up for an account.
+
+00:00:11.548 --> 00:00:14.828
+Now we create a Pod, and call it my-pod.
+
+00:00:15.229 --> 00:00:19.909
+The Pod comes with a Web ID. That's our identity on the Solid web.
+
+00:00:21.412 --> 00:00:26.572
+Over to Haiku Pad! It's a tiny editor for writing haiku, and it saves to Solid.
+
+00:00:26.973 --> 00:00:32.333
+Let's write one. The counts under each word help with the syllables: five, then seven, then five.
+
+00:00:35.043 --> 00:00:40.483
+To begin with, Haiku Pad saves in the browser. Let's connect our Pod instead.
+
+00:00:41.404 --> 00:00:45.244
+All it needs is our Web ID, so it knows where to log us in.
+
+00:00:46.318 --> 00:00:50.758
+The Solid server checks with us: is Haiku Pad allowed to save here?
+
+00:00:51.461 --> 00:00:52.541
+Yes, it is.
+
+00:00:53.348 --> 00:00:58.588
+And it's saved, straight to the Pod. We're back on the pad, right where we left off.
+
+00:01:00.492 --> 00:01:07.612
+The important thing is that now the haiku isn't locked inside Haiku Pad. Any Solid app can reach it. Let's try a file manager.
+
+00:01:08.669 --> 00:01:12.509
+Same Web ID, same Pod. Let's authorize the file manager.
+
+00:01:13.672 --> 00:01:16.192
+Now let's browse the contents of the Pod.
+
+00:01:16.638 --> 00:01:19.798
+Then, we'll look inside the haiku-pad container.
+
+00:01:20.215 --> 00:01:22.855
+Each haiku gets a container of its own.
+
+00:01:23.375 --> 00:01:27.135
+Here's the haiku itself, as plain text that any app can read.
+
+00:01:29.107 --> 00:01:37.587
+And beside it, a little file that describes it: its title, and that it's a poem, in the genre haiku. That's how other apps can find it.
+
+00:01:39.502 --> 00:01:44.262
+So the haiku lives in the user's own Pod, open to any app they choose.
