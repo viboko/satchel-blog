@@ -29,8 +29,8 @@ permission, not ownership.
 
 ## The agreement
 
-In this agreement, "we" and "us" mean Viboko, the business name of the
-person who maintains the repositories at [github.com/viboko](https://github.com/viboko){:target="_blank" rel="noopener"},
+In this agreement, "we" and "us" mean the person who maintains the
+repositories at [github.com/viboko](https://github.com/viboko){:target="_blank" rel="noopener"},
 or whoever this agreement is transferred to under section 8. "You" means
 the person agreeing to it. A "contribution" is anything you submit to one of
 those repositories, such as code, documentation, images or other material,
@@ -68,10 +68,10 @@ inclusion.
    yourself, however you like.
 8. **We can pass this agreement on.** We may transfer this agreement, and
    the licences you've given under it, to a company or other organisation
-   that takes over maintaining these repositories, such as a company set up
-   as Viboko. From then on, "we" and "us" mean that organisation, and we'll
-   say so on this page. Your licences to everyone else who receives the
-   software carry on as they were.
+   that takes over maintaining these repositories. From then on, "we" and
+   "us" mean that organisation, and we'll say so on this page. Your
+   licences to everyone else who receives the software carry on as they
+   were.
 
 ## The editor fork
 
