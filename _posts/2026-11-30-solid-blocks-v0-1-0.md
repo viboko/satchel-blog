@@ -45,6 +45,8 @@ with a different Solid app:
   </figcaption>
 </figure>
 
+{% include run-demo.html id="solid-blocks-save-to-pod" level=2 tag="v0.1.0" %}
+
 <!-- markdownlint-enable MD033 -->
 
 ## What Solid Blocks does

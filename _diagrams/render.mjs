@@ -39,7 +39,9 @@ const FONT = "Helvetica, Arial, sans-serif";
 // colour, so darker in the light scheme and lighter in the dark one. Nodes
 // with no link of their own inside a linked group (marked .passthrough) let
 // the pointer through to the group. In a group marked .label-link, only the
-// label is a link, but hovering it highlights the whole group.
+// label is a link, but hovering it highlights the whole group. Linked text in
+// the colour of a link is underlined here, because Graphviz's own <U> sets
+// text slightly higher than the text beside it.
 const linkCss = (svg) =>
   [
     `${svg} a :is(path, polygon):first-of-type { transition: fill 0.15s; }`,
@@ -47,6 +49,7 @@ const linkCss = (svg) =>
       ([placeholder, colour]) =>
         `${svg} a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="${placeholder}"] { fill: color-mix(in srgb, ${colour} 90%, var(--color-text)); }`,
     ),
+    `${svg} a text[fill="#000004"] { text-decoration: underline; }`,
     `${svg} .passthrough { pointer-events: none; }`,
     `${svg} .label-link a > :is(path, polygon):first-of-type { pointer-events: none; }`,
   ].join("\n");

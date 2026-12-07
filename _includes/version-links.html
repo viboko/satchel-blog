@@ -3,10 +3,12 @@
   in the order _data/versions.yml lists them. `item` is the part or group,
   and `name` what to call it to a screen reader, such as "core v0.1.0".
   GitHub is a group's `github` or a part's `release`. A post link to the
-  page it's on is left out.
+  page it's on is left out, and so is one to a post that isn't built yet,
+  such as a release's post dated tomorrow.
 {% endcomment %}
 {% assign item = include.item %}
 {% assign github = item.release | default: item.github %}
+{% assign post = site.posts | where: 'url', item.post | first %}
 <ul class="version-links">
   {% if item.site %}
     <li><a class="version-link" href="{{ item.site }}" target="_blank" rel="noopener"><svg class="version-link__outline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="m20 4-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Try it<span class="sr-only">: {{ include.name }}</span></a></li>
@@ -26,7 +28,7 @@
   {% if item.npm %}
     <li><a class="version-link" href="{{ item.npm }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.76 0A1.76 1.76 0 0 0 0 1.76v20.48C0 23.21.79 24 1.76 24h20.48c.97 0 1.76-.79 1.76-1.76V1.76C24 .79 23.21 0 22.24 0zm3.37 5.32 13.84.02-.01 13.84h-3.46l.01-10.39h-3.46l-.01 10.39H5.11z"/></svg>npm<span class="sr-only">: {{ include.name }}</span></a></li>
   {% endif %}
-  {% if item.post and item.post != page.url %}
+  {% if post and item.post != page.url %}
     <li><a class="version-link" href="{{ item.post | relative_url }}"><svg class="version-link__outline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg>Blog post<span class="sr-only"> about {{ include.name }}</span></a></li>
   {% endif %}
 </ul>

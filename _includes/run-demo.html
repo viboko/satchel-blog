@@ -1,0 +1,15 @@
+{% comment %}
+  An expanding panel of the steps to run a demo by hand, from
+  _includes/run-demo.md. Takes `id`, the demo's id in _data/demos.yml, and
+  `level`, its headings' level (3 if not given). The steps run the
+  demo's version in _data/demos.yml. A release's post gives `tag` too, such
+  as v0.1.0, to keep to its own release when the demo is recorded again. The
+  page it's on needs assets/js/copy-code.js, for the copy buttons; a post
+  loads it by itself.
+{% endcomment %}
+{%- assign run_demo = site.data.demos | where: 'id', include.id | first -%}
+{%- capture steps -%}{% include run-demo.md demo=run_demo level=include.level tag=include.tag %}{%- endcapture -%}
+<details class="transcript run-locally">
+<summary>Run this demo locally</summary>
+{{ steps | markdownify }}
+</details>

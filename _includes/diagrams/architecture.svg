@@ -32,6 +32,7 @@
 #diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000008"] { fill: color-mix(in srgb, var(--diagram-external-bg) 90%, var(--color-text)); }
 #diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000009"] { fill: color-mix(in srgb, var(--diagram-external-border) 90%, var(--color-text)); }
 #diagram-architecture a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#00000a"] { fill: color-mix(in srgb, var(--diagram-external-accent) 90%, var(--color-text)); }
+#diagram-architecture a text[fill="#000004"] { text-decoration: underline; }
 #diagram-architecture .passthrough { pointer-events: none; }
 #diagram-architecture .label-link a > :is(path, polygon):first-of-type { pointer-events: none; }
 #diagram-architecture text { font-family: Helvetica, Arial, sans-serif; }

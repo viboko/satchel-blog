@@ -1,6 +1,6 @@
 (() => {
-  // Adds a copy button to each code block in a `.run-locally` section: the
-  // commands a reader is meant to paste into a terminal. The quoted source
+  // Adds a copy button to each code block in a `.run-locally` section: what
+  // a reader is meant to paste, such as commands. The quoted source
   // code elsewhere in a post isn't meant to be copied, so it gets none.
   const icon = (paths) =>
     `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"
@@ -10,7 +10,7 @@
     '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
   );
   const TICK_ICON = icon('<path d="M4 12.5l5 5L20 6.5"/>');
-  const LABEL = "Copy these commands";
+  const LABEL = "Copy";
 
   document.querySelectorAll(".run-locally .highlighter-rouge").forEach((block) => {
     const pre = block.querySelector("pre");

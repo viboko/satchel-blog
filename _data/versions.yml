@@ -35,7 +35,7 @@
 # panel of its own on the Releases page, around its parts' cards, with its
 # about under its name.
 
-- group: App
+- group: Apps
   parts:
     - name: solid-blocks
       icon: /assets/images/solid-blocks-icon.svg
@@ -45,6 +45,14 @@
       site: https://solid-blocks.viboko.dev/
       release: https://github.com/viboko/solid-blocks/releases/tag/v0.1.0
       post: /blog/2026-11-30-solid-blocks-v0-1-0/
+    - name: haiku-pad
+      icon: /assets/images/haiku-pad-icon.svg
+      version: 0.1.0
+      date: 2026-12-07
+      about: A tiny editor for haiku, and an example of an app built on Solid Accord.
+      site: https://haiku-pad.viboko.dev/
+      release: https://github.com/viboko/haiku-pad/releases/tag/v0.1.0
+      post: /blog/2026-12-07-haiku-pad-v0-1-0/
 
 - group: Solid Accord
   icon: /assets/images/solid-accord-icon.svg
