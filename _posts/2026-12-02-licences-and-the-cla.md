@@ -133,9 +133,9 @@ The CLA keeps two possibilities open:
   AGPL to everyone, and under a paid licence to an organisation that can't
   accept the AGPL's terms. That's one way a project like this could pay for
   itself, and keep being maintained, without making the free version worse.
-- **Moving to a company.** Satchel's maintainer is me, trading as Viboko.
-  If Viboko becomes a company, the agreement can be transferred to it, so
-  the project doesn't depend on one person's circumstances.
+- **Moving to an organisation.** Satchel is maintained by one person: me.
+  If an organisation ever takes it on, the agreement can be transferred to
+  it, so the project doesn't depend on one person's circumstances.
 
 </section>
 </div>
