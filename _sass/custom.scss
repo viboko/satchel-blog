@@ -822,6 +822,181 @@ main {
   }
 }
 
+// What's in a Pod, drawn like a file browser's tree: each container or
+// resource on a line of its own, under the container that holds it, joined
+// to it by lines, with a key to the two icons underneath.
+.pod-tree {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem 1.5rem;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+
+  ul {
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    list-style: none;
+  }
+
+  > ul {
+    padding-left: 0;
+  }
+
+  // How far each level is indented, so the notes can line up.
+  ul ul {
+    --pod-tree-indent: 1.75rem;
+  }
+
+  ul ul ul {
+    --pod-tree-indent: 3.5rem;
+  }
+
+  ul ul ul ul {
+    --pod-tree-indent: 5.25rem;
+  }
+
+  li {
+    position: relative;
+    margin: 0;
+    padding: 0.2rem 0;
+  }
+
+  // The line from the container above to this one, and on down past it to
+  // the next one in the same container.
+  ul ul > li::before,
+  ul ul > li:not(:last-child)::after {
+    position: absolute;
+    left: -1.15rem;
+    border-color: $color-border;
+    border-style: solid;
+    border-width: 0;
+    content: "";
+  }
+
+  ul ul > li::before {
+    top: 0;
+    width: 0.8rem;
+    height: 1.1rem;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-bottom-left-radius: 0.35rem;
+  }
+
+  ul ul > li:not(:last-child)::after {
+    top: 0;
+    bottom: 0;
+    border-left-width: 2px;
+  }
+
+  // A container's line down to what it holds starts under its icon, so it
+  // runs past the note when the note is on a line of its own.
+  li:has(> ul) > .pod-tree__item::after {
+    position: absolute;
+    top: 1.5rem;
+    bottom: 0;
+    left: 0.6rem;
+    border-left: 2px solid $color-border;
+    content: "";
+  }
+
+  // Outranks inline code's pill in .page__content.
+  .page__content & code {
+    padding: 0;
+    background: none;
+    color: $color-text;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+.pod-tree__item {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  min-height: 1.8rem;
+
+  // A work's container has a long name, which may break on a phone.
+  code {
+    overflow-wrap: anywhere;
+  }
+}
+
+// Each icon is coloured in lightly in its own colour, so containers and
+// resources are easy to tell apart.
+.pod-tree__icon {
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  color: $color-accent;
+  fill: color-mix(in srgb, currentcolor 40%, transparent);
+}
+
+.pod-tree__item--resource .pod-tree__icon {
+  color: $color-text-muted;
+}
+
+.pod-tree__note {
+  color: $color-text-muted;
+  font-size: 0.85rem;
+}
+
+// On a phone, each note goes on a line of its own, under its name.
+@media (width < 48rem) {
+  // A long name breaks beside its icon, not under it, with the icon level
+  // with its first line, where the line from its container meets it.
+  .pod-tree__item {
+    align-items: flex-start;
+  }
+
+  .pod-tree__item .pod-tree__icon {
+    margin-top: 0.3rem;
+  }
+
+  .pod-tree .pod-tree__item code {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-top: 0.18rem;
+  }
+
+  .pod-tree__note {
+    flex-basis: 100%;
+    padding-left: 1.7rem;
+  }
+}
+
+// Wider, the notes line up with each other, like a second column just
+// past the longest name, the work's own container.
+@media (width >= 48rem) {
+  .pod-tree .pod-tree__item code {
+    min-width: calc(25.5rem - var(--pod-tree-indent, 0rem));
+  }
+}
+
+.pod-tree__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+
+  // The rule above the key runs right across the box.
+  margin: 1rem -1.5rem 0;
+  padding: 0.75rem 1.5rem 0;
+  border-top: 1px solid $color-border;
+  color: $color-text-muted;
+  font-size: 0.85rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  span + span .pod-tree__icon {
+    color: $color-text-muted;
+  }
+}
+
 // A link to the commit behind a change, with GitHub's mark before it.
 .change-link {
   display: inline-flex;
@@ -1818,6 +1993,53 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
     height: auto;
     margin: 0 auto;
   }
+}
+
+// A wide table, whose first columns read badly broken, so on a phone it
+// scrolls sideways: the vocabulary post's shape, and the static checks post's
+// list of checks.
+.shape-table {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+
+  table {
+    min-width: 40rem;
+    margin: 0;
+  }
+
+  td:first-child,
+  td:nth-child(2) {
+    white-space: nowrap;
+  }
+
+  // Fixed-width text at the browser's own size looks small beside the rest.
+  code {
+    font-size: 1rem;
+  }
+}
+
+// The vocabulary post: a choice made about the shape, beside its icon in a
+// circle, like the features on the About page.
+.choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+
+  p {
+    margin: 0;
+  }
+}
+
+.choice__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: $color-band-bg;
+  color: $color-accent;
 }
 
 // The licences post: the licence table, whose cells list their components

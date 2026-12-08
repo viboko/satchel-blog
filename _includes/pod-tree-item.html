@@ -1,0 +1,5 @@
+{% comment %}
+  One line of a .pod-tree: a container or resource's icon, its name, and a
+  note on what it is. `kind` is container or resource.
+{% endcomment %}
+<span class="pod-tree__item pod-tree__item--{{ include.kind }}">{% include icons/{{ include.kind }}.svg %}<span class="sr-only">{{ include.kind | capitalize }}: </span><code>{{ include.name }}</code><span class="pod-tree__note">{{ include.note }}</span></span>
