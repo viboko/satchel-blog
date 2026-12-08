@@ -1,0 +1,130 @@
+<svg id="diagram-two-works" class="graphviz" style="max-width: 575pt"
+ viewBox="0.00 0.00 575.00 406.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+#diagram-two-works [fill="#000001"] { fill: var(--color-surface); }
+#diagram-two-works [stroke="#000001"] { stroke: var(--color-surface); }
+#diagram-two-works [fill="#000002"] { fill: var(--color-accent); }
+#diagram-two-works [stroke="#000002"] { stroke: var(--color-accent); }
+#diagram-two-works [fill="#000003"] { fill: var(--color-text); }
+#diagram-two-works [stroke="#000003"] { stroke: var(--color-text); }
+#diagram-two-works [fill="#000004"] { fill: var(--color-link); }
+#diagram-two-works [stroke="#000004"] { stroke: var(--color-link); }
+#diagram-two-works [fill="#000005"] { fill: var(--color-band-bg); }
+#diagram-two-works [stroke="#000005"] { stroke: var(--color-band-bg); }
+#diagram-two-works [fill="#000006"] { fill: var(--color-border); }
+#diagram-two-works [stroke="#000006"] { stroke: var(--color-border); }
+#diagram-two-works [fill="#000007"] { fill: var(--color-text-muted); }
+#diagram-two-works [stroke="#000007"] { stroke: var(--color-text-muted); }
+#diagram-two-works [fill="#000008"] { fill: var(--diagram-external-bg); }
+#diagram-two-works [stroke="#000008"] { stroke: var(--diagram-external-bg); }
+#diagram-two-works [fill="#000009"] { fill: var(--diagram-external-border); }
+#diagram-two-works [stroke="#000009"] { stroke: var(--diagram-external-border); }
+#diagram-two-works [fill="#00000a"] { fill: var(--diagram-external-accent); }
+#diagram-two-works [stroke="#00000a"] { stroke: var(--diagram-external-accent); }
+#diagram-two-works a :is(path, polygon):first-of-type { transition: fill 0.15s; }
+#diagram-two-works a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000001"] { fill: color-mix(in srgb, var(--color-surface) 90%, var(--color-text)); }
+#diagram-two-works a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000002"] { fill: color-mix(in srgb, var(--color-accent) 90%, var(--color-text)); }
+#diagram-two-works a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000003"] { fill: color-mix(in srgb, var(--color-text) 90%, var(--color-text)); }
+#diagram-two-works a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000004"] { fill: color-mix(in srgb, var(--color-link) 90%, var(--color-text)); }
+#diagram-two-works a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000005"] { fill: color-mix(in srgb, var(--color-band-bg) 90%, var(--color-text)); }
+#diagram-two-works a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000006"] { fill: color-mix(in srgb, var(--color-border) 90%, var(--color-text)); }
+#diagram-two-works a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000007"] { fill: color-mix(in srgb, var(--color-text-muted) 90%, var(--color-text)); }
+#diagram-two-works a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000008"] { fill: color-mix(in srgb, var(--diagram-external-bg) 90%, var(--color-text)); }
+#diagram-two-works a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000009"] { fill: color-mix(in srgb, var(--diagram-external-border) 90%, var(--color-text)); }
+#diagram-two-works a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#00000a"] { fill: color-mix(in srgb, var(--diagram-external-accent) 90%, var(--color-text)); }
+#diagram-two-works a text[fill="#000004"] { text-decoration: underline; }
+#diagram-two-works .passthrough { pointer-events: none; }
+#diagram-two-works .label-link a > :is(path, polygon):first-of-type { pointer-events: none; }
+#diagram-two-works text { font-family: Helvetica, Arial, sans-serif; }
+</style>
+<g id="two-works-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 402)">
+<g id="two-works-node1" class="node">
+<path fill="#000001" stroke="none" d="M12,-121C12,-121 293.5,-121 293.5,-121 299.5,-121 305.5,-127 305.5,-133 305.5,-133 305.5,-373.8 305.5,-373.8 305.5,-379.8 299.5,-385.8 293.5,-385.8 293.5,-385.8 12,-385.8 12,-385.8 6,-385.8 0,-379.8 0,-373.8 0,-373.8 0,-133 0,-133 0,-127 6,-121 12,-121"/>
+<path fill="none" stroke="#000002" d="M12,-121C12,-121 293.5,-121 293.5,-121 299.5,-121 305.5,-127 305.5,-133 305.5,-133 305.5,-373.8 305.5,-373.8 305.5,-379.8 299.5,-385.8 293.5,-385.8 293.5,-385.8 12,-385.8 12,-385.8 6,-385.8 0,-379.8 0,-373.8 0,-373.8 0,-133 0,-133 0,-127 6,-121 12,-121"/>
+<image href="/assets/images/solid-blocks-icon.svg" width="72px" height="72px" preserveAspectRatio="xMinYMin meet" x="116.75" y="-376.8"/>
+<text xml:space="preserve" text-anchor="start" x="48.73" y="-280" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#000003">A Scratch project, from Solid Blocks</text>
+<polygon fill="#000005" stroke="none" points="1,-244 1,-268.4 135.08,-268.4 135.08,-244 1,-244"/>
+<text xml:space="preserve" text-anchor="start" x="6" y="-251.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">a</text>
+<g id="two-works-a_node1_0"><a href="https://schema.org/SoftwareSourceCode" rel="noopener" xlink:title="schema:SoftwareSourceCode" target="_blank">
+<polygon fill="#000005" stroke="none" points="135.08,-244 135.08,-268.4 304.5,-268.4 304.5,-244 135.08,-244"/>
+<text xml:space="preserve" text-anchor="start" x="140.08" y="-251.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000004">schema:SoftwareSourceCode</text>
+</a>
+</g>
+<polygon fill="#000005" stroke="none" points="1,-219.6 1,-244 135.08,-244 135.08,-219.6 1,-219.6"/>
+<text xml:space="preserve" text-anchor="start" x="6" y="-227" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">programmingLanguage</text>
+<g id="two-works-a_node1_1"><a href="https://www.wikidata.org/wiki/Q275131" rel="noopener" xlink:title="Scratch" target="_blank">
+<polygon fill="#000005" stroke="none" points="135.08,-219.6 135.08,-244 304.5,-244 304.5,-219.6 135.08,-219.6"/>
+<text xml:space="preserve" text-anchor="start" x="140.08" y="-227" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000004">Scratch</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="6" y="-202.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">name</text>
+<text xml:space="preserve" text-anchor="start" x="140.08" y="-202.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">&quot;Hippo walk&quot;</text>
+<text xml:space="preserve" text-anchor="start" x="6" y="-178.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">encoding</text>
+<text xml:space="preserve" text-anchor="start" x="140.08" y="-178.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">content.sb3</text>
+<text xml:space="preserve" text-anchor="start" x="6" y="-153.8" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">dateModified</text>
+<text xml:space="preserve" text-anchor="start" x="140.08" y="-153.8" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">30 Nov 2026, 10:05</text>
+<text xml:space="preserve" text-anchor="start" x="6" y="-129.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">conformsTo</text>
+<g id="two-works-a_node1_2"><a href="https://solid-accord.viboko.dev/vocabulary/#WorkV1" rel="noopener" xlink:title="WorkV1" target="_blank">
+<text xml:space="preserve" text-anchor="start" x="140.08" y="-129.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000004">WorkV1</text>
+</a>
+</g>
+</g>
+<g id="two-works-node3" class="node">
+<g id="two-works-a_node3"><a href="https://solid-accord.viboko.dev/vocabulary/#WorkV1" rel="noopener" xlink:title="WorkV1" target="_blank">
+<path fill="#000001" stroke="none" d="M270.97,-1C270.97,-1 450.53,-1 450.53,-1 456.53,-1 462.53,-7 462.53,-13 462.53,-13 462.53,-55.8 462.53,-55.8 462.53,-61.8 456.53,-67.8 450.53,-67.8 450.53,-67.8 270.97,-67.8 270.97,-67.8 264.97,-67.8 258.97,-61.8 258.97,-55.8 258.97,-55.8 258.97,-13 258.97,-13 258.97,-7 264.97,-1 270.97,-1"/>
+<path fill="none" stroke="#000002" stroke-width="2" d="M270.97,-1C270.97,-1 450.53,-1 450.53,-1 456.53,-1 462.53,-7 462.53,-13 462.53,-13 462.53,-55.8 462.53,-55.8 462.53,-61.8 456.53,-67.8 450.53,-67.8 450.53,-67.8 270.97,-67.8 270.97,-67.8 264.97,-67.8 258.97,-61.8 258.97,-55.8 258.97,-55.8 258.97,-13 258.97,-13 258.97,-7 264.97,-1 270.97,-1"/>
+<text xml:space="preserve" text-anchor="start" x="308.72" y="-51" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#000004">WorkV1</text>
+<text xml:space="preserve" text-anchor="start" x="353.4" y="-51" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">, the shape</text>
+<text xml:space="preserve" text-anchor="start" x="265.97" y="-23.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000007">one title, at least one content resource,</text>
+<text xml:space="preserve" text-anchor="start" x="321.91" y="-10.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000007">one last change</text>
+</a>
+</g>
+</g>
+<g id="two-works-edge1" class="edge">
+<path fill="none" stroke="#000004" d="M219.79,-121C219.79,-98.56 233,-81.84 251.34,-69.43"/>
+<polygon fill="#000004" stroke="#000004" points="252.4,-71.66 257.03,-65.86 249.8,-67.51 252.4,-71.66"/>
+</g>
+<g id="two-works-node2" class="node">
+<path fill="#000001" stroke="none" d="M360.71,-108.8C360.71,-108.8 554.79,-108.8 554.79,-108.8 560.79,-108.8 566.79,-114.8 566.79,-120.8 566.79,-120.8 566.79,-386 566.79,-386 566.79,-392 560.79,-398 554.79,-398 554.79,-398 360.71,-398 360.71,-398 354.71,-398 348.71,-392 348.71,-386 348.71,-386 348.71,-120.8 348.71,-120.8 348.71,-114.8 354.71,-108.8 360.71,-108.8"/>
+<path fill="none" stroke="#000002" d="M360.71,-108.8C360.71,-108.8 554.79,-108.8 554.79,-108.8 560.79,-108.8 566.79,-114.8 566.79,-120.8 566.79,-120.8 566.79,-386 566.79,-386 566.79,-392 560.79,-398 554.79,-398 554.79,-398 360.71,-398 360.71,-398 354.71,-398 348.71,-392 348.71,-386 348.71,-386 348.71,-120.8 348.71,-120.8 348.71,-114.8 354.71,-108.8 360.71,-108.8"/>
+<image href="/assets/images/haiku-pad-icon.svg" width="72px" height="72px" preserveAspectRatio="xMinYMin meet" x="421.75" y="-389"/>
+<text xml:space="preserve" text-anchor="start" x="388.74" y="-292.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#000003">A haiku, from Haiku Pad</text>
+<polygon fill="#000005" stroke="none" points="349.71,-256.2 349.71,-280.6 437.76,-280.6 437.76,-256.2 349.71,-256.2"/>
+<text xml:space="preserve" text-anchor="start" x="354.71" y="-263.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">a</text>
+<g id="two-works-a_node2_3"><a href="https://schema.org/CreativeWork" rel="noopener" xlink:title="schema:CreativeWork" target="_blank">
+<polygon fill="#000005" stroke="none" points="437.76,-256.2 437.76,-280.6 565.79,-280.6 565.79,-256.2 437.76,-256.2"/>
+<text xml:space="preserve" text-anchor="start" x="442.76" y="-263.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000004">schema:CreativeWork</text>
+</a>
+</g>
+<polygon fill="#000005" stroke="none" points="349.71,-231.8 349.71,-256.2 437.76,-256.2 437.76,-231.8 349.71,-231.8"/>
+<text xml:space="preserve" text-anchor="start" x="354.71" y="-239.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">additionalType</text>
+<g id="two-works-a_node2_4"><a href="https://www.wikidata.org/wiki/Q5185279" rel="noopener" xlink:title="poem" target="_blank">
+<polygon fill="#000005" stroke="none" points="437.76,-231.8 437.76,-256.2 565.79,-256.2 565.79,-231.8 437.76,-231.8"/>
+<text xml:space="preserve" text-anchor="start" x="442.76" y="-239.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000004">poem</text>
+</a>
+</g>
+<polygon fill="#000005" stroke="none" points="349.71,-207.4 349.71,-231.8 437.76,-231.8 437.76,-207.4 349.71,-207.4"/>
+<text xml:space="preserve" text-anchor="start" x="354.71" y="-214.8" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">genre</text>
+<g id="two-works-a_node2_5"><a href="https://www.wikidata.org/wiki/Q37707" rel="noopener" xlink:title="haiku" target="_blank">
+<polygon fill="#000005" stroke="none" points="437.76,-207.4 437.76,-231.8 565.79,-231.8 565.79,-207.4 437.76,-207.4"/>
+<text xml:space="preserve" text-anchor="start" x="442.76" y="-214.8" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000004">haiku</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="354.71" y="-190.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">name</text>
+<text xml:space="preserve" text-anchor="start" x="442.76" y="-190.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">&quot;Ask the oak tree first&quot;</text>
+<text xml:space="preserve" text-anchor="start" x="354.71" y="-166" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">encoding</text>
+<text xml:space="preserve" text-anchor="start" x="442.76" y="-166" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">content.txt</text>
+<text xml:space="preserve" text-anchor="start" x="354.71" y="-141.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">dateModified</text>
+<text xml:space="preserve" text-anchor="start" x="442.76" y="-141.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">7 Dec 2026, 18:40</text>
+<text xml:space="preserve" text-anchor="start" x="354.71" y="-117.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">conformsTo</text>
+<g id="two-works-a_node2_6"><a href="https://solid-accord.viboko.dev/vocabulary/#WorkV1" rel="noopener" xlink:title="WorkV1" target="_blank">
+<text xml:space="preserve" text-anchor="start" x="442.76" y="-117.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000004">WorkV1</text>
+</a>
+</g>
+</g>
+<g id="two-works-edge2" class="edge">
+<path fill="none" stroke="#000004" d="M501.78,-108.8C501.78,-87.36 488.79,-72.17 470.7,-61.41"/>
+<polygon fill="#000004" stroke="#000004" points="471.89,-59.27 464.57,-58.08 469.55,-63.58 471.89,-59.27"/>
+</g>
+</g>
+</svg>

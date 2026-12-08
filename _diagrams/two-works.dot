@@ -1,0 +1,55 @@
+// Two works from two different apps, each described in its meta.ttl, both
+// naming the WorkV1 shape, for the post "Describing a child's work in
+// their Pod". `just diagrams` renders it to _includes/diagrams/two-works.svg.
+//
+// Each work is a table of what its meta.ttl says, under its app's icon, and
+// last changed on the day its app was released. The rows on a band are the
+// kind of work, which the app says and the shape doesn't check; the rest are
+// what WorkV1 asks every work for. The conformsTo rows point at the shape.
+// The terms for the kind of work link to their pages on schema.org and
+// Wikidata, and WorkV1 to the vocabulary page, in the colour of a link, which
+// the render script underlines.
+//
+// Colours are placeholders that the render script maps to the site's palette
+// (see COLOURS in _diagrams/render.mjs).
+digraph twoWorks {
+    bgcolor = transparent;
+    rankdir = TB;
+    nodesep = 0.6;
+    ranksep = 0.55;
+    fontname = "Helvetica";
+
+    node [shape = plain, fontname = "Helvetica", fontsize = 12, fontcolor = "#000003"];
+    edge [color = "#000004", fontname = "Helvetica", fontsize = 11, fontcolor = "#000007", arrowsize = 0.7];
+
+    scratch [label = <<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" COLOR="#000002" BGCOLOR="#000001">
+        <TR><TD COLSPAN="2" CELLPADDING="8"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="72" HEIGHT="72"><IMG SRC="solid-blocks-icon.svg"/></TD></TR></TABLE></TD></TR>
+        <TR><TD COLSPAN="2" CELLPADDING="7"><B>A Scratch project, from Solid Blocks</B></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="#000005">a</TD><TD ALIGN="LEFT" BGCOLOR="#000005" HREF="https://schema.org/SoftwareSourceCode" TARGET="_blank" TITLE="schema:SoftwareSourceCode"><FONT COLOR="#000004">schema:SoftwareSourceCode</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="#000005">programmingLanguage</TD><TD ALIGN="LEFT" BGCOLOR="#000005" HREF="https://www.wikidata.org/wiki/Q275131" TARGET="_blank" TITLE="Scratch"><FONT COLOR="#000004">Scratch</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">"Hippo walk"</TD></TR>
+        <TR><TD ALIGN="LEFT">encoding</TD><TD ALIGN="LEFT">content.sb3</TD></TR>
+        <TR><TD ALIGN="LEFT">dateModified</TD><TD ALIGN="LEFT">30 Nov 2026, 10:05</TD></TR>
+        <TR><TD ALIGN="LEFT">conformsTo</TD><TD ALIGN="LEFT" PORT="shape" HREF="https://solid-accord.viboko.dev/vocabulary/#WorkV1" TARGET="_blank" TITLE="WorkV1"><FONT COLOR="#000004">WorkV1</FONT></TD></TR>
+    </TABLE>>];
+
+    haiku [label = <<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" COLOR="#000002" BGCOLOR="#000001">
+        <TR><TD COLSPAN="2" CELLPADDING="8"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="72" HEIGHT="72"><IMG SRC="haiku-pad-icon.svg"/></TD></TR></TABLE></TD></TR>
+        <TR><TD COLSPAN="2" CELLPADDING="7"><B>A haiku, from Haiku Pad</B></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="#000005">a</TD><TD ALIGN="LEFT" BGCOLOR="#000005" HREF="https://schema.org/CreativeWork" TARGET="_blank" TITLE="schema:CreativeWork"><FONT COLOR="#000004">schema:CreativeWork</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="#000005">additionalType</TD><TD ALIGN="LEFT" BGCOLOR="#000005" HREF="https://www.wikidata.org/wiki/Q5185279" TARGET="_blank" TITLE="poem"><FONT COLOR="#000004">poem</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="#000005">genre</TD><TD ALIGN="LEFT" BGCOLOR="#000005" HREF="https://www.wikidata.org/wiki/Q37707" TARGET="_blank" TITLE="haiku"><FONT COLOR="#000004">haiku</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">"Ask the oak tree first"</TD></TR>
+        <TR><TD ALIGN="LEFT">encoding</TD><TD ALIGN="LEFT">content.txt</TD></TR>
+        <TR><TD ALIGN="LEFT">dateModified</TD><TD ALIGN="LEFT">7 Dec 2026, 18:40</TD></TR>
+        <TR><TD ALIGN="LEFT">conformsTo</TD><TD ALIGN="LEFT" PORT="shape" HREF="https://solid-accord.viboko.dev/vocabulary/#WorkV1" TARGET="_blank" TITLE="WorkV1"><FONT COLOR="#000004">WorkV1</FONT></TD></TR>
+    </TABLE>>];
+
+    shape [URL = "https://solid-accord.viboko.dev/vocabulary/#WorkV1", target = "_blank", tooltip = "WorkV1", label = <<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" STYLE="rounded" COLOR="#000002" BGCOLOR="#000001">
+        <TR><TD><FONT COLOR="#000004"><B>WorkV1</B></FONT>, the shape</TD></TR>
+        <TR><TD><FONT POINT-SIZE="11" COLOR="#000007">one title, at least one content resource,<BR/>one last change</FONT></TD></TR>
+    </TABLE>>];
+
+    scratch:shape:s -> shape;
+    haiku:shape:s -> shape;
+}
