@@ -1,0 +1,30 @@
+// How an app uses the Save button and Solid Accord's client, which don't use
+// each other, for the post "A Save button for Solid apps". `just diagrams`
+// renders it to _includes/diagrams/save-button.svg.
+//
+// Its colours and conventions are explained in architecture.dot.
+digraph save_button {
+    bgcolor = transparent;
+    rankdir = TB;
+    nodesep = 0.6;
+    ranksep = 0.5;
+
+    node [
+        shape = box, style = "rounded,filled", fontname = "Helvetica", fontsize = 12,
+        fillcolor = "#000001", color = "#000002", fontcolor = "#000003",
+        margin = "0.15,0.08", target = "_blank"
+    ];
+    edge [color = "#000004", arrowsize = 0.7];
+
+    app [label = "Your app", fillcolor = "#000005"];
+    saveButton [label = "@viboko/solid-save-button", URL = "https://www.npmjs.com/package/@viboko/solid-save-button"];
+    browser [label = "@viboko/solid-accord-browser", URL = "https://www.npmjs.com/package/@viboko/solid-accord-browser"];
+    core [label = "@viboko/solid-accord-core", URL = "https://www.npmjs.com/package/@viboko/solid-accord-core"];
+
+    app -> saveButton;
+    app -> browser;
+    browser -> core;
+
+    // This only places the button to the left of the client.
+    {rank = same; saveButton -> browser [style = invis];}
+}

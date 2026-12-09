@@ -2253,6 +2253,86 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
   }
 }
 
+// The Save button post: the button in an app, with a thin line around the
+// picture, so a pale one doesn't fade into the page, and a caption under it.
+.app-shot {
+  margin: 0;
+
+  .page__content & img {
+    border: 1px solid $color-border;
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    color: $color-text-muted;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+}
+
+// The Save button post: its states, each a picture of the button, on a card,
+// with a thin line between the rows, and each label up against its buttons.
+.page__content .button-states {
+  width: auto;
+  margin: 1.5rem auto;
+  border: 1px solid $color-border;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: $radius;
+
+  th,
+  td {
+    padding: 0.4rem 0.75rem;
+    border: 0;
+    background: none;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  thead th {
+    padding-top: 0.75rem;
+    color: $color-text-muted;
+    font-size: 0.9rem;
+  }
+
+  tbody th {
+    padding-left: 1.25rem;
+    font-weight: normal;
+    text-align: right;
+  }
+
+  tbody tr > * {
+    border-top: 1px solid $color-border;
+  }
+
+  img {
+    max-width: none;
+    margin: 0 auto;
+  }
+}
+
+// On a phone, smaller pictures let both columns of them fit.
+@media (width < 40rem) {
+  .page__content .button-states {
+    width: 100%;
+
+    th,
+    td {
+      padding-right: 0.3rem;
+      padding-left: 0.3rem;
+    }
+
+    tbody th {
+      padding-left: 0.6rem;
+    }
+
+    img {
+      width: min(7rem, 26vw);
+      height: auto;
+    }
+  }
+}
+
 // The Demos page: the player on the left, and every demo as a thumbnail down
 // the right. On a phone, the list goes under the player.
 .demos {

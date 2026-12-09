@@ -1,0 +1,79 @@
+<svg id="diagram-save-button" class="graphviz" style="max-width: 397pt"
+ viewBox="0.00 0.00 397.00 188.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+#diagram-save-button [fill="#000001"] { fill: var(--color-surface); }
+#diagram-save-button [stroke="#000001"] { stroke: var(--color-surface); }
+#diagram-save-button [fill="#000002"] { fill: var(--color-accent); }
+#diagram-save-button [stroke="#000002"] { stroke: var(--color-accent); }
+#diagram-save-button [fill="#000003"] { fill: var(--color-text); }
+#diagram-save-button [stroke="#000003"] { stroke: var(--color-text); }
+#diagram-save-button [fill="#000004"] { fill: var(--color-link); }
+#diagram-save-button [stroke="#000004"] { stroke: var(--color-link); }
+#diagram-save-button [fill="#000005"] { fill: var(--color-band-bg); }
+#diagram-save-button [stroke="#000005"] { stroke: var(--color-band-bg); }
+#diagram-save-button [fill="#000006"] { fill: var(--color-border); }
+#diagram-save-button [stroke="#000006"] { stroke: var(--color-border); }
+#diagram-save-button [fill="#000007"] { fill: var(--color-text-muted); }
+#diagram-save-button [stroke="#000007"] { stroke: var(--color-text-muted); }
+#diagram-save-button [fill="#000008"] { fill: var(--diagram-external-bg); }
+#diagram-save-button [stroke="#000008"] { stroke: var(--diagram-external-bg); }
+#diagram-save-button [fill="#000009"] { fill: var(--diagram-external-border); }
+#diagram-save-button [stroke="#000009"] { stroke: var(--diagram-external-border); }
+#diagram-save-button [fill="#00000a"] { fill: var(--diagram-external-accent); }
+#diagram-save-button [stroke="#00000a"] { stroke: var(--diagram-external-accent); }
+#diagram-save-button a :is(path, polygon):first-of-type { transition: fill 0.15s; }
+#diagram-save-button a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000001"] { fill: color-mix(in srgb, var(--color-surface) 90%, var(--color-text)); }
+#diagram-save-button a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000002"] { fill: color-mix(in srgb, var(--color-accent) 90%, var(--color-text)); }
+#diagram-save-button a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000003"] { fill: color-mix(in srgb, var(--color-text) 90%, var(--color-text)); }
+#diagram-save-button a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000004"] { fill: color-mix(in srgb, var(--color-link) 90%, var(--color-text)); }
+#diagram-save-button a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000005"] { fill: color-mix(in srgb, var(--color-band-bg) 90%, var(--color-text)); }
+#diagram-save-button a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000006"] { fill: color-mix(in srgb, var(--color-border) 90%, var(--color-text)); }
+#diagram-save-button a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000007"] { fill: color-mix(in srgb, var(--color-text-muted) 90%, var(--color-text)); }
+#diagram-save-button a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000008"] { fill: color-mix(in srgb, var(--diagram-external-bg) 90%, var(--color-text)); }
+#diagram-save-button a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000009"] { fill: color-mix(in srgb, var(--diagram-external-border) 90%, var(--color-text)); }
+#diagram-save-button a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#00000a"] { fill: color-mix(in srgb, var(--diagram-external-accent) 90%, var(--color-text)); }
+#diagram-save-button a text[fill="#000004"] { text-decoration: underline; }
+#diagram-save-button .passthrough { pointer-events: none; }
+#diagram-save-button .label-link a > :is(path, polygon):first-of-type { pointer-events: none; }
+#diagram-save-button text { font-family: Helvetica, Arial, sans-serif; }
+</style>
+<g id="save-button-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 184)">
+<g id="save-button-node1" class="node">
+<path fill="#000005" stroke="#000002" d="M212.74,-180C212.74,-180 166.44,-180 166.44,-180 160.44,-180 154.44,-174 154.44,-168 154.44,-168 154.44,-156 154.44,-156 154.44,-150 160.44,-144 166.44,-144 166.44,-144 212.74,-144 212.74,-144 218.74,-144 224.74,-150 224.74,-156 224.74,-156 224.74,-168 224.74,-168 224.74,-174 218.74,-180 212.74,-180"/>
+<text xml:space="preserve" text-anchor="middle" x="189.59" y="-158.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">Your app</text>
+</g>
+<g id="save-button-node2" class="node">
+<g id="save-button-a_node2"><a href="https://www.npmjs.com/package/@viboko/solid-save-button" rel="noopener" xlink:title="@viboko/solid&#45;save&#45;button" target="_blank">
+<path fill="#000001" stroke="#000002" d="M151.19,-108C151.19,-108 12,-108 12,-108 6,-108 0,-102 0,-96 0,-96 0,-84 0,-84 0,-78 6,-72 12,-72 12,-72 151.19,-72 151.19,-72 157.19,-72 163.19,-78 163.19,-84 163.19,-84 163.19,-96 163.19,-96 163.19,-102 157.19,-108 151.19,-108"/>
+<text xml:space="preserve" text-anchor="middle" x="81.59" y="-86.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;save&#45;button</text>
+</a>
+</g>
+</g>
+<g id="save-button-edge1" class="edge">
+<path fill="none" stroke="#000004" d="M162.62,-143.52C148.21,-134.18 130.33,-122.59 115.04,-112.68"/>
+<polygon fill="#000004" stroke="#000004" points="116.7,-110.84 109.49,-109.08 114.04,-114.95 116.7,-110.84"/>
+</g>
+<g id="save-button-node3" class="node">
+<g id="save-button-a_node3"><a href="https://www.npmjs.com/package/@viboko/solid-accord-browser" rel="noopener" xlink:title="@viboko/solid&#45;accord&#45;browser" target="_blank">
+<path fill="#000001" stroke="#000002" d="M377.18,-108C377.18,-108 218.01,-108 218.01,-108 212.01,-108 206.01,-102 206.01,-96 206.01,-96 206.01,-84 206.01,-84 206.01,-78 212.01,-72 218.01,-72 218.01,-72 377.18,-72 377.18,-72 383.18,-72 389.18,-78 389.18,-84 389.18,-84 389.18,-96 389.18,-96 389.18,-102 383.18,-108 377.18,-108"/>
+<text xml:space="preserve" text-anchor="middle" x="297.59" y="-86.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;accord&#45;browser</text>
+</a>
+</g>
+</g>
+<g id="save-button-edge2" class="edge">
+<path fill="none" stroke="#000004" d="M216.57,-143.52C230.98,-134.18 248.85,-122.59 264.14,-112.68"/>
+<polygon fill="#000004" stroke="#000004" points="265.15,-114.95 269.69,-109.08 262.49,-110.84 265.15,-114.95"/>
+</g>
+<g id="save-button-node4" class="node">
+<g id="save-button-a_node4"><a href="https://www.npmjs.com/package/@viboko/solid-accord-core" rel="noopener" xlink:title="@viboko/solid&#45;accord&#45;core" target="_blank">
+<path fill="#000001" stroke="#000002" d="M367.51,-36C367.51,-36 227.67,-36 227.67,-36 221.67,-36 215.67,-30 215.67,-24 215.67,-24 215.67,-12 215.67,-12 215.67,-6 221.67,0 227.67,0 227.67,0 367.51,0 367.51,0 373.51,0 379.51,-6 379.51,-12 379.51,-12 379.51,-24 379.51,-24 379.51,-30 373.51,-36 367.51,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="297.59" y="-14.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;accord&#45;core</text>
+</a>
+</g>
+</g>
+<g id="save-button-edge3" class="edge">
+<path fill="none" stroke="#000004" d="M297.59,-71.7C297.59,-63.47 297.59,-53.48 297.59,-44.42"/>
+<polygon fill="#000004" stroke="#000004" points="300.04,-44.62 297.59,-37.62 295.14,-44.62 300.04,-44.62"/>
+</g>
+</g>
+</svg>
