@@ -69,3 +69,18 @@ reason = "Dev-only transitive dependency of the linters and pa11y-ci, matching o
 id = "GHSA-c6wh-w8c3-cv3g" # glob, via pa11y-ci -> globby and @lhci/cli -> chrome-launcher -> rimraf
 ignoreUntil = 2027-01-05
 reason = "Dev-only transitive dependency of pa11y-ci and @lhci/cli, whose paths here contain no braces; fix is in glob 14, outside globby's and rimraf's ^7 ranges"
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942" # css-what, via pa11y-ci -> cheerio -> cheerio-select and css-select
+ignoreUntil = 2027-01-05
+reason = "Dev-only transitive dependency of pa11y-ci, which parses only selectors from this repo's own checks; fix is in css-what 8.1, outside cheerio-select's and css-select's ^6 range"
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff" # css-what, via pa11y-ci -> cheerio -> cheerio-select and css-select
+ignoreUntil = 2027-01-05
+reason = "Dev-only transitive dependency of pa11y-ci, which serializes no untrusted selectors; fix is in css-what 8.1, outside cheerio-select's and css-select's ^6 range"
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4" # css-what, via pa11y-ci -> cheerio -> cheerio-select and css-select
+ignoreUntil = 2027-01-05
+reason = "Dev-only transitive dependency of pa11y-ci, which emits no CSS from untrusted input; fix is in css-what 8.1, outside cheerio-select's and css-select's ^6 range"
