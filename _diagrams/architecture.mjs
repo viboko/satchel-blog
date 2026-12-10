@@ -263,10 +263,11 @@ function draw({ name, haiku, links }) {
     line([[mid, ROW_B + PKG_H], [mid, INRUPT_BUS]], { end: false }),
     line([[client.cx, ROW_C], [client.cx, INRUPT_BUS], [authn.cx, INRUPT_BUS], [authn.cx, ROW_C]], { start: true }),
   );
-  // Solid Blocks across to the fork, and the fork down to Scratch's.
+  // Solid Blocks across to the fork, and the fork's box, not scratch-gui,
+  // down to Scratch's, since it's the repository that's forked.
   out.push(
     line([[blocks.cx + APP_W / 2, APP_Y + 62], [gui.cx - gui.w / 2, APP_Y + 62]]),
-    line([[gui.cx, GUI_Y + PKG_H + 3], [gui.cx, UP_Y]], { dotted: true }),
+    line([[gui.cx, FORK.y + FORK.h], [gui.cx, UP_Y]], { dotted: true }),
     text(gui.cx + 10, (FORK.y + FORK.h + UP_Y) / 2 + 4, "forked from", { anchor: "start", size: 12, muted: true }),
   );
 

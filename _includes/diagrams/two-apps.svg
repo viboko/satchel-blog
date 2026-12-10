@@ -41,6 +41,6 @@
 <path class="line" d="M 415 372 L 415 412"/>
 <path class="line" d="M 295 486 L 295 422 Q 295 412 305 412 L 530 412 Q 540 412 540 422 L 540 486"/><path class="arrowhead" d="M 540 492 L 536.5 485 L 543.5 485 z"/><path class="arrowhead" d="M 295 492 L 291.5 485 L 298.5 485 z"/>
 <path class="line" d="M 575 82 L 824 82"/><path class="arrowhead" d="M 830 82 L 823 85.5 L 823 78.5 z"/>
-<path class="line" d="M 885 101 L 885 478" stroke-dasharray="1.5 4" stroke-linecap="round"/><path class="arrowhead" d="M 885 484 L 881.5 477 L 888.5 477 z"/>
+<path class="line" d="M 885 120 L 885 478" stroke-dasharray="1.5 4" stroke-linecap="round"/><path class="arrowhead" d="M 885 484 L 881.5 477 L 888.5 477 z"/>
 <text x="895" y="306" text-anchor="start" font-size="12" class="muted">forked from</text>
 </svg>
