@@ -71,7 +71,7 @@ change before 1.0.
 
 ## What's released
 
-Six parts, each released and versioned on its own. First, the app itself:
+Six components, each released and versioned on its own. First, the app itself:
 
 <!-- markdownlint-disable MD033 -->
 
@@ -89,7 +89,7 @@ Scratch's own, 15.3.0, with a counter on the end:
 
 <!-- markdownlint-enable MD033 -->
 
-The [Releases](/releases/) page lists every part, with its latest version
+The [Releases](/releases/) page lists every component, with its latest version
 and links to its code, its docs and its package.
 
 ## What it doesn't do yet

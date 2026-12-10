@@ -227,12 +227,19 @@ img {
   color: $color-text-muted;
 }
 
+// On a phone the links close up, and wrap onto a second line if they still
+// don't fit.
 .site-nav__list {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
+
+  @media (width <= 30rem) {
+    column-gap: 1rem;
+  }
 }
 
 .site-nav__link {
@@ -1992,6 +1999,439 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
     width: 100%;
     height: auto;
     margin: 0 auto;
+  }
+}
+
+// The Roadmap page's timeline, drawn by `just diagrams` from
+// _diagrams/roadmap-data.mjs into _includes/diagrams/roadmap.svg. Each track
+// has a colour: the apps and the fork take those of the "built" cards, and
+// Solid Accord the site's accent. On a phone its text would be too small to
+// read, so it keeps a readable width and scrolls sideways. The lanes' names are an svg of their own, which sticks to the top of the
+// window while the rest scrolls under it. A box that scrolls sideways can't
+// let anything inside it stick to the window, so they only stick when the
+// diagram is wide enough not to scroll.
+.roadmap-diagram {
+  --roadmap-blocks: #5c7048;
+  --roadmap-accord: var(--color-accent);
+  --roadmap-editor: #495364;
+  --roadmap-haiku: #4f6d68;
+  --roadmap-today: #b02a63; // Today's line: unlike any track's colour
+  --roadmap-complete-text: #4d5e3d; // Readable on a phase's heading
+
+  margin: 1.5rem 0;
+
+  // Without the script, a phone scrolls the whole diagram sideways. With it,
+  // the diagram is cropped to its lanes (.is-narrow, below).
+  @media (width <= 47rem) {
+    &:not(.is-narrow) { overflow-x: auto; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    --roadmap-blocks: #a3bb84;
+    --roadmap-editor: #9eaac0;
+    --roadmap-haiku: #8db5ad;
+    --roadmap-today: #f28dbb;
+    --roadmap-complete-text: #a3bb84;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 43rem;
+    max-width: 65rem;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  text {
+    fill: var(--color-text);
+    font-size: 15px;
+  }
+
+  .roadmap__sticky {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    background: var(--color-bg);
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+
+  .roadmap--blocks { fill: var(--roadmap-blocks); }
+  .roadmap--accord { fill: var(--roadmap-accord); }
+  .roadmap--editor { fill: var(--roadmap-editor); }
+  .roadmap--haiku { fill: var(--roadmap-haiku); }
+  .roadmap-stroke--blocks { stroke: var(--roadmap-blocks); }
+  .roadmap-stroke--accord { stroke: var(--roadmap-accord); }
+  .roadmap-stroke--editor { stroke: var(--roadmap-editor); }
+  .roadmap-stroke--haiku { stroke: var(--roadmap-haiku); }
+
+  .roadmap__lane-name { font-size: 14px; }
+
+  .roadmap__lane-name--group,
+  .roadmap__group-name,
+  .roadmap__name,
+  .roadmap__title {
+    font-weight: 700;
+  }
+
+  .roadmap__group-name { font-size: 16px; }
+
+  .roadmap__bracket {
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .roadmap__lane-before {
+    stroke: var(--color-border);
+    stroke-width: 2;
+    stroke-dasharray: 3 5;
+  }
+
+  .roadmap__lane {
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .roadmap__band {
+    fill: var(--color-band-bg);
+    stroke: var(--color-border);
+    transition: fill 0.15s;
+  }
+
+  // Each phase's heading links to itself: hovered or focused, it deepens a
+  // little, and linked to, it gets a border in the text's colour. On a
+  // phone, the script marks the narrow diagram's heading (.is-target).
+  .roadmap__phase {
+    cursor: pointer;
+    scroll-margin-top: 12rem;
+  }
+
+  // Out of the tab order, so only ever focused by a click, which needs no
+  // outline.
+  .roadmap__phase:focus { outline: none; }
+
+  .roadmap__phase:is(:hover, :focus-visible) .roadmap__band {
+    fill: color-mix(in srgb, var(--color-band-bg) 88%, var(--color-text));
+  }
+
+  .roadmap__phase:is(:target, .is-target) .roadmap__band {
+    stroke: var(--color-text);
+    stroke-width: 2;
+  }
+
+  .roadmap__band--current {
+    stroke: var(--roadmap-today);
+    stroke-width: 2;
+  }
+
+  // A phase's month and status, on the right of its heading, or above its
+  // title on a phone, where the status alone is on the right.
+  .roadmap__meta,
+  .roadmap__status { text-anchor: end; }
+
+  .roadmap__status {
+    fill: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .roadmap__status--complete { fill: var(--roadmap-complete-text); }
+  .roadmap__status--current { fill: var(--roadmap-today); }
+
+  .roadmap__status-icon--complete {
+    circle { fill: var(--roadmap-blocks); }
+
+    path {
+      fill: none;
+      stroke: var(--color-surface);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .roadmap__status-icon--current {
+    circle {
+      fill: none;
+      stroke: var(--roadmap-today);
+      stroke-width: 2;
+    }
+
+    path { fill: var(--roadmap-today); }
+  }
+
+  .roadmap__when {
+    fill: var(--color-text-muted);
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  .roadmap__title { font-size: 19px; }
+  .roadmap__number { fill: var(--color-accent); }
+  .roadmap__summary { font-size: 15px; }
+
+  // Collapsing a phase (assets/js/roadmap.js): its heading's triangle points
+  // down while it's expanded, and along while it's collapsed. Without the
+  // script, which expands and collapses phases, there's no triangle.
+  .roadmap__disclosure {
+    fill: var(--color-text-muted);
+    transform-box: fill-box;
+    transform-origin: center;
+    visibility: hidden;
+  }
+
+  &.is-ready .roadmap__disclosure { visibility: visible; }
+  .is-collapsed .roadmap__disclosure { transform: rotate(-90deg); }
+
+  .is-collapsed .roadmap__section-body {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  // The box around each version is as tall as what's showing, and clips the
+  // rest. Once the page has laid out, phases slide, fade and turn.
+  .roadmap__clip { overflow-y: clip; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &.is-ready {
+      .roadmap__clip { transition: height 0.35s ease; }
+      .roadmap__section { transition: transform 0.35s ease; }
+      .roadmap__disclosure { transition: transform 0.2s ease; }
+
+      .roadmap__section-body {
+        transition:
+          opacity 0.25s ease,
+          visibility 0.25s;
+      }
+    }
+  }
+
+  .roadmap__leader {
+    stroke-width: 1.5;
+    stroke-dasharray: 1 5;
+    stroke-linecap: round;
+  }
+
+  .roadmap__leader--mixed { stroke: var(--color-text-muted); }
+
+  .roadmap__date {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .roadmap__today-line {
+    stroke: var(--roadmap-today);
+    stroke-width: 3;
+    stroke-dasharray: 0 7;
+    stroke-linecap: round;
+  }
+
+  .roadmap__today-date {
+    fill: var(--roadmap-today);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .roadmap__today-fill { fill: var(--roadmap-today); }
+
+  // The TODAY lozenge on today's line links to itself, /roadmap/#today: a
+  // ring when it's hovered or focused, as a row's lozenges get. On the day
+  // of a release, the script gives the id to that release's row instead.
+  .roadmap__today-link {
+    cursor: pointer;
+  }
+
+  .roadmap__today-link:is(:hover, :focus-visible, :target) .roadmap__today-fill {
+    stroke: var(--color-text-muted);
+    stroke-width: 2.5;
+  }
+
+  // Room for the phase's heading above it, below the sticky lane names.
+  [id="today"],
+  [data-today] {
+    scroll-margin-top: 16rem;
+  }
+
+  // An address in a note, such as solid-blocks.viboko.dev, links to the
+  // site: the row's own text leaves it unpainted, and a link drawn over it
+  // paints only the address.
+  .roadmap__note-gap { fill: none; }
+
+  .roadmap__site-text {
+    fill: var(--color-link);
+    text-decoration: underline;
+  }
+
+  .roadmap__site:is(:hover, :focus-visible) .roadmap__site-text {
+    text-decoration-thickness: 2px;
+  }
+
+  .roadmap__today-text {
+    fill: var(--color-on-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-anchor: middle;
+  }
+
+  .roadmap__lozenge {
+    stroke: var(--color-bg);
+    stroke-width: 3;
+  }
+
+  .roadmap__version {
+    fill: var(--color-on-accent);
+    font-size: 13px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+
+  // Each row is a link to itself. Hovered, focused or linked to, its text
+  // gets a box behind it, and its lozenges a ring in the text's colour. Its
+  // address scrolls it to just below the sticky lane names.
+  .roadmap__item {
+    cursor: pointer;
+    outline: none;
+    scroll-margin-top: 12rem;
+  }
+
+  .roadmap__highlight {
+    fill: transparent;
+    transition: fill 0.15s;
+  }
+
+  // Hovered, a paler box and a softer ring than when linked to, which keeps
+  // its own when it's hovered too. Hovering a row's blog post link counts.
+  .roadmap__row:is(:hover, :has(:focus-visible)) .roadmap__highlight {
+    fill: color-mix(in srgb, var(--color-band-bg) 50%, var(--color-bg));
+  }
+
+  .roadmap__item:target .roadmap__highlight { fill: var(--color-band-bg); }
+
+  .roadmap__row:is(:hover, :has(:focus-visible)) .roadmap__lozenge,
+  .roadmap__item:target .roadmap__lozenge {
+    stroke: var(--color-text-muted);
+    stroke-width: 2.5;
+  }
+
+  .roadmap__item:target .roadmap__lozenge { stroke: var(--color-text); }
+
+  .roadmap__post { outline: none; }
+  .roadmap__post-area { fill: transparent; }
+
+  .roadmap__post-icon {
+    fill: none;
+    stroke: var(--color-link);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .roadmap__post-text {
+    fill: var(--color-link);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .roadmap__post:is(:hover, :focus-visible) .roadmap__post-text {
+    text-decoration: underline;
+  }
+
+  .roadmap__tap { fill: transparent; }
+
+  // On a phone, the narrow diagram, with only the lanes, in place of the
+  // full one: a tapped row's lozenges get the ring, and its text shows in
+  // the card.
+  .roadmap--narrow { display: none; }
+
+  &.is-narrow {
+    svg { min-width: 0; }
+    .roadmap--wide { display: none; }
+    .roadmap--narrow { display: block; }
+
+    .roadmap__row.is-tapped .roadmap__lozenge {
+      stroke: var(--color-text);
+      stroke-width: 2.5;
+    }
+  }
+
+  .roadmap__name { font-size: 16px; }
+  .roadmap__note { fill: var(--color-text); }
+}
+
+.roadmap-list__when { color: var(--color-text-muted); }
+.roadmap-list__summary { margin: 0.25rem 0; }
+
+// A tapped row's text, on a phone, in a card at the bottom of the screen.
+// It's inside .roadmap-diagram, so it has the tracks' colours.
+.roadmap-card {
+  position: fixed;
+  z-index: 10;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  overflow-y: auto;
+  max-height: 50vh;
+  padding: 0.9rem 3rem 0.9rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: $radius;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 25%);
+
+  &[hidden] { display: none; }
+
+  p {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  strong { display: block; }
+
+  .roadmap--blocks { color: var(--roadmap-blocks); }
+  .roadmap--accord { color: var(--roadmap-accord); }
+  .roadmap--editor { color: var(--roadmap-editor); }
+  .roadmap--haiku { color: var(--roadmap-haiku); }
+}
+
+.roadmap-card__date {
+  font-weight: 700;
+
+  a {
+    margin-left: 0.6rem;
+    font-weight: 600;
+  }
+}
+
+.roadmap-card__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-band-bg);
+  }
+
+  // Not a diagram, though it's inside one.
+  .roadmap-diagram & svg {
+    width: 18px;
+    min-width: 0;
+    margin: 0;
   }
 }
 

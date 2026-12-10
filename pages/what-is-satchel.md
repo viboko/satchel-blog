@@ -124,7 +124,7 @@ flowchart LR
 
 A few principles hold the design together:
 
-- **No part of Satchel holds anyone's password.** Each person logs in with
+- **No component of Satchel holds anyone's password.** Each person logs in with
   their own Solid provider, and the app acts *as them*, with a short-lived
   token that stays in their browser.
 - **The Pod enforces the outcome; Satchel enforces the process.** Whether

@@ -1,7 +1,7 @@
 ---
 title: "Satchel's licences and the CLA"
 description: >-
-  Which licence each part of Satchel uses and why, what signing the
+  Which licence each component of Satchel uses and why, what signing the
   Contributor Licence Agreement means if you contribute, and what it means
   for the project's future.
 image: /assets/images/2026-12-02-contributor.png
@@ -76,7 +76,7 @@ editor is AGPL-3.0, so my fork of it is too, and Solid Blocks is built
 together with the editor into one program, so the app as a whole comes under
 the same licence.
 
-**The dashboard and the agent are AGPL-3.0** by choice. They're the parts
+**The dashboard and the agent are AGPL-3.0** by choice. They're the components
 that carry out a family's decisions about who can see a child's work, and
 they run as services, on a server, rather than being installed. Under a
 permissive licence, anyone could change them and run their version as a
