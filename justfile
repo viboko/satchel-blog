@@ -19,9 +19,10 @@ dev-future:
 preview: build
 	npx http-server _site -p 4003 -e html
 
-# Render each diagram in _diagrams/ to an svg in _includes/diagrams/
+# Render each diagram in _diagrams/ to an svg in _includes/diagrams/, and draw the Roadmap page's timeline
 diagrams:
 	node _diagrams/render.mjs
+	node _diagrams/roadmap.mjs
 
 # Build the production site
 build:

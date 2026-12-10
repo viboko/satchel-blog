@@ -1,181 +1,46 @@
-<svg id="diagram-two-apps" class="graphviz" style="max-width: 686pt"
- viewBox="0.00 0.00 686.00 542.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg id="diagram-two-apps" class="graphviz" style="max-width: 985px" viewBox="0 0 985 560" xmlns="http://www.w3.org/2000/svg">
 <style>
-#diagram-two-apps [fill="#000001"] { fill: var(--color-surface); }
-#diagram-two-apps [stroke="#000001"] { stroke: var(--color-surface); }
-#diagram-two-apps [fill="#000002"] { fill: var(--color-accent); }
-#diagram-two-apps [stroke="#000002"] { stroke: var(--color-accent); }
-#diagram-two-apps [fill="#000003"] { fill: var(--color-text); }
-#diagram-two-apps [stroke="#000003"] { stroke: var(--color-text); }
-#diagram-two-apps [fill="#000004"] { fill: var(--color-link); }
-#diagram-two-apps [stroke="#000004"] { stroke: var(--color-link); }
-#diagram-two-apps [fill="#000005"] { fill: var(--color-band-bg); }
-#diagram-two-apps [stroke="#000005"] { stroke: var(--color-band-bg); }
-#diagram-two-apps [fill="#000006"] { fill: var(--color-border); }
-#diagram-two-apps [stroke="#000006"] { stroke: var(--color-border); }
-#diagram-two-apps [fill="#000007"] { fill: var(--color-text-muted); }
-#diagram-two-apps [stroke="#000007"] { stroke: var(--color-text-muted); }
-#diagram-two-apps [fill="#000008"] { fill: var(--diagram-external-bg); }
-#diagram-two-apps [stroke="#000008"] { stroke: var(--diagram-external-bg); }
-#diagram-two-apps [fill="#000009"] { fill: var(--diagram-external-border); }
-#diagram-two-apps [stroke="#000009"] { stroke: var(--diagram-external-border); }
-#diagram-two-apps [fill="#00000a"] { fill: var(--diagram-external-accent); }
-#diagram-two-apps [stroke="#00000a"] { stroke: var(--diagram-external-accent); }
-#diagram-two-apps a :is(path, polygon):first-of-type { transition: fill 0.15s; }
-#diagram-two-apps a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000001"] { fill: color-mix(in srgb, var(--color-surface) 90%, var(--color-text)); }
-#diagram-two-apps a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000002"] { fill: color-mix(in srgb, var(--color-accent) 90%, var(--color-text)); }
-#diagram-two-apps a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000003"] { fill: color-mix(in srgb, var(--color-text) 90%, var(--color-text)); }
-#diagram-two-apps a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000004"] { fill: color-mix(in srgb, var(--color-link) 90%, var(--color-text)); }
-#diagram-two-apps a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000005"] { fill: color-mix(in srgb, var(--color-band-bg) 90%, var(--color-text)); }
-#diagram-two-apps a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000006"] { fill: color-mix(in srgb, var(--color-border) 90%, var(--color-text)); }
-#diagram-two-apps a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000007"] { fill: color-mix(in srgb, var(--color-text-muted) 90%, var(--color-text)); }
-#diagram-two-apps a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000008"] { fill: color-mix(in srgb, var(--diagram-external-bg) 90%, var(--color-text)); }
-#diagram-two-apps a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#000009"] { fill: color-mix(in srgb, var(--diagram-external-border) 90%, var(--color-text)); }
-#diagram-two-apps a:is(:hover, :focus-visible) :is(path, polygon):first-of-type[fill="#00000a"] { fill: color-mix(in srgb, var(--diagram-external-accent) 90%, var(--color-text)); }
-#diagram-two-apps a text[fill="#000004"] { text-decoration: underline; }
+#diagram-two-apps text { font-family: Helvetica, Arial, sans-serif; fill: var(--color-text); }
+#diagram-two-apps text.muted { fill: var(--color-text-muted); }
+#diagram-two-apps .pkg { fill: var(--color-surface); stroke: var(--color-accent); }
+#diagram-two-apps .pkg.ext { fill: var(--diagram-external-bg); stroke: var(--diagram-external-accent); }
+#diagram-two-apps .grp { fill: var(--color-band-bg); stroke: var(--color-border); }
+#diagram-two-apps .grp.ext { fill: var(--diagram-external-bg); stroke: var(--diagram-external-border); }
+#diagram-two-apps .line { fill: none; stroke: var(--color-link); stroke-width: 1.5; }
+#diagram-two-apps .arrowhead { fill: var(--color-link); }
+#diagram-two-apps .logo { fill: var(--color-text); }
+#diagram-two-apps rect { transition: fill 0.15s; }
+#diagram-two-apps a:is(:hover, :focus-visible) > .pkg { fill: color-mix(in srgb, var(--color-surface) 90%, var(--color-text)); }
+#diagram-two-apps a:is(:hover, :focus-visible) > .pkg.ext { fill: color-mix(in srgb, var(--diagram-external-bg) 90%, var(--color-text)); }
+#diagram-two-apps a:is(:hover, :focus-visible) > .grp { fill: color-mix(in srgb, var(--color-band-bg) 90%, var(--color-text)); }
+#diagram-two-apps:has(.accord-link:is(:hover, :focus-visible)) .accord-box { fill: color-mix(in srgb, var(--color-band-bg) 90%, var(--color-text)); }
 #diagram-two-apps .passthrough { pointer-events: none; }
-#diagram-two-apps .label-link a > :is(path, polygon):first-of-type { pointer-events: none; }
-#diagram-two-apps text { font-family: Helvetica, Arial, sans-serif; }
+#diagram-two-apps .hit { fill: transparent; pointer-events: all; }
 </style>
-<g id="two-apps-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 538.24)">
-<g id="two-apps-clust1" class="cluster">
-<g id="two-apps-a_clust1"><a href="https://github.com/viboko/haiku-pad" rel="noopener" xlink:title="viboko/haiku&#45;pad" target="_blank">
-<path fill="#000005" stroke="#000006" d="M196,-423.84C196,-423.84 279,-423.84 279,-423.84 285,-423.84 291,-429.84 291,-435.84 291,-435.84 291,-514.24 291,-514.24 291,-520.24 285,-526.24 279,-526.24 279,-526.24 196,-526.24 196,-526.24 190,-526.24 184,-520.24 184,-514.24 184,-514.24 184,-435.84 184,-435.84 184,-429.84 190,-423.84 196,-423.84"/>
-<text xml:space="preserve" text-anchor="middle" x="237.5" y="-511.44" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">viboko/haiku&#45;pad</text>
-</a>
-</g>
-</g>
-<g id="two-apps-clust2" class="cluster">
-<g id="two-apps-a_clust2"><a href="https://github.com/viboko/solid-blocks" rel="noopener" xlink:title="viboko/solid&#45;blocks" target="_blank">
-<path fill="#000005" stroke="#000006" d="M393,-423.84C393,-423.84 486,-423.84 486,-423.84 492,-423.84 498,-429.84 498,-435.84 498,-435.84 498,-514.24 498,-514.24 498,-520.24 492,-526.24 486,-526.24 486,-526.24 393,-526.24 393,-526.24 387,-526.24 381,-520.24 381,-514.24 381,-514.24 381,-435.84 381,-435.84 381,-429.84 387,-423.84 393,-423.84"/>
-<text xml:space="preserve" text-anchor="middle" x="439.5" y="-511.44" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">viboko/solid&#45;blocks</text>
-</a>
-</g>
-</g>
-<g id="two-apps-clust3" class="cluster">
-<g id="two-apps-a_clust3"><a href="https://github.com/viboko/scratch-editor" rel="noopener" xlink:title="viboko/scratch&#45;editor" target="_blank">
-<path fill="#000005" stroke="#000006" d="M555,-202C555,-202 658,-202 658,-202 664,-202 670,-208 670,-214 670,-214 670,-264.4 670,-264.4 670,-270.4 664,-276.4 658,-276.4 658,-276.4 555,-276.4 555,-276.4 549,-276.4 543,-270.4 543,-264.4 543,-264.4 543,-214 543,-214 543,-208 549,-202 555,-202"/>
-<text xml:space="preserve" text-anchor="middle" x="606.5" y="-261.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">viboko/scratch&#45;editor</text>
-</a>
-</g>
-</g>
-<g id="two-apps-clust4" class="cluster label&#45;link">
-<g id="two-apps-a_clust4"><a href="https://github.com/viboko/solid-accord" rel="noopener" xlink:title="viboko/solid&#45;accord" target="_blank">
-<path fill="#000005" stroke="#000006" d="M108,-129C108,-129 517,-129 517,-129 523,-129 529,-135 529,-141 529,-141 529,-392.84 529,-392.84 529,-398.84 523,-404.84 517,-404.84 517,-404.84 108,-404.84 108,-404.84 102,-404.84 96,-398.84 96,-392.84 96,-392.84 96,-141 96,-141 96,-135 102,-129 108,-129"/>
-<text xml:space="preserve" text-anchor="start" x="108" y="-384.84" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">viboko/solid&#45;accord</text>
-<image href="/assets/images/solid-accord-icon.svg" width="74.3574px" height="52px" preserveAspectRatio="xMinYMin meet" x="108" y="-376.44"/>
-</a>
-</g>
-</g>
-<g id="two-apps-clust6" class="cluster">
-<path fill="#000008" stroke="#000009" d="M20,-8C20,-8 527,-8 527,-8 533,-8 539,-14 539,-20 539,-20 539,-98 539,-98 539,-104 533,-110 527,-110 527,-110 20,-110 20,-110 14,-110 8,-104 8,-98 8,-98 8,-20 8,-20 8,-14 14,-8 20,-8"/>
-<image href="/assets/images/inrupt-logo.svg" width="110px" height="32px" preserveAspectRatio="xMinYMin meet" x="24" y="-96"/>
-</g>
-<g id="two-apps-node1" class="node passthrough">
-<image href="/assets/images/haiku-pad-icon.svg" width="52px" height="52px" preserveAspectRatio="xMinYMin meet" x="211" y="-489.84"/>
-</g>
-<g id="two-apps-node2" class="node passthrough">
-<image href="/assets/images/solid-blocks-icon.svg" width="52px" height="52px" preserveAspectRatio="xMinYMin meet" x="413" y="-489.84"/>
-</g>
-<g id="two-apps-node4" class="node">
-<ellipse fill="#000004" stroke="#000004" cx="338" cy="-305.92" rx="2.52" ry="2.52"/>
-</g>
-<g id="two-apps-edge5" class="edge">
-<path fill="none" stroke="#000004" d="M256.95,-432.04C283.86,-390.5 329.29,-320.36 336.9,-308.61"/>
-</g>
-<g id="two-apps-node5" class="node">
-<g id="two-apps-a_node5"><a href="https://www.npmjs.com/package/@viboko/solid-save-button" rel="noopener" xlink:title="@viboko/solid&#45;save&#45;button" target="_blank">
-<path fill="#000001" stroke="#000002" d="M306.59,-246C306.59,-246 167.41,-246 167.41,-246 161.41,-246 155.41,-240 155.41,-234 155.41,-234 155.41,-222 155.41,-222 155.41,-216 161.41,-210 167.41,-210 167.41,-210 306.59,-210 306.59,-210 312.59,-210 318.59,-216 318.59,-222 318.59,-222 318.59,-234 318.59,-234 318.59,-240 312.59,-246 306.59,-246"/>
-<text xml:space="preserve" text-anchor="middle" x="237" y="-224.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;save&#45;button</text>
-</a>
-</g>
-</g>
-<g id="two-apps-node3" class="node passthrough">
-<path fill="#000001" stroke="#000002" d="M625.14,-246C625.14,-246 568.86,-246 568.86,-246 562.86,-246 556.86,-240 556.86,-234 556.86,-234 556.86,-222 556.86,-222 556.86,-216 562.86,-210 568.86,-210 568.86,-210 625.14,-210 625.14,-210 631.14,-210 637.14,-216 637.14,-222 637.14,-222 637.14,-234 637.14,-234 637.14,-240 631.14,-246 625.14,-246"/>
-<text xml:space="preserve" text-anchor="middle" x="597" y="-224.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">scratch&#45;gui</text>
-</g>
-<g id="two-apps-edge3" class="edge">
-<path fill="none" stroke="#000004" d="M470.74,-449.88C491.03,-440.17 516.53,-425.06 533,-404.84 569.85,-359.6 586.49,-291.29 593.15,-254.55"/>
-<polygon fill="#000004" stroke="#000004" points="595.53,-255.15 594.3,-247.84 590.7,-254.32 595.53,-255.15"/>
-</g>
-<g id="two-apps-edge6" class="edge">
-<path fill="none" stroke="#000004" d="M419.05,-432.04C392.14,-390.5 346.71,-320.36 339.1,-308.61"/>
-</g>
-<g id="two-apps-node7" class="node">
-<g id="two-apps-a_node7"><a href="https://www.npmjs.com/package/@viboko/solid-accord-core" rel="noopener" xlink:title="@viboko/solid&#45;accord&#45;core" target="_blank">
-<path fill="#000001" stroke="#000002" d="M508.92,-246C508.92,-246 369.08,-246 369.08,-246 363.08,-246 357.08,-240 357.08,-234 357.08,-234 357.08,-222 357.08,-222 357.08,-216 363.08,-210 369.08,-210 369.08,-210 508.92,-210 508.92,-210 514.92,-210 520.92,-216 520.92,-222 520.92,-222 520.92,-234 520.92,-234 520.92,-240 514.92,-246 508.92,-246"/>
-<text xml:space="preserve" text-anchor="middle" x="439" y="-224.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;accord&#45;core</text>
-</a>
-</g>
-</g>
-<g id="two-apps-node9" class="node">
-<g id="two-apps-a_node9"><a href="https://github.com/scratchfoundation/scratch-editor" rel="noopener" xlink:title="scratchfoundation/scratch&#45;editor" target="_blank">
-<path fill="#000008" stroke="#00000a" d="M656.83,-54.16C656.83,-54.16 561.17,-54.16 561.17,-54.16 555.17,-54.16 549.17,-48.16 549.17,-42.16 549.17,-42.16 549.17,-25.84 549.17,-25.84 549.17,-19.84 555.17,-13.84 561.17,-13.84 561.17,-13.84 656.83,-13.84 656.83,-13.84 662.83,-13.84 668.83,-19.84 668.83,-25.84 668.83,-25.84 668.83,-42.16 668.83,-42.16 668.83,-48.16 662.83,-54.16 656.83,-54.16"/>
-<text xml:space="preserve" text-anchor="middle" x="609" y="-37.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">scratchfoundation/</text>
-<text xml:space="preserve" text-anchor="middle" x="609" y="-23.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">scratch&#45;editor</text>
-</a>
-</g>
-</g>
-<g id="two-apps-edge4" class="edge">
-<path fill="none" stroke="#000004" stroke-dasharray="1,5" d="M598.56,-202C600.81,-166.09 604.93,-100.13 607.27,-62.75"/>
-<polygon fill="#000004" stroke="#000004" points="609.7,-63.11 607.69,-55.97 604.81,-62.81 609.7,-63.11"/>
-<text xml:space="preserve" text-anchor="middle" x="633.97" y="-151.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000007"> &#160;forked from</text>
-</g>
-<g id="two-apps-edge7" class="edge">
-<path fill="none" stroke="#000004" d="M335.73,-304.26C324.97,-299.69 286.69,-272.13 260.93,-251.67"/>
-<polygon fill="#000004" stroke="#000004" points="262.52,-249.81 255.53,-247.33 259.45,-253.63 262.52,-249.81"/>
-</g>
-<g id="two-apps-node6" class="node">
-<g id="two-apps-a_node6"><a href="https://www.npmjs.com/package/@viboko/solid-accord-browser" rel="noopener" xlink:title="@viboko/solid&#45;accord&#45;browser" target="_blank">
-<path fill="#000001" stroke="#000002" d="M508.59,-173C508.59,-173 349.41,-173 349.41,-173 343.41,-173 337.41,-167 337.41,-161 337.41,-161 337.41,-149 337.41,-149 337.41,-143 343.41,-137 349.41,-137 349.41,-137 508.59,-137 508.59,-137 514.59,-137 520.59,-143 520.59,-149 520.59,-149 520.59,-161 520.59,-161 520.59,-167 514.59,-173 508.59,-173"/>
-<text xml:space="preserve" text-anchor="middle" x="429" y="-151.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;accord&#45;browser</text>
-</a>
-</g>
-</g>
-<g id="two-apps-edge8" class="edge">
-<path fill="none" stroke="#000004" d="M337.59,-303.02C335.36,-292.11 325.52,-236.64 348,-202 354.51,-191.97 364.01,-183.9 374.24,-177.49"/>
-<polygon fill="#000004" stroke="#000004" points="375.29,-179.71 380.1,-174.07 372.82,-175.48 375.29,-179.71"/>
-</g>
-<g id="two-apps-edge9" class="edge">
-<path fill="none" stroke="#000004" d="M338.2,-303.04C343.64,-295.93 376.77,-270.05 403.71,-250.88"/>
-<polygon fill="#000004" stroke="#000004" points="404.85,-253.07 409.17,-247.04 402.03,-249.07 404.85,-253.07"/>
-</g>
-<g id="two-apps-node11" class="node">
-<g id="two-apps-a_node11"><a href="https://www.npmjs.com/package/@inrupt/solid-client" rel="noopener" xlink:title="@inrupt/solid&#45;client" target="_blank">
-<path fill="#000001" stroke="#00000a" d="M278.91,-52C278.91,-52 179.09,-52 179.09,-52 173.09,-52 167.09,-46 167.09,-40 167.09,-40 167.09,-28 167.09,-28 167.09,-22 173.09,-16 179.09,-16 179.09,-16 278.91,-16 278.91,-16 284.91,-16 290.91,-22 290.91,-28 290.91,-28 290.91,-40 290.91,-40 290.91,-46 284.91,-52 278.91,-52"/>
-<text xml:space="preserve" text-anchor="middle" x="229" y="-30.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@inrupt/solid&#45;client</text>
-</a>
-</g>
-</g>
-<g id="two-apps-edge19" class="edge">
-<path fill="none" stroke="#000004" d="M374.84,-136.53C356.21,-129.5 335.61,-120.53 318,-110 293.59,-95.41 269.13,-74.2 252.04,-58.05"/>
-<polygon fill="#000004" stroke="#000004" points="253.94,-56.48 247.19,-53.4 250.55,-60.01 253.94,-56.48"/>
-</g>
-<g id="two-apps-node12" class="node">
-<g id="two-apps-a_node12"><a href="https://www.npmjs.com/package/@inrupt/solid-client-authn-browser" rel="noopener" xlink:title="@inrupt/solid&#45;client&#45;authn&#45;browser" target="_blank">
-<path fill="#000001" stroke="#00000a" d="M519.26,-52C519.26,-52 338.74,-52 338.74,-52 332.74,-52 326.74,-46 326.74,-40 326.74,-40 326.74,-28 326.74,-28 326.74,-22 332.74,-16 338.74,-16 338.74,-16 519.26,-16 519.26,-16 525.26,-16 531.26,-22 531.26,-28 531.26,-28 531.26,-40 531.26,-40 531.26,-46 525.26,-52 519.26,-52"/>
-<text xml:space="preserve" text-anchor="middle" x="429" y="-30.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@inrupt/solid&#45;client&#45;authn&#45;browser</text>
-</a>
-</g>
-</g>
-<g id="two-apps-edge20" class="edge">
-<path fill="none" stroke="#000004" d="M429,-136.7C429,-116.69 429,-83.57 429,-60.59"/>
-<polygon fill="#000004" stroke="#000004" points="431.45,-60.84 429,-53.84 426.55,-60.84 431.45,-60.84"/>
-</g>
-<g id="two-apps-edge17" class="edge">
-<path fill="none" stroke="#000004" d="M435.41,-201.5C434.08,-192.04 432.6,-181.55 431.4,-173.03"/>
-<polygon fill="#000004" stroke="#000004" points="432.97,-201.72 436.37,-208.31 437.82,-201.04 432.97,-201.72"/>
-</g>
-<g id="two-apps-node8" class="node">
-<g id="two-apps-a_node8"><a href="https://www.npmjs.com/package/@viboko/solid-accord-vocabulary" rel="noopener" xlink:title="@viboko/solid&#45;accord&#45;vocabulary" target="_blank">
-<path fill="#000001" stroke="#000002" d="M290.26,-173C290.26,-173 115.74,-173 115.74,-173 109.74,-173 103.74,-167 103.74,-161 103.74,-161 103.74,-149 103.74,-149 103.74,-143 109.74,-137 115.74,-137 115.74,-137 290.26,-137 290.26,-137 296.26,-137 302.26,-143 302.26,-149 302.26,-149 302.26,-161 302.26,-161 302.26,-167 296.26,-173 290.26,-173"/>
-<text xml:space="preserve" text-anchor="middle" x="203" y="-151.4" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#000003">@viboko/solid&#45;accord&#45;vocabulary</text>
-</a>
-</g>
-</g>
-<g id="two-apps-edge18" class="edge">
-<path fill="none" stroke="#000004" d="M311.12,-155C319.84,-155 328.56,-155 337.28,-155"/>
-<polygon fill="#000004" stroke="#000004" points="311.27,-152.55 304.27,-155 311.27,-157.45 311.27,-152.55"/>
-</g>
-</g>
+<rect x="20" y="160" width="750" height="235" rx="10" class="grp accord-box"/>
+<a class="accord-link" href="https://github.com/viboko/solid-accord" target="_blank" rel="noopener"><rect class="hit" x="28" y="166" width="138" height="88"/><text x="34" y="182" text-anchor="start" font-size="13">viboko/solid-accord</text><image href="/assets/images/solid-accord-icon.svg" x="34" y="192" width="56" height="56"/></a>
+<a href="https://www.npmjs.com/package/@viboko/solid-save-button" target="_blank" rel="noopener"><rect x="76" y="270" width="190" height="32" rx="6" class="pkg"/><text x="171" y="290.5" text-anchor="middle" font-size="13">@viboko/solid-save-button</text></a>
+<a href="https://www.npmjs.com/package/@viboko/solid-accord-vocabulary" target="_blank" rel="noopener"><rect x="36" y="340" width="230" height="32" rx="6" class="pkg"/><text x="151" y="360.5" text-anchor="middle" font-size="13">@viboko/solid-accord-vocabulary</text></a>
+<a href="https://www.npmjs.com/package/@viboko/solid-accord-browser" target="_blank" rel="noopener"><rect x="310" y="340" width="210" height="32" rx="6" class="pkg"/><text x="415" y="360.5" text-anchor="middle" font-size="13">@viboko/solid-accord-browser</text></a>
+<a href="https://www.npmjs.com/package/@viboko/solid-accord-core" target="_blank" rel="noopener"><rect x="564" y="340" width="190" height="32" rx="6" class="pkg"/><text x="659" y="360.5" text-anchor="middle" font-size="13">@viboko/solid-accord-core</text></a>
+<rect x="20" y="430" width="750" height="110" rx="10" class="grp ext"/>
+<svg x="36" y="444" width="110" height="32" viewBox="20 233 604 176" role="img" aria-label="Inrupt"><path class="logo" d="M30.7,265.4h17.5l8.8-15.2l-8.8-15.1H30.7l-8.8,15.1L30.7,265.4z M25.4,369.4v-91.8h27.9v91.7H25.4V369.4z M161,369.4h-27.9 v-51.5c0-6.1-1.1-10.4-3.4-13.2c-2.2-2.7-5.5-4.2-9-4.1c-2.1,0-4.1,0.4-6,1.3c-2.1,0.9-4,2.1-5.8,3.4c-1.9,1.5-3.6,3.2-5,5.1 c-1.4,2-2.5,4.1-3.4,6.3v52.6H72.6v-91.7h25.1v15.4c3.5-5.5,8.5-9.9,14.4-12.7c6.7-3.1,14-4.6,21.4-4.4c5-0.2,10,0.9,14.4,3.3 c3.5,2,6.4,4.9,8.4,8.4c2,3.5,3.3,7.3,4,11.2c0.6,3.9,0.9,7.9,1,11.8v58.8H161z M237.8,301.6c-6.3,0.1-12.5,1.3-18.3,3.4 c-4.9,1.7-9.1,5-11.8,9.3v55.1h-27.9v-91.8h25.6V296c2.9-5.7,7-10.7,12.2-14.5c4.6-3.4,10.1-5.3,15.8-5.4h2.8c0.6,0,1.1,0,1.7,0.1 V301.6z M277.2,371.1c-9.3,0-16.5-3-21.4-8.8c-4.8-5.8-7.3-14.5-7.3-25.9v-58.8h27.9V330c-0.3,4.5,0.9,9,3.3,12.8 c2.2,2.9,5.7,4.6,9.3,4.4c3.8,0,7.5-1,10.8-3c4-2.5,7.2-6,9.3-10.3v-56.5h27.9v60.2c-0.2,2,0.3,4.1,1.3,5.8c1.2,1.3,2.9,2,4.7,2 v23.6c-2.3,0.5-4.5,0.9-6.8,1.1c-1.8,0.1-3.5,0.3-5.1,0.3c-9.9,0-15.6-3.9-17.1-11.6l-0.6-5.5c-3.8,5.8-9.3,10.5-15.6,13.4 C291.4,369.8,284.3,371.2,277.2,371.1z M416.9,371.1c-6.4,0.2-12.7-1.3-18.2-4.4c-5.1-2.8-9.2-7.1-11.8-12.2v52.1h-27.9v-129h24.3 v14.8c3.2-5,7.5-9.2,12.7-12.2c5.5-3,11.8-4.5,18.1-4.4c5.9-0.1,11.8,1.2,17.2,3.7c5.1,2.4,9.7,5.9,13.5,10.1 c3.9,4.4,6.9,9.6,9,15.1c2.2,6,3.3,12.3,3.3,18.6c0.1,6.5-1,12.9-3,19c-1.8,5.5-4.7,10.7-8.4,15.2c-3.5,4.2-7.7,7.6-12.5,10.1 C428.1,369.8,422.6,371.1,416.9,371.1L416.9,371.1z M407.6,347.4c2.9,0,5.7-0.7,8.3-2c2.5-1.3,4.7-3.1,6.5-5.3 c1.9-2.3,3.3-5,4.3-7.8c1-3,1.5-6.2,1.4-9.3c0-3.2-0.5-6.3-1.7-9.3c-1.1-2.7-2.6-5.3-4.7-7.4c-1.9-2.1-4.3-3.8-7-4.8 c-2.8-1.2-5.8-1.7-8.8-1.7c-4,0-7.8,1.2-11.1,3.4c-3.5,2.2-6.3,5.4-8.1,9.1V331c1.8,4.6,4.7,8.6,8.5,11.6 C398.6,345.7,403,347.4,407.6,347.4L407.6,347.4z M529,364.4c-4.3,1.8-8.7,3.3-13.2,4.7c-4.9,1.4-9.9,2.1-14.9,2.1 c-3.3,0-6.6-0.4-9.8-1.3c-6.1-1.5-11.2-5.8-13.7-11.6c-1.4-3.6-2.1-7.5-2-11.4v-48.1h-11.6v-21.2h11.6v-29.2h27.9v29.2h18.6v21.2 h-18.6V337c-0.2,2.4,0.6,4.8,2.3,6.5c1.6,1.4,3.7,2.1,5.8,2c2.2,0,4.3-0.3,6.4-1c2-0.6,4-1.4,5.8-2.3L529,364.4z M539.5,341.3 c-2.6,0-4.7,2.1-4.7,4.7c0,2.6,2.1,4.7,4.7,4.7c2.6,0,4.7-2.1,4.7-4.7C544.2,343.4,542.1,341.3,539.5,341.3z M539.5,347.4 c-0.8,0-1.4-0.6-1.4-1.4l0,0c0-0.8,0.7-1.4,1.4-1.4c0.8,0.1,1.4,0.7,1.4,1.4C541,346.8,540.3,347.4,539.5,347.4L539.5,347.4z M534.9,305.5l-1.7-3.7l2.3-3.4l4.1,0.3l1.7,3.7l-2.3,3.4L534.9,305.5z M564.6,319.7l-7.1,2.3l-1.6,7.4l5.5,5l7.1-2.3l1.6-7.4 L564.6,319.7z M565.9,329.7l-3.7,1.1l-2.7-2.6l0.8-3.8l3.7-1.1l2.8,2.6L565.9,329.7z M577.3,352.5l-6.5,2.1l-1.4,6.7l5.1,4.7 l6.5-2.1l1.4-6.7L577.3,352.5z M578.3,361.3l-3.1,1l-2.3-2.1l0.7-3.1l3.1-1l2.3,2.1L578.3,361.3z M605.4,308l-13.8,4.5l-3,14.3 l10.8,9.7l13.8-4.7l3-14.2L605.4,308z M610.6,329.5l-10.4,3.4l-8.1-7.3l2.3-10.7l10.4-3.4l8.1,7.2L610.6,329.5z M584.7,294.2 l-8.7-1.9l-5.8,6.6l2.7,8.4l8.7,1.9l5.8-6.5L584.7,294.2z M580.4,305.7l-5.1-1.1l-1.6-5l3.4-3.9l5.1,1.1l1.6,5L580.4,305.7z M561.5,277.5l-5.8,0.7l-2.3,5.4l3.5,4.8l5.8-0.7l2.3-5.4L561.5,277.5z M560.5,284.8l-2.3,0.3l-1.4-1.9l0.9-2.1l2.3-0.3l1.4,1.9 L560.5,284.8z M551.8,250.9l-5.7,1.6l-1.6,5.7l4.1,4.1l5.7-1.6l1.6-5.7L551.8,250.9z M551.9,258.3l-2.3,0.6l-1.5-1.6l0.6-2.3 l2.3-0.6l1.6,1.6L551.9,258.3z M613.3,245.1h-16.9l-8.5,14.7l8.5,14.6h16.9l8.5-14.6L613.3,245.1z M611.4,271.4h-13.4l-6.7-11.5 l6.7-11.5h13.4l6.7,11.6L611.4,271.4z"/></svg>
+<a href="https://www.npmjs.com/package/@inrupt/solid-client" target="_blank" rel="noopener"><rect x="222" y="492" width="146" height="32" rx="6" class="pkg ext"/><text x="295" y="512.5" text-anchor="middle" font-size="13">@inrupt/solid-client</text></a>
+<a href="https://www.npmjs.com/package/@inrupt/solid-client-authn-browser" target="_blank" rel="noopener"><rect x="422" y="492" width="236" height="32" rx="6" class="pkg ext"/><text x="540" y="512.5" text-anchor="middle" font-size="13">@inrupt/solid-client-authn-browser</text></a>
+<a href="https://github.com/viboko/scratch-editor" target="_blank" rel="noopener"><rect x="805" y="20" width="160" height="100" rx="10" class="grp"/><text x="819" y="42" text-anchor="start" font-size="13">viboko/scratch-editor</text></a>
+<g class="passthrough"><rect x="830" y="66" width="110" height="32" rx="6" class="pkg"/><text x="885" y="86.5" text-anchor="middle" font-size="13">scratch-gui</text></g>
+<a href="https://github.com/scratchfoundation/scratch-editor" target="_blank" rel="noopener"><rect x="810" y="484" width="150" height="48" rx="6" class="pkg ext"/><text x="885" y="504.5" text-anchor="middle" font-size="13">scratchfoundation/</text><text x="885" y="520.5" text-anchor="middle" font-size="13">scratch-editor</text></a>
+<a href="https://github.com/viboko/haiku-pad" target="_blank" rel="noopener"><rect x="255" y="20" width="150" height="100" rx="10" class="grp"/><text x="330" y="42" text-anchor="middle" font-size="13">viboko/haiku-pad</text><image href="/assets/images/haiku-pad-icon.svg" x="302" y="54" width="56" height="56"/></a>
+<a href="https://github.com/viboko/solid-blocks" target="_blank" rel="noopener"><rect x="425" y="20" width="150" height="100" rx="10" class="grp"/><text x="500" y="42" text-anchor="middle" font-size="13">viboko/solid-blocks</text><image href="/assets/images/solid-blocks-icon.svg" x="472" y="54" width="56" height="56"/></a>
+<path class="line" d="M 330 120 L 330 215"/>
+<path class="line" d="M 500 120 L 500 215"/>
+<path class="line" d="M 171 264 L 171 225 Q 171 215 181 215 L 649 215 Q 659 215 659 225 L 659 334"/><path class="arrowhead" d="M 659 340 L 655.5 333 L 662.5 333 z"/><path class="arrowhead" d="M 171 270 L 167.5 263 L 174.5 263 z"/>
+<path class="line" d="M 415 215 L 415 334"/><path class="arrowhead" d="M 415 340 L 411.5 333 L 418.5 333 z"/>
+<path class="line" d="M 310 356 L 272 356"/><path class="arrowhead" d="M 266 356 L 273 352.5 L 273 359.5 z"/>
+<path class="line" d="M 520 356 L 558 356"/><path class="arrowhead" d="M 564 356 L 557 359.5 L 557 352.5 z"/>
+<path class="line" d="M 415 372 L 415 412"/>
+<path class="line" d="M 295 486 L 295 422 Q 295 412 305 412 L 530 412 Q 540 412 540 422 L 540 486"/><path class="arrowhead" d="M 540 492 L 536.5 485 L 543.5 485 z"/><path class="arrowhead" d="M 295 492 L 291.5 485 L 298.5 485 z"/>
+<path class="line" d="M 575 82 L 824 82"/><path class="arrowhead" d="M 830 82 L 823 85.5 L 823 78.5 z"/>
+<path class="line" d="M 885 101 L 885 478" stroke-dasharray="1.5 4" stroke-linecap="round"/><path class="arrowhead" d="M 885 484 L 881.5 477 L 888.5 477 z"/>
+<text x="895" y="306" text-anchor="start" font-size="12" class="muted">forked from</text>
 </svg>

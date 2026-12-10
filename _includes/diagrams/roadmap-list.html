@@ -1,0 +1,86 @@
+<ol class="roadmap-list">
+  <li value="0">
+    <strong>The first public version</strong> <span class="roadmap-list__when">(30 November 2026)</span> <a href="/blog/2026-11-30-solid-blocks-v0-1-0/">Blog post<span class="sr-only"> about 30 November 2026</span></a>
+    <p class="roadmap-list__summary">Solid Blocks goes live: a child can save a Scratch project to their own Pod. The libraries it's built on are released too, for any app to use.</p>
+    <ul>
+      <li>scratch-editor v15.3.0-satchel.1: The editor, with its hooks, as a bundle for an app to build on</li>
+      <li>core v0.1.0: An app's Client ID Document, and the Vite plugin that serves it</li>
+      <li>browser v0.1.0: One current work per app, saved in the browser and to the child's Pod</li>
+      <li>vocabulary v0.1.0: The shape that says what a saved work is, and a check for it</li>
+      <li>save button v0.1.0: The split Save button</li>
+      <li>Solid Blocks v0.1.0: Live at <a href="https://solid-blocks.viboko.dev/" target="_blank" rel="noopener">solid-blocks.viboko.dev</a>: save a Scratch project to your Pod</li>
+    </ul>
+  </li>
+  <li value="1">
+    <strong>Haiku Pad goes public</strong> <span class="roadmap-list__when">(7 December 2026)</span> <a href="/blog/2026-12-07-haiku-pad-v0-1-0/">Blog post<span class="sr-only"> about 7 December 2026</span></a>
+    <p class="roadmap-list__summary">A second, much smaller app on the same packages, to show they aren't tied to Scratch: write a haiku and save it to your Pod.</p>
+    <ul>
+      <li>Haiku Pad v0.1.0: Live at <a href="https://haiku-pad.viboko.dev/" target="_blank" rel="noopener">haiku-pad.viboko.dev</a>: write a haiku and save it to your Pod</li>
+    </ul>
+  </li>
+  <li value="2">
+    <strong>Many works in the apps</strong> <span class="roadmap-list__when">(<abbr title="approximately">~</abbr>December 2026)</span>
+    <p class="roadmap-list__summary">Each app keeps more than one work. Open one from your Pod, or start a new one, rather than replacing the last.</p>
+    <ul>
+      <li>browser v0.2.0: List an app's works, open one, or start a new one</li>
+      <li>Haiku Pad v0.2.0: More than one haiku, with the list beside the editor</li>
+      <li>scratch-editor v15.3.0-satchel.2: A hook for an app's own items in the File menu</li>
+      <li>Solid Blocks v0.2.0: File › Open from your Pod, and New starts a new project</li>
+    </ul>
+  </li>
+  <li value="3">
+    <strong>A haiku from the Pod</strong> <span class="roadmap-list__when">(<abbr title="approximately">~</abbr>January 2027)</span>
+    <p class="roadmap-list__summary">A sprite in Solid Blocks says a haiku written in Haiku Pad, read straight from the child's Pod. Neither app knows the other exists: they meet through the Pod.</p>
+    <ul>
+      <li>browser v0.3.0: Find works of a kind from any app, and read them</li>
+      <li>save button v0.2.0: Another control, such as a block, can open its panel</li>
+      <li>scratch-editor v15.3.0-satchel.3: A hook for an extension that runs in the page, with the app's session</li>
+      <li>Solid Blocks v0.3.0: Solid blocks: a sprite says a random haiku from your Pod</li>
+    </ul>
+  </li>
+  <li value="4">
+    <strong>Naming a guardian</strong> <span class="roadmap-list__when">(<abbr title="approximately">~</abbr>January 2027)</span>
+    <p class="roadmap-list__summary">The child names their guardian, who's invited by the agent and confirms in the dashboard. Both get a first release here, before sharing depends on them.</p>
+    <ul>
+      <li>vocabulary v0.2.0: The first consent terms: a child names their guardian, who confirms</li>
+      <li>core v0.2.0: Writes who the guardian and the agent are, and sends inbox notes</li>
+      <li>browser v0.4.0: Name a guardian from the app</li>
+      <li>agent v0.1.0: A new service that invites the guardian</li>
+      <li>dashboard v0.1.0: A new package and app: the guardian signs in and confirms</li>
+      <li>Solid Blocks v0.4.0: A Share button, which first asks the child to name their guardian</li>
+    </ul>
+  </li>
+  <li value="5">
+    <strong>Sharing, with a guardian's say-so</strong> <span class="roadmap-list__when">(<abbr title="approximately">~</abbr>February 2027)</span>
+    <p class="roadmap-list__summary">The child asks to share a project with their Code Club, the guardian approves, and the club opens it straight from the child's Pod.</p>
+    <ul>
+      <li>vocabulary v0.3.0: Share requests, decisions, and entries in the log</li>
+      <li>core v0.3.0: One rule decides a share: the child and the guardian both say yes</li>
+      <li>browser v0.5.0: Ask to share a work with someone</li>
+      <li>agent v0.2.0: With both yeses, gives read access and tells the recipient</li>
+      <li>dashboard v0.2.0: The guardian approves or declines each share</li>
+      <li>Solid Blocks v0.5.0: Share asks who with, and shows whether it's waiting or done</li>
+      <li>scratch-editor v15.3.0-satchel.4: Only if needed: open a project without offering to save it</li>
+      <li>Solid Blocks v0.6.0: The Code Club opens a shared project straight from the child's Pod</li>
+    </ul>
+  </li>
+  <li value="6">
+    <strong>Revoking</strong> <span class="roadmap-list__when">(<abbr title="approximately">~</abbr>February 2027)</span>
+    <p class="roadmap-list__summary">Either the child or the guardian stops a share, without asking the other, and everyone involved is told.</p>
+    <ul>
+      <li>vocabulary v0.4.0: A revocation, and who made it</li>
+      <li>core v0.4.0: One side stopping a share is enough</li>
+      <li>agent v0.3.0: Removes the access, and tells everyone involved</li>
+      <li>dashboard v0.3.0: Stop sharing, for the guardian, and for the child too</li>
+    </ul>
+  </li>
+  <li value="7">
+    <strong>Every work, in the dashboard</strong> <span class="roadmap-list__when">(<abbr title="approximately">~</abbr>March 2027)</span>
+    <p class="roadmap-list__summary">The dashboard lists everything a child has made, from any app, with who can see each. Haiku Pad gets a Share button too, so the dashboard shows more than one kind of work.</p>
+    <ul>
+      <li>Haiku Pad v0.3.0: A Share button, as Solid Blocks has, so haiku reach the dashboard too</li>
+      <li>core v0.5.0: Finds every work in a child's Pod, from any app, and who it's shared with</li>
+      <li>dashboard v0.4.0: Everything a child has made, in one place, with who can see each</li>
+    </ul>
+  </li>
+</ol>

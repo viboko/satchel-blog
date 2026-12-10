@@ -1,0 +1,62 @@
+---
+layout: page
+title: Roadmap
+description: >-
+  The releases planned from Satchel's first public version to its three
+  goals: saving multiple works, sharing with a guardian's say-so, and
+  revoking.
+permalink: /roadmap/
+wide: true
+hide_title: true
+---
+<p>
+  Satchel is made of several components, each released on its own. This is the
+  plan from the first public version, on 30 November 2026, to its three
+  goals: saving multiple works, sharing with a guardian's say-so, and
+  revoking. Even at the end of it, every component will still be short of
+  version 1.0: the aim is a working prototype that shows the idea in
+  practice, not a finished service ready for everyday use. Each lozenge is
+  one release, with its version, and each lane one component. The first two
+  phases are complete, on the dates shown. <strong>The rest are estimates,
+  and the plan will change as it goes.</strong>
+</p>
+
+<figure class="roadmap-diagram">
+  {% comment %}Drawn by `just diagrams` from _diagrams/roadmap-data.mjs.{% endcomment %}
+  {% include diagrams/roadmap.svg %}
+  {% comment %}
+    On a phone, the diagram shows only its lanes, and tapping a lozenge
+    shows its row's text here, at the bottom of the screen
+    (assets/js/roadmap.js).
+  {% endcomment %}
+  <div class="roadmap-card" hidden>
+    <button class="roadmap-card__close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"
+           fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </svg>
+    </button>
+    <div class="roadmap-card__body"></div>
+  </div>
+</figure>
+
+<aside class="post-aside">
+  <span class="post-aside__icon">{% include icons/info.svg %}</span>
+  <div>
+    <p>
+      This is all the work currently planned for the Satchel project. The
+      stretch goals that might come after, and what this prototype doesn't
+      attempt, are in
+      <a href="/what-is-satchel/#out-of-scope">What is Satchel § Out of scope</a>,
+      and aren't on the Roadmap yet.
+    </p>
+  </div>
+</aside>
+
+<details class="roadmap-text">
+  <summary>The roadmap as a list</summary>
+  {% include diagrams/roadmap-list.html %}
+</details>
+
+{% comment %}Fingerprinted, so a reader never runs a cached script against a newer diagram.{% endcomment %}
+<script src="{{ '/assets/js/roadmap.js' | versioned_url }}" defer></script>

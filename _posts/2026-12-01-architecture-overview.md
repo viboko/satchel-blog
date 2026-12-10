@@ -11,7 +11,7 @@ image_alt: >-
 ---
 
 Yesterday's release of [Solid Blocks](/blog/2026-11-30-solid-blocks-v0-1-0/)
-came in six parts, from three repositories. This diagram explains how they
+came in six components, from three repositories. This diagram explains how they
 fit together:
 
 <!-- The diagram is inline svg, drawn by `just diagrams` from _diagrams/. -->
@@ -58,7 +58,7 @@ whether it's for art, music or writing. It has four packages so far:
   or the Pod. It knows nothing about the other packages, so any Solid app can
   use it.
 - **[solid-accord-core](https://www.npmjs.com/package/@viboko/solid-accord-core){:target="_blank" rel="noopener"}**
-  is the part that doesn't need a browser. For now, that's an app's Client ID
+  is the component that doesn't need a browser. For now, that's an app's Client ID
   Document, which tells a Solid provider who the app is when a child logs in,
   and the Vite plugin that serves it and builds it into the app. More moves
   into it once something outside the browser, such as the agent, needs it.
@@ -67,7 +67,7 @@ whether it's for art, music or writing. It has four packages so far:
   description meets it. The apps' end-to-end tests use it to check what
   they've saved.
 
-Two more parts are to come, and are why the repository is called Solid
+Two more components are to come, and are why the repository is called Solid
 Accord: the **dashboard**, where a child and their guardian decide together
 who may see a piece of work, and the **agent**, the small service that
 carries out what they've agreed in the Pod. They'll live here too, since
