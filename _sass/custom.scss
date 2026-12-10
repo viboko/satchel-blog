@@ -1977,8 +1977,8 @@ $diagram-modal-chrome: $diagram-modal-bar-height + 2 * $diagram-modal-padding;
   }
 }
 
-// Diagrams drawn with Graphviz, rendered to svg by `just diagrams` and put
-// inline, so they take the page's colours.
+// Diagrams rendered to svg by `just diagrams`, with Graphviz or by hand in
+// _diagrams/architecture.mjs, and put inline, so they take the page's colours.
 .graphviz-diagram {
   // Other people's code, in the slate of the fifth "built" card.
   --diagram-external-bg: #e3e5e8;

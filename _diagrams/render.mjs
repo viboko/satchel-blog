@@ -1,7 +1,9 @@
 // Renders each _diagrams/<name>.dot to _includes/diagrams/<name>.svg, to be
 // put inline in a page with {% include diagrams/<name>.svg %}, and to
 // assets/images/diagrams/<name>.png, a picture of it to use as a post's
-// `image`, which also shows in links to the post shared elsewhere.
+// `image`, which also shows in links to the post shared elsewhere. The
+// architecture diagrams, drawn by hand in architecture.mjs, are put out the
+// same way.
 //
 // The .dot files use placeholder colours, which become the site's custom
 // properties here, so a diagram follows the light or dark scheme. Images are
@@ -10,6 +12,7 @@ import { Graphviz } from "@hpcc-js/wasm-graphviz";
 import puppeteer from "puppeteer";
 import { readFile, readdir, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { diagrams as handDrawn, images as handDrawnImages } from "./architecture.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const sourceDir = path.join(root, "_diagrams");
@@ -144,6 +147,12 @@ for (const file of (await readdir(sourceDir)).filter((f) => f.endsWith(".dot")))
     `$1\n<style>\n${css}\n${linkCss(`#diagram-${name}`)}\n#diagram-${name} text { font-family: ${FONT}; }\n</style>`,
   );
 
+  await publish(name, svg, images.map((image) => image.path));
+}
+
+// Writes a diagram's svg to _includes/diagrams/, and draws its picture.
+// `images` are the file names of the images it uses, in assets/images.
+async function publish(name, svg, images) {
   await writeFile(path.join(outDir, `${name}.svg`), svg);
   console.log(`_includes/diagrams/${name}.svg`);
 
@@ -151,7 +160,7 @@ for (const file of (await readdir(sourceDir)).filter((f) => f.endsWith(".dot")))
   // in, on the page's background, with a margin that makes it 4:3, drawn to
   // a PNG.
   let picture = svg;
-  for (const { path: src } of images) {
+  for (const src of images) {
     const data = await readFile(path.join(root, imageDir, src));
     picture = picture.replaceAll(
       `href="${imageDir}/${src}"`,
@@ -179,5 +188,7 @@ for (const file of (await readdir(sourceDir)).filter((f) => f.endsWith(".dot")))
   await (await tab.$("svg")).screenshot({ path: path.join(pictureDir, `${name}.png`) });
   console.log(`assets/images/diagrams/${name}.png`);
 }
+
+for (const [name, svg] of Object.entries(handDrawn)) await publish(name, svg, handDrawnImages);
 
 await browser.close();
