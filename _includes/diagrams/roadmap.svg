@@ -257,7 +257,7 @@
 <a class="roadmap__phase" id="phase-2" href="#phase-2" tabindex="-1">
 <rect class="roadmap__band roadmap__band--current" x="1" y="870" width="1038" height="78" rx="12"/>
 <path class="roadmap__disclosure" d="M18 894 h12 l-6 7 z"/>
-<text class="roadmap__meta" x="986" y="903"><tspan class="roadmap__when">~December 2026</tspan><tspan class="roadmap__status roadmap__status--current" dx="14">IN PROGRESS</tspan></text>
+<text class="roadmap__meta" x="986" y="903"><tspan class="roadmap__when">~January 2027</tspan><tspan class="roadmap__status roadmap__status--current" dx="14">IN PROGRESS</tspan></text>
 <text class="roadmap__title" x="44" y="904"><tspan class="roadmap__number">2</tspan>  Many works in the apps</text>
 <text class="roadmap__summary" x="44" y="930">Each app keeps more than one work. Open one from your Pod, or start a new one, rather than replacing the last.</text>
 <g class="roadmap__status-icon roadmap__status-icon--current" transform="translate(1008 898)"><circle r="11"/><circle r="6"/><path d="M0 -6a6 6 0 0 1 0 12z"/></g>
@@ -436,7 +436,7 @@
 <a class="roadmap__phase" id="phase-4" href="#phase-4" tabindex="-1">
 <rect class="roadmap__band roadmap__band--planned" x="1" y="1654" width="1038" height="98" rx="12"/>
 <path class="roadmap__disclosure" d="M18 1678 h12 l-6 7 z"/>
-<text class="roadmap__meta" x="1020" y="1687"><tspan class="roadmap__when">~January 2027</tspan><tspan class="roadmap__status roadmap__status--planned" dx="14">PLANNED</tspan></text>
+<text class="roadmap__meta" x="1020" y="1687"><tspan class="roadmap__when">~February 2027</tspan><tspan class="roadmap__status roadmap__status--planned" dx="14">PLANNED</tspan></text>
 <text class="roadmap__title" x="44" y="1688"><tspan class="roadmap__number">4</tspan>  Naming a guardian</text>
 <text class="roadmap__summary" x="44" y="1714">The child names their guardian, who's invited by the agent and confirms in the dashboard. Both get a first release here, before</text>
 <text class="roadmap__summary" x="44" y="1734">sharing depends on them.</text>
@@ -633,7 +633,7 @@
 <a class="roadmap__phase" id="phase-6" href="#phase-6" tabindex="-1">
 <rect class="roadmap__band roadmap__band--planned" x="1" y="2826" width="1038" height="78" rx="12"/>
 <path class="roadmap__disclosure" d="M18 2850 h12 l-6 7 z"/>
-<text class="roadmap__meta" x="1020" y="2859"><tspan class="roadmap__when">~February 2027</tspan><tspan class="roadmap__status roadmap__status--planned" dx="14">PLANNED</tspan></text>
+<text class="roadmap__meta" x="1020" y="2859"><tspan class="roadmap__when">~March 2027</tspan><tspan class="roadmap__status roadmap__status--planned" dx="14">PLANNED</tspan></text>
 <text class="roadmap__title" x="44" y="2860"><tspan class="roadmap__number">6</tspan>  Revoking</text>
 <text class="roadmap__summary" x="44" y="2886">Either the child or the guardian stops a share, without asking the other, and everyone involved is told.</text>
 </a>
@@ -909,7 +909,7 @@
 <a class="roadmap__phase" data-phase="phase-2" href="#phase-2" tabindex="-1">
 <rect class="roadmap__band roadmap__band--current" x="1" y="560" width="452" height="126" rx="12"/>
 <path class="roadmap__disclosure" d="M18 596 h12 l-6 7 z"/>
-<text class="roadmap__when" x="44" y="582">~December 2026</text>
+<text class="roadmap__when" x="44" y="582">~January 2027</text>
 <text class="roadmap__status roadmap__status--current" x="400" y="598.5">IN PROGRESS</text>
 <text class="roadmap__title" x="44" y="606"><tspan class="roadmap__number">2</tspan>  Many works in the apps</text>
 <text class="roadmap__summary" x="44" y="630">Each app keeps more than one work. Open one from your</text>
@@ -1050,7 +1050,7 @@
 <a class="roadmap__phase" data-phase="phase-4" href="#phase-4" tabindex="-1">
 <rect class="roadmap__band roadmap__band--planned" x="1" y="1212" width="452" height="126" rx="12"/>
 <path class="roadmap__disclosure" d="M18 1248 h12 l-6 7 z"/>
-<text class="roadmap__when" x="44" y="1234">~January 2027</text>
+<text class="roadmap__when" x="44" y="1234">~February 2027</text>
 <text class="roadmap__status roadmap__status--planned" x="434" y="1250.5">PLANNED</text>
 <text class="roadmap__title" x="44" y="1258"><tspan class="roadmap__number">4</tspan>  Naming a guardian</text>
 <text class="roadmap__summary" x="44" y="1282">The child names their guardian, who's invited by the</text>
@@ -1202,7 +1202,7 @@
 <a class="roadmap__phase" data-phase="phase-6" href="#phase-6" tabindex="-1">
 <rect class="roadmap__band roadmap__band--planned" x="1" y="2036" width="452" height="126" rx="12"/>
 <path class="roadmap__disclosure" d="M18 2072 h12 l-6 7 z"/>
-<text class="roadmap__when" x="44" y="2058">~February 2027</text>
+<text class="roadmap__when" x="44" y="2058">~March 2027</text>
 <text class="roadmap__status roadmap__status--planned" x="434" y="2074.5">PLANNED</text>
 <text class="roadmap__title" x="44" y="2082"><tspan class="roadmap__number">6</tspan>  Revoking</text>
 <text class="roadmap__summary" x="44" y="2106">Either the child or the guardian stops a share,</text>

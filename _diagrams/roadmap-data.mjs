@@ -113,7 +113,7 @@ export const phases = [
     ],
   },
   {
-    when: "December 2026",
+    when: "January 2027",
     title: "Many works in the apps",
     summary:
       "Each app keeps more than one work. Open one from your Pod, or start a new one, rather than replacing the last.",
@@ -169,7 +169,7 @@ export const phases = [
     ],
   },
   {
-    when: "January 2027",
+    when: "February 2027",
     title: "Naming a guardian",
     summary:
       "The child names their guardian, who's invited by the agent and confirms in the dashboard. Both get a first release here, before sharing depends on them.",
@@ -255,7 +255,7 @@ export const phases = [
     ],
   },
   {
-    when: "February 2027",
+    when: "March 2027",
     title: "Revoking",
     summary:
       "Either the child or the guardian stops a share, without asking the other, and everyone involved is told.",
