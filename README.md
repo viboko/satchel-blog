@@ -44,9 +44,9 @@ GitHub Pages does, but without live reload.
 
 ## Checks
 
-The `ci` GitHub Actions workflow runs three independent checks on every push
-and pull request: `just lint`, `just check-accessibility`, and
-`just check-security`.
+The `ci` GitHub Actions workflow runs two independent checks on every push
+and pull request: `just lint` and `just check-accessibility`. Pull requests
+also get a [dependency review](#security).
 
 ### Linting
 
@@ -97,6 +97,11 @@ isn't managed by `just install` - install it separately, e.g.
 Vulnerabilities that don't apply (e.g. dev-only tooling with no fix
 available) are suppressed with a reason in [`osv-scanner.toml`](osv-scanner.toml)
 rather than silently ignored.
+
+CI doesn't run that scan. Its `check-security` job is a
+[dependency review](https://github.com/actions/dependency-review-action), which
+fails only if a pull request adds a version with a known vulnerability itself.
+Dependabot alerts watch the versions already on `main`.
 
 Separately, [Dependabot](.github/dependabot.yml) opens a PR weekly for any
 outdated Ruby gem, npm package, or GitHub Action.
